@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Motifs · small circuits that keep AI agents honest</title>
+<meta name="description" content="A pattern catalog by Muthukumar Subramanian: small, recurring circuits of model, code, data and people that keep AI agents correct, contained or answerable, each with a live simulation.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Agent Motifs · Small circuits that keep AI agents honest">
+<meta property="og:description" content="Like network motifs in biology: small circuits that recur because they work. Each motif comes with a simulation you can switch on and off.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/home.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Agent Motifs · Small circuits that keep AI agents honest">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent Motifs · Small circuits that keep AI agents honest">
+<meta name="twitter:description" content="Like network motifs in biology: small circuits that recur because they work. Each motif comes with a simulation you can switch on and off.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/home.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/motifs.css">
+<script src="assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="./" aria-current="page">Motifs</a></li>
+    <li><a class="link" href="count-in-code/">Count in Code</a></li>
+    <li><a class="link" href="once-only-key/">Once-Only Key</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="mark">Agent Motifs · part of the Architecture Atlas</div>
+    <h1>Small circuits that keep AI agents <em>honest.</em></h1>
+    <p class="lede">In biology, a network motif is a small circuit that turns up again and again because it works. Cells reuse a handful of them everywhere. An agent motif is the same idea for AI agents: a small, recurring circuit of model, code, data and people that keeps an agent <strong>correct, contained or answerable</strong>. Each one fits on a screen, and each one here comes with a simulation you can switch on and off.</p>
+    <p class="credit">A pattern catalog by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+    <div class="actions">
+      <a class="btn primary" href="count-in-code/">Start with Count in Code</a>
+      <a class="btn" href="once-only-key/">Once-Only Key</a>
+      <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+    </div>
+  </div>
+  <figure class="fig1" id="ffl">
+  <div class="pair">
+    <div><h3>In a cell: the feed-forward loop</h3><svg viewBox="0 0 400 334" data-side="bio" role="img" aria-label="A feed-forward loop: X activates Y and Z, Y also activates Z, and Z needs both."><defs><marker id="fflbio-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="fflbio-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="fflbio-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="fflbio-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="118.0" y1="80.0" x2="278.0" y2="80.0" class="e" marker-end="url(#fflbio-i)"/><line x1="99.4" y1="115.9" x2="172.3" y2="218.8" class="e" marker-end="url(#fflbio-i)"/><line x1="300.6" y1="115.9" x2="227.7" y2="218.8" class="e" marker-end="url(#fflbio-i)"/><g data-node="X"><circle cx="74" cy="80" r="40" class="nb n-src"/><text x="74" y="89" text-anchor="middle" class="t" font-size="30" font-style="italic" font-weight="600">X</text></g><g data-node="Y"><circle cx="326" cy="80" r="40" class="nb n-src"/><text x="326" y="89" text-anchor="middle" class="t" font-size="30" font-style="italic" font-weight="600">Y</text></g><g data-node="Z"><circle cx="200" cy="258" r="40" class="nb n-src"/><text x="200" y="267" text-anchor="middle" class="t" font-size="30" font-style="italic" font-weight="600">Z</text></g><text x="74" y="22" text-anchor="middle" class="t2" font-size="21">input</text><text x="326" y="22" text-anchor="middle" class="t2" font-size="21">regulator</text><text x="200" y="322" text-anchor="middle" class="t2" font-size="21">target · AND</text><circle data-dot="a" r="10" cx="0" cy="0" opacity="0" class="f-ink"/><circle data-dot="b" r="10" cx="0" cy="0" opacity="0" class="f-ink"/></svg><div class="state" data-state="bio" aria-live="off"></div></div>
+    <div><h3>In an agent: the same circuit</h3><svg viewBox="0 0 400 334" data-side="agent" role="img" aria-label="The same shape as an agent circuit: the AI model proposes, code checks, and the system of record acts only when both agree."><defs><marker id="fflagent-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="fflagent-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="fflagent-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="fflagent-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="118.0" y1="80.0" x2="278.0" y2="80.0" class="e-ai" marker-end="url(#fflagent-a)"/><line x1="99.4" y1="115.9" x2="172.3" y2="218.8" class="e-ai" marker-end="url(#fflagent-a)"/><line x1="300.6" y1="115.9" x2="227.7" y2="218.8" class="e-g" marker-end="url(#fflagent-g)"/><g data-node="X"><circle cx="74" cy="80" r="40" class="nb n-ai"/><text x="74" y="87" text-anchor="middle" class="ta" font-size="21" font-weight="700">Model</text></g><g data-node="Y"><rect x="286" y="40" width="80" height="80" rx="10" class="nb n-guard"/><text x="326" y="87" text-anchor="middle" class="tt" font-size="21" font-weight="700">Code</text></g><g data-node="Z"><rect x="154" y="218" width="92" height="80" rx="10" class="nb n-sys"/><text x="200" y="265" text-anchor="middle" class="t" font-size="21" font-weight="700">Act</text></g><text x="74" y="22" text-anchor="middle" class="ta" font-size="21" font-weight="600">AI proposes</text><text x="326" y="22" text-anchor="middle" class="tt" font-size="21" font-weight="600">code checks</text><text x="200" y="322" text-anchor="middle" class="t2" font-size="21">system of record</text><circle data-dot="a" r="10" cx="0" cy="0" opacity="0" class="f-ink"/><circle data-dot="b" r="10" cx="0" cy="0" opacity="0" class="f-ink"/></svg><div class="state" data-state="agent" aria-live="off"></div></div>
+  </div>
+  <figcaption><b>Fig. 1</b>In the cell: the coherent feed-forward loop, one of the first network motifs described. In its AND form, Z switches on only when the signal arrives by both paths, so a brief blip gets filtered out. In the agent: the same shape with an AI model as the input. The system of record acts only when the model's proposal and a code check agree. Amber is the AI part, gray is a system you already run, teal is the check.</figcaption>
+</figure>
+</section>
+
+<section class="sec" aria-labelledby="why-h">
+  <div class="head"><div class="mark">Why motifs</div><h2 id="why-h">Every motif starts from a failure.</h2></div>
+  <div class="prose">
+    <p>An AI agent that paid the same invoice twice. Totals that drifted because a model did the adding. A loop that kept calling a paid API all night. None of these were exotic. Each one had a small, boring fix that engineers already knew from other systems, and each fix has the same shape wherever it turns up.</p>
+    <p>That's what I'm collecting here. A motif is smaller than an architecture. You can add one to the agent you already run, next to the ERP, the core banking system or the queue you already have. Each page shows the failure, the circuit, a simulation where you watch the stake change with the motif off and on, and an honest list of what it costs.</p>
+  </div>
+  <p class="pull">If you can't draw the circuit on one screen, it isn't a motif yet.</p>
+</section>
+
+<section class="sec" aria-labelledby="fam-h">
+  <div class="head"><div class="mark">Three families</div><h2 id="fam-h">What each motif protects</h2></div>
+  <div class="families">
+    <div class="family"><div class="k">Family 1</div><h3>Keep it correct</h3><p>The agent's output matches the world: the right number, one action per intent, a result that was confirmed after the fact.</p><div class="ms">M1 · M2 · M4</div></div>
+    <div class="family"><div class="k">Family 2</div><h3>Keep it contained</h3><p>When something goes wrong, the damage has a ceiling. Spend, loops and untrusted text stay inside a boundary the agent can't move.</p><div class="ms">M3 · M5</div></div>
+    <div class="family"><div class="k">Family 3</div><h3>Keep people in charge</h3><p>People stay answerable for what matters without spending their day clicking approve on things they no longer read.</p><div class="ms">M6</div></div>
+  </div>
+</section>
+
+<section class="sec" id="catalog" aria-labelledby="cat-h">
+  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Six motifs to start</h2><p>Two are live with simulations. The other four are drawn and defined, and their pages are on the way.</p></div>
+  <div class="catalog">
+    <a class="card" href="count-in-code/">
+      <div class="top"><span class="num">M1</span><span class="fam">Keep it correct</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Count in Code glyph"><defs><marker id="g1-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="44" y1="48" x2="68" y2="48" class="e flow" marker-end="url(#g1-i)"/>
+<line x1="112" y1="48" x2="132" y2="48" class="e flow" marker-end="url(#g1-i)"/>
+<circle cx="26" cy="48" r="17" class="n-ai"/><text x="26" y="54" text-anchor="middle" class="ta" font-size="16" font-weight="700">M</text>
+<rect x="72" y="28" width="38" height="40" rx="7" class="n-sys"/><text x="91" y="56" text-anchor="middle" class="t" font-size="22" font-weight="600">&#931;</text>
+<rect x="137" y="34" width="26" height="28" rx="5" class="n-guard blink"/><text x="150" y="54" text-anchor="middle" class="tt" font-size="17" font-weight="700">=</text></svg></div>
+      <h3>Count in Code</h3>
+      <p>The model reads and explains. Code does every calculation someone will act on.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="once-only-key/">
+      <div class="top"><span class="num">M2</span><span class="fam">Keep it correct</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Once-Only Key glyph"><defs><marker id="g2-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g2-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="14" y1="28" x2="112" y2="44" class="e-g flow" marker-end="url(#g2-g)"/>
+<line x1="14" y1="70" x2="100" y2="60" class="e-bad e-dash"/>
+<rect x="6" y="20" width="18" height="16" rx="4" class="n-src"/><rect x="6" y="62" width="18" height="16" rx="4" class="n-src"/>
+<rect x="104" y="16" width="8" height="64" rx="3" class="f-g"/>
+<rect x="120" y="16" width="44" height="64" rx="7" class="n-sys"/>
+<line x1="128" y1="34" x2="156" y2="34" class="e"/><line x1="128" y1="48" x2="156" y2="48" class="e"/><line x1="128" y1="62" x2="150" y2="62" class="e"/>
+<g class="blink"><line x1="86" y1="52" x2="98" y2="66" class="e-bad"/><line x1="98" y1="52" x2="86" y2="66" class="e-bad"/></g></svg></div>
+      <h3>Once-Only Key</h3>
+      <p>Every agent action carries a key built from the business intent. The system of record never uses a key twice.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <div class="card soon">
+      <div class="top"><span class="num">M3</span><span class="fam">Keep it contained</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Budget Fuse glyph"><defs><marker id="g3-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><path d="M40 30 C 10 10, 10 86, 40 66" class="e-ai flow" marker-end="url(#g3-a)"/>
+<circle cx="56" cy="48" r="18" class="n-ai"/>
+<line x1="76" y1="48" x2="96" y2="48" class="e"/>
+<path d="M96 48 l6 -8 l6 16 l6 -8" class="e-bad blink"/>
+<line x1="114" y1="48" x2="128" y2="48" class="e" marker-end="url(#g3-i)"/>
+<rect x="132" y="30" width="32" height="36" rx="6" class="n-sys"/></svg></div>
+      <h3>Budget Fuse</h3>
+      <p>A spend and loop limit outside the agent that trips, and stays tripped until a person resets it.</p>
+      <span class="status soon">Coming soon</span>
+    </div>
+    <div class="card soon">
+      <div class="top"><span class="num">M4</span><span class="fam">Keep it correct</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Read-Back glyph"><defs><marker id="g4-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g4-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="42" y1="38" x2="112" y2="38" class="e flow" marker-end="url(#g4-i)"/>
+<path d="M120 62 C 100 86, 70 86, 54 66" class="e-g flow" marker-end="url(#g4-g)"/>
+<circle cx="26" cy="44" r="17" class="n-ai"/>
+<rect x="118" y="20" width="44" height="50" rx="7" class="n-sys"/>
+<rect x="38" y="58" width="22" height="22" rx="5" class="n-guard blink"/><text x="49" y="75" text-anchor="middle" class="tt" font-size="15" font-weight="700">=</text></svg></div>
+      <h3>Read-Back</h3>
+      <p>After acting, the agent re-reads the system of record and compares what happened with what it meant to do.</p>
+      <span class="status soon">Coming soon</span>
+    </div>
+    <div class="card soon">
+      <div class="top"><span class="num">M5</span><span class="fam">Keep it contained</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Quarantined Reading glyph"><defs><marker id="g5-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g5-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="14" width="72" height="68" rx="9" class="n-src e-dash" style="stroke:var(--red)"/>
+<circle cx="36" cy="48" r="16" class="n-ai"/>
+<rect x="84" y="38" width="12" height="9" rx="2" class="f-g pulse"/><rect x="84" y="52" width="12" height="9" rx="2" class="f-g"/>
+<line x1="62" y1="48" x2="80" y2="48" class="e"/>
+<line x1="100" y1="48" x2="122" y2="48" class="e-g flow" marker-end="url(#g5-g)"/>
+<circle cx="144" cy="48" r="17" class="n-ai"/></svg></div>
+      <h3>Quarantined Reading</h3>
+      <p>Untrusted text is read by a reader with no tools. Only structured fields cross over to the agent that acts.</p>
+      <span class="status soon">Coming soon</span>
+    </div>
+    <div class="card soon">
+      <div class="top"><span class="num">M6</span><span class="fam">Keep people in charge</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Sampled Approval glyph"><defs><marker id="g6-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g6-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><g class="f-gray"><circle cx="14" cy="64" r="6"/><circle cx="32" cy="64" r="6"/><circle cx="68" cy="64" r="6"/><circle cx="86" cy="64" r="6"/><circle cx="122" cy="64" r="6"/></g>
+<circle cx="50" cy="64" r="6" class="f-g"/><circle cx="104" cy="64" r="6" class="f-g"/>
+<path d="M50 56 C 54 30, 70 22, 78 22" class="e-g flow"/><path d="M104 56 C 100 30, 92 22, 86 22" class="e-g flow"/>
+<circle cx="82" cy="20" r="11" class="n-guard blink"/>
+<line x1="132" y1="64" x2="146" y2="64" class="e" marker-end="url(#g6-i)"/>
+<rect x="148" y="48" width="18" height="32" rx="4" class="n-sys"/></svg></div>
+      <h3>Sampled Approval</h3>
+      <p>People review a risk-weighted sample of actions, with a floor that never reaches zero, instead of approving everything.</p>
+      <span class="status soon">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="read-h">
+  <div class="head"><div class="mark">How to read a motif</div><h2 id="read-h">Every page has the same ten parts</h2><p>So you can jump straight to the part you need, whether that's the simulation, the hard parts or the tools.</p></div>
+  <ol class="steps10">
+    <li>Name, one-line definition, family and glyph</li>
+    <li>The moment: a short scene of the failure</li>
+    <li>The circuit, drawn on one screen</li>
+    <li>The simulation: switch the motif off and on</li>
+    <li>How it works, in steps</li>
+    <li>Use it when, and don't use it when</li>
+    <li>What it costs and the hard parts</li>
+    <li>Variants, related motifs, and where it sits in the Atlas</li>
+    <li>Tools to build it with, across vendors</li>
+    <li>Sources and the article it came from</li>
+  </ol>
+  <div class="legend" aria-label="Color key">
+    <span><i class="a"></i>AI parts (amber)</span>
+    <span><i class="g"></i>Systems you already run (gray)</span>
+    <span><i class="t"></i>The check the motif adds (teal)</span>
+  </div>
+  <p class="note" style="margin-top:16px">Simulations are seeded, so everyone sees the same run. Every number they produce is illustrative.</p>
+</section>
+
+<section class="sec" aria-labelledby="atlas-h">
+  <div class="head"><div class="mark">The rest of the Atlas</div><h2 id="atlas-h">Motifs are the small pieces. The architectures are the whole building.</h2><p>Compile-Once says the model builds and code runs. Proven Autonomy says an agent earns its freedom per task. Most motifs are where those two ideas meet a real system.</p></div>
+  <div class="links">
+    <a href="https://muthu4all.github.io/"><b>Architecture Atlas</b><span>The hub: architectures, industries and writing</span></a>
+    <a href="https://muthu4all.github.io/compile-once-enterprise/"><b>Compile-Once Enterprise</b><span>The LLM builds. Code runs.</span></a>
+    <a href="https://muthu4all.github.io/proven-autonomy/"><b>Proven Autonomy</b><span>Freedom earned per task, and taken back</span></a>
+    <a href="https://muthu4all.github.io/writing/"><b>Writing</b><span>The daily articles most motifs come from</span></a>
+  </div>
+  <div class="cta">
+    <div><h3>Building an agent next to a system that already works?</h3><p>I help teams pick the few motifs that matter for their stakes, and wire them into what they already run.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">Sources</div><h2 id="src-h">Where the biology comes from</h2></div>
+  <ol class="sources">
+    <li>R. Milo, S. Shen-Orr, S. Itzkovitz, N. Kashtan, D. Chklovskii and U. Alon, <a href="https://doi.org/10.1126/science.298.5594.824" target="_blank" rel="noopener">Network Motifs: Simple Building Blocks of Complex Networks</a>, Science 298 (2002). The paper that named network motifs and found them in gene regulation, neurons, food webs and electronic circuits.</li>
+    <li>S. Mangan and U. Alon, <a href="https://doi.org/10.1073/pnas.2133841100" target="_blank" rel="noopener">Structure and function of the feed-forward loop network motif</a>, PNAS 100 (2003). The coherent feed-forward loop acts as a sign-sensitive delay that ignores brief input pulses.</li>
+  </ol>
+</section>
+</main>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

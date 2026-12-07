@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Once-Only Key · Agent Motif M2</title>
+<meta name="description" content="Agent Motif M2, Once-Only Key: every agent action carries a key built from the business intent, and the system of record refuses to use a key twice. A seeded simulation of retries, redeliveries and duplicate payments.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/once-only-key/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Once-Only Key · one intent, one payment">
+<meta property="og:description" content="Agent Motif M2. Watch retries and redeliveries pay the same invoice twice, then switch the motif on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/once-only-key/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/once-only-key.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Once-Only Key · one intent, one payment">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Once-Only Key · one intent, one payment">
+<meta name="twitter:description" content="Agent Motif M2. Watch retries and redeliveries pay the same invoice twice, then switch the motif on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/once-only-key.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../count-in-code/">Count in Code</a></li>
+    <li><a class="link" href="../once-only-key/" aria-current="page">Once-Only Key</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M2 · Keep it correct</div>
+    <h1>Once-Only Key</h1>
+    <p class="def">Every agent action carries a key built from the <strong>business intent</strong>. The system of record refuses to use a key twice and returns the first result.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it correct</span>
+      <span><b>Answers</b> the same invoice paid twice</span>
+      <span><b>From</b> Architecture of the Day, Day 5</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Once-Only Key glyph"><defs><marker id="g2-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g2-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="14" y1="28" x2="112" y2="44" class="e-g flow" marker-end="url(#g2-g)"/>
+<line x1="14" y1="70" x2="100" y2="60" class="e-bad e-dash"/>
+<rect x="6" y="20" width="18" height="16" rx="4" class="n-src"/><rect x="6" y="62" width="18" height="16" rx="4" class="n-src"/>
+<rect x="104" y="16" width="8" height="64" rx="3" class="f-g"/>
+<rect x="120" y="16" width="44" height="64" rx="7" class="n-sys"/>
+<line x1="128" y1="34" x2="156" y2="34" class="e"/><line x1="128" y1="48" x2="156" y2="48" class="e"/><line x1="128" y1="62" x2="150" y2="62" class="e"/>
+<g class="blink"><line x1="86" y1="52" x2="98" y2="66" class="e-bad"/><line x1="98" y1="52" x2="86" y2="66" class="e-bad"/></g></svg><span>M2 glyph: one request passes, its copy stops at the key</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Month-end, 11:40 PM. The payments API is slow tonight.</h2></div>
+  <div class="prose">
+    <p>A finance team in Singapore runs a payments agent behind a queue. It picks up invoice 4471 from a steel supplier in Rotterdam, matches it to the purchase order and the goods receipt, and calls the payments API to release $38,400.</p>
+    <p>The API takes longer than usual. After 30 seconds the agent's call times out, so it does what any careful program does and tries again. Both calls go through: the first one was only slow. Meanwhile the queue, which never got an acknowledgment, hands the same message to a second worker, and that worker pays it too.</p>
+    <p>By morning the supplier has $115,200 instead of $38,400, and every log entry looks correct on its own. (Illustrative story. The failure is real and common.)</p>
+  </div>
+  <p class="pull">Retries are normal. Duplicates are normal. Paying twice is a design choice nobody made on purpose.</p>
+  <div class="prose">
+    <p>Queues and event buses are honest about this. Amazon SQS standard queues deliver at least once and tell you to make consumers idempotent. Google Pub/Sub's exactly-once delivery works within a region and doesn't cover what your code does after it receives a message. Kafka's exactly-once semantics cover reads and writes inside Kafka. None of them can stop an agent from calling a payments API twice. The system of record can, if every request carries a key it recognizes.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The agent decides. Code builds the key. The ledger says no to a second use.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 -18 1100 388" role="img" aria-labelledby="ow-t"><title id="ow-t">Once-Only Key circuit: queue, AI agent, key built from the business intent, payments API, ledger with a key table that refuses a second use and returns the first result.</title><defs><marker id="ow-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="70" width="170" height="110" rx="12" class="n-sys"/><text x="95.0" y="112" text-anchor="middle" class="t" font-size="20" font-weight="650">Queue</text><text x="95.0" y="134" text-anchor="middle" class="t2" font-size="16">at-least-once</text><text x="95.0" y="156" text-anchor="middle" class="t2" font-size="16">delivery</text><path d="M40,68 C 30,24 150,24 140,66" class="e-bad e-dash" marker-end="url(#ow-r)"/><text x="95" y="4" text-anchor="middle" class="tr" font-size="16" font-weight="600">redelivers</text><line x1="182" y1="125" x2="222" y2="125" class="e" marker-end="url(#ow-i)"/><circle cx="292" cy="125" r="68" class="n-ai"/><text x="292" y="115" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="292" y="142" text-anchor="middle" class="t2" font-size="15">decides to pay</text><text x="292" y="161" text-anchor="middle" class="t2" font-size="15">invoice 4471</text><path d="M262,62 C 250,16 334,16 322,62" class="e-bad e-dash" marker-end="url(#ow-r)"/><text x="292" y="4" text-anchor="middle" class="tr" font-size="16" font-weight="600">retries after a timeout</text><line x1="362" y1="125" x2="402" y2="125" class="e-ai" marker-end="url(#ow-a)"/><rect x="406" y="70" width="200" height="110" rx="12" class="n-guard"/><text x="506.0" y="112" text-anchor="middle" class="tt" font-size="20" font-weight="650">Key from intent</text><text x="506.0" y="134" text-anchor="middle" class="t2" font-size="16">invoice + payee +</text><text x="506.0" y="156" text-anchor="middle" class="t2" font-size="16">amount + run</text><line x1="608" y1="125" x2="648" y2="125" class="e" marker-end="url(#ow-i)"/><rect x="652" y="70" width="190" height="110" rx="12" class="n-sys"/><text x="747.0" y="112" text-anchor="middle" class="t" font-size="20" font-weight="650">Payments API</text><text x="747.0" y="134" text-anchor="middle" class="t2" font-size="16">carries the key</text><text x="747.0" y="156" text-anchor="middle" class="t2" font-size="16">(Idempotency-Key)</text><line x1="844" y1="125" x2="884" y2="125" class="e" marker-end="url(#ow-i)"/><rect x="888" y="70" width="202" height="110" rx="12" class="n-sys"/><text x="989.0" y="122" text-anchor="middle" class="t" font-size="20" font-weight="650">Ledger</text><text x="989.0" y="144" text-anchor="middle" class="t2" font-size="16">system of record</text><line x1="989" y1="182" x2="989" y2="236" class="e-g" marker-end="url(#ow-g)"/><rect x="888" y="240" width="202" height="104" rx="12" class="n-guard"/><text x="989.0" y="279" text-anchor="middle" class="tt" font-size="20" font-weight="650">Key table</text><text x="989.0" y="301" text-anchor="middle" class="t2" font-size="16">one use per key,</text><text x="989.0" y="323" text-anchor="middle" class="t2" font-size="16">first result kept</text><path d="M888,300 C 700,300 420,330 300,196" class="e-g e-dash" marker-end="url(#ow-g)"/><text x="600" y="352" text-anchor="middle" class="tt" font-size="17" font-weight="600">a second use is refused; the first result goes back to the agent</text></svg><svg class="tall" viewBox="-8 0 428 845" role="img" aria-labelledby="ot-t"><title id="ot-t">Once-Only Key circuit, top to bottom: queue, AI agent, key from intent, payments API, ledger, key table.</title><defs><marker id="ot-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ot-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ot-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ot-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="25" y="10" width="300" height="84" rx="12" class="n-sys"/><text x="175.0" y="49" text-anchor="middle" class="t" font-size="23" font-weight="650">Queue</text><text x="175.0" y="73" text-anchor="middle" class="t2" font-size="18">at-least-once delivery</text><path d="M327,30 C 384,30 384,76 329,76" class="e-bad e-dash" marker-end="url(#ot-r)"/><text x="368" y="112" text-anchor="middle" class="tr" font-size="17" font-weight="600">redelivers</text><line x1="175" y1="96" x2="175" y2="122" class="e" marker-end="url(#ot-i)"/><circle cx="175" cy="196" r="70" class="n-ai"/><text x="175" y="186" text-anchor="middle" class="ta" font-size="23" font-weight="700">AI agent</text><text x="175" y="214" text-anchor="middle" class="t2" font-size="16">decides to pay</text><text x="175" y="234" text-anchor="middle" class="t2" font-size="16">invoice 4471</text><path d="M243,176 C 300,150 300,240 245,214" class="e-bad e-dash" marker-end="url(#ot-r)"/><text x="300" y="200" text-anchor="start" class="tr" font-size="17" font-weight="600">retries</text><line x1="175" y1="268" x2="175" y2="296" class="e-ai" marker-end="url(#ot-a)"/><rect x="25" y="300" width="300" height="106" rx="12" class="n-guard"/><text x="175.0" y="339" text-anchor="middle" class="tt" font-size="23" font-weight="650">Key from intent</text><text x="175.0" y="363" text-anchor="middle" class="t2" font-size="18">invoice + payee +</text><text x="175.0" y="387" text-anchor="middle" class="t2" font-size="18">amount + run</text><line x1="175" y1="408" x2="175" y2="434" class="e" marker-end="url(#ot-i)"/><rect x="25" y="438" width="300" height="84" rx="12" class="n-sys"/><text x="175.0" y="477" text-anchor="middle" class="t" font-size="23" font-weight="650">Payments API</text><text x="175.0" y="501" text-anchor="middle" class="t2" font-size="18">carries the key</text><line x1="175" y1="524" x2="175" y2="550" class="e" marker-end="url(#ot-i)"/><rect x="25" y="554" width="300" height="84" rx="12" class="n-sys"/><text x="175.0" y="593" text-anchor="middle" class="t" font-size="23" font-weight="650">Ledger</text><text x="175.0" y="617" text-anchor="middle" class="t2" font-size="18">system of record</text><line x1="175" y1="640" x2="175" y2="666" class="e-g" marker-end="url(#ot-g)"/><rect x="25" y="670" width="300" height="106" rx="12" class="n-guard"/><text x="175.0" y="709" text-anchor="middle" class="tt" font-size="23" font-weight="650">Key table</text><text x="175.0" y="733" text-anchor="middle" class="t2" font-size="18">one use per key,</text><text x="175.0" y="757" text-anchor="middle" class="t2" font-size="18">first result kept</text><path d="M25,724 C -6,724 -6,300 108,236" class="e-g e-dash" marker-end="url(#ot-g)"/><text x="200" y="806" text-anchor="middle" class="tt" font-size="18" font-weight="600">A second use is refused;</text><text x="200" y="830" text-anchor="middle" class="tt" font-size="18" font-weight="600">the first result goes back.</text></svg>
+    <figcaption><b>Fig. 2</b>Copies come from two loops you can't remove: the queue redelivering and the agent retrying. The key is derived by code from the business intent, so every copy of the same intent carries the same key. The ledger stores each key with its result in the same transaction as the payment. A second use is refused, and the first result goes back to the agent so it can move on.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Send the same payment requests with the motif off and on</h2><p>Copies come from queue redeliveries and agent retries, and sometimes the same invoice is resent upstream as a brand-new message. Turn the motif on, then try a key built from the message ID instead of the intent. All rates are illustrative.</p></div>
+  <div class="sim" id="sim-ook">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <div class="ctl"><span>Key built from</span><div class="seg" data-ctl="key" role="group" aria-label="What the key is built from"><button type="button" data-v="intent" aria-pressed="true">Intent</button><button type="button" data-v="msg" aria-pressed="false">Message ID</button></div></div>
+      <label class="ctl"><span>Requests: <output data-out="n">150</output></span><input type="range" data-ctl="n" min="50" max="600" step="25" value="150"></label>
+      <label class="ctl"><span>Retries and redeliveries: <output data-out="retry">10%</output></span><input type="range" data-ctl="retry" min="0" max="30" step="1" value="10"></label>
+      <label class="ctl"><span>Resent upstream: <output data-out="resend">3%</output></span><input type="range" data-ctl="resend" min="0" max="10" step="1" value="3"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Animated flow of payment requests from the queue through the agent to the ledger. The counters and the ledger table below give the same information."></canvas></div>
+    <div class="counters" style="--n:5" aria-live="polite">
+      <div class="counter"><div class="v" data-c="req">0</div><div class="l">Payment requests</div></div>
+      <div class="counter"><div class="v" data-c="retry">0</div><div class="l">Retries and resends</div></div>
+      <div class="counter bad"><div class="v" data-c="dup">0</div><div class="l">Duplicates paid</div></div>
+      <div class="counter bad"><div class="v" data-c="usd">$0</div><div class="l">Dollars paid twice</div></div>
+      <div class="counter guard"><div class="v" data-c="ref">0</div><div class="l">Duplicates refused</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. Payee names are fictional and every rate is a knob you set.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The ledger, latest first</h3>
+      <p class="sub">Red rows were paid again. Teal rows were refused, and the ledger gave back the first payment's reference.</p>
+      <div class="scroll-x"><table class="t" id="ook-ledger"><thead><tr><th>Invoice</th><th class="hide-sm">Payee</th><th class="n">Amount</th><th data-col="key" class="hide-sm">Key</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>The latest duplicate, explained</h3>
+      <p class="sub">Where the copy came from, which key it carried and what the ledger did.</p>
+      <div id="ook-explain"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try three runs with the same settings: motif off, on with an intent key, on with a message-ID key.</p>
+    <div class="scroll-x"><table class="t runs" id="ook-runs"><thead><tr><th>Motif and key</th><th class="n">Requests</th><th class="n">Retry / resend</th><th class="n">Paid twice</th><th class="n">Dollars twice</th><th class="n">Refused</th></tr></thead><tbody><tr class="empty"><td colspan="6">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: a key built from the message ID stops redeliveries and retries, because those copies share the message. It misses an invoice resent upstream, which arrives as a new message with a new ID. A key built from the intent (invoice, payee, amount, currency, run) catches all three.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>The agent decides. It never mints the key.</b> Code derives the key from the business intent: invoice number, payee, amount, currency and payment run, hashed into one string. A model asked to invent a key will invent a new one on every retry.</li>
+    <li><b>Every attempt carries the same key.</b> Retries, redeliveries and resends describe the same intent, so they get the same key without anyone coordinating.</li>
+    <li><b>The system of record checks the key atomically.</b> Store the key with a unique constraint in the same transaction as the payment. Check-then-write in two steps lets two copies arriving together both pass.</li>
+    <li><b>A second use returns the first result.</b> The ledger answers "already paid, reference PAY-1F2A3" instead of an error, so the agent reads it as success and moves on.</li>
+    <li><b>Same key, different details is an error.</b> If a request reuses a key with a different amount or payee, refuse it and alert a person. That's a bug or a fraud attempt, never a payment.</li>
+    <li><b>Keep keys as long as duplicates can arrive.</b> Stripe keeps idempotency keys for at least 24 hours, and PayPal stores request IDs for up to 45 days. Your ledger may need to remember for the whole payment period, because a resent invoice can show up weeks later.</li>
+    <li><b>Pass the key downstream too.</b> Where the payments API accepts an idempotency key (Stripe, Adyen and PayPal all have one), send yours. Keep your own check in the ledger anyway.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it on any action that costs something to repeat</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>The action moves money or goods: payments, refunds, orders, transfers, shipments.</li>
+      <li>The action reaches a person: emails and messages to customers, tickets, calendar invites.</li>
+      <li>The agent sits behind a queue, a scheduler or a retry policy, which is almost always.</li>
+      <li>More than one worker or agent can pick up the same piece of work.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The call only reads. A lookup can run twice without harm.</li>
+      <li>The write is idempotent by nature, such as setting a status to closed. A plain upsert is enough.</li>
+      <li>Repeating is the intent, such as a weekly top-up, unless you put the period into the key so each week gets its own.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Choosing the intent is a business decision</h3><p>The same invoice number from two suppliers. A revised invoice with a new amount, which gets a new key and would be paid alongside the old one unless the old one is canceled. Split payments and credit notes. Finance has to decide what counts as "the same payment", and engineers have to write it down.</p></div>
+    <div><h3>Transport IDs aren't enough</h3><p>SQS FIFO deduplicates within 5 minutes. Azure Service Bus duplicate detection defaults to a 10-minute window, up to 7 days. Both are useful first layers keyed on message IDs. Neither knows that two different messages describe the same invoice.</p></div>
+    <div><h3>Partial failure</h3><p>The payment succeeded, and recording the key failed. Put both in one transaction, or record the key as "in progress" before calling out and settle it afterward. Then a retry finds the in-progress record and waits.</p></div>
+    <div><h3>APIs without keys</h3><p>Some downstream systems, often older ones, have no idempotency support at all. Then you need to re-read their records after acting and reconcile, which is the Read-Back motif.</p></div>
+    <div><h3>Agents misread a refusal</h3><p>If the tool returns an error on a duplicate, the agent may try again with a "fix", such as changing the amount by a cent. Return the first result as a success, and log the refusal separately.</p></div>
+    <div><h3>Storage and expiry</h3><p>Keys cost storage, and expiring them too early reopens the hole. Size the retention to the slowest path a duplicate can take.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: transport key plus intent key</h3><p>Let the queue drop exact copies cheaply with its own deduplication, and let the ledger catch the rest with the intent key.</p></div>
+    <div><h3>Variant: outbox and inbox</h3><p>Write the decision and its key to an outbox table in the same transaction, and have consumers record processed keys in an inbox. The same idea applied at both ends.</p></div>
+    <div><h3>Related: <a href="../count-in-code/">Count in Code (M1)</a></h3><p>Once-Only Key makes sure a payment happens once. Count in Code makes sure the amount on it is right.</p></div>
+    <div><h3>Related: Budget Fuse (M3, coming soon)</h3><p>A retry storm is also a spend problem. A fuse outside the agent stops the loop that keeps producing copies.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>Key derivation is a small, tested function written once. The model never runs it and never sees it.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Letting an agent release payments on its own is far easier to justify when a duplicate can't get through whatever the agent does. Refused duplicates are useful evidence in its track record.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Across vendors and layers</h2></div>
+  <div class="tools">
+    <div><h3>Payment APIs with keys</h3><p>Stripe idempotent requests, Adyen's idempotency-key header, PayPal's PayPal-Request-Id header.</p></div>
+    <div><h3>An emerging standard</h3><p>The Idempotency-Key HTTP header field, an IETF Internet-Draft in the HTTPAPI working group, still a draft in December 2026.</p></div>
+    <div><h3>Serverless</h3><p>The idempotency utility in Powertools for AWS Lambda, which stores keys and results in DynamoDB or Redis.</p></div>
+    <div><h3>Messaging</h3><p>Amazon SQS FIFO deduplication, Azure Service Bus duplicate detection, Google Cloud Pub/Sub exactly-once delivery, Kafka's idempotent producer and transactions.</p></div>
+    <div><h3>Agent frameworks</h3><p>LangGraph's durable execution, which asks you to wrap side effects in tasks and make them idempotent. Any model behind the agent: OpenAI, Anthropic Claude, Google Gemini or an open model.</p></div>
+    <div><h3>Your own database</h3><p>A unique constraint on the key column in whatever database holds the ledger. The cheapest and most important part.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 5 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day05-event-driven/">Your AI Agent Just Paid the Same Invoice Twice</a>.</p></div>
+  <ol class="sources">
+    <li>AWS, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html" target="_blank" rel="noopener">Amazon SQS at-least-once delivery</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html" target="_blank" rel="noopener">Exactly-once processing in Amazon SQS</a> (5-minute deduplication interval).</li>
+    <li>Google Cloud, <a href="https://docs.cloud.google.com/pubsub/docs/exactly-once-delivery" target="_blank" rel="noopener">Exactly-once delivery</a> (Pub/Sub).</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/service-bus-messaging/duplicate-detection" target="_blank" rel="noopener">Duplicate detection</a> and <a href="https://learn.microsoft.com/azure/service-bus-messaging/enable-duplicate-detection" target="_blank" rel="noopener">Enable duplicate message detection</a> (Azure Service Bus).</li>
+    <li>Confluent, <a href="https://docs.confluent.io/kafka/design/delivery-semantics.html" target="_blank" rel="noopener">Kafka Message Delivery Guarantees</a>.</li>
+    <li>Stripe, <a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener">Idempotent requests</a>.</li>
+    <li>Adyen, <a href="https://docs.adyen.com/development-resources/api-idempotency" target="_blank" rel="noopener">API idempotency</a>.</li>
+    <li>PayPal, <a href="https://developer.paypal.com/api/rest/reference/idempotency/" target="_blank" rel="noopener">Idempotency</a>.</li>
+    <li>IETF, <a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/" target="_blank" rel="noopener">The Idempotency-Key HTTP Header Field</a> (Internet-Draft).</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/" target="_blank" rel="noopener">Idempotency, Powertools for AWS Lambda (Python)</a>.</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/durable-execution" target="_blank" rel="noopener">Durable execution (LangGraph)</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Could your agent pay something twice tonight?</h3><p>Send me the path from your queue to your ledger, and I'll tell you where the key should be made and checked.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-once-only-key.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

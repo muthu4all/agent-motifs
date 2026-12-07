@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Count in Code · Agent Motif M1</title>
+<meta name="description" content="Agent Motif M1, Count in Code: the model reads and explains, code does every calculation someone will act on. A seeded simulation of 200 supplier invoices with the motif off and on.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/count-in-code/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Count in Code · the model reads, code counts">
+<meta property="og:description" content="Agent Motif M1. Watch totals drift when a model does the arithmetic, then switch the motif on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/count-in-code/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/count-in-code.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Count in Code · the model reads, code counts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Count in Code · the model reads, code counts">
+<meta name="twitter:description" content="Agent Motif M1. Watch totals drift when a model does the arithmetic, then switch the motif on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/count-in-code.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../count-in-code/" aria-current="page">Count in Code</a></li>
+    <li><a class="link" href="../once-only-key/">Once-Only Key</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M1 · Keep it correct</div>
+    <h1>Count in Code</h1>
+    <p class="def">The model reads and explains. <strong>Code does every calculation</strong> someone will act on.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it correct</span>
+      <span><b>Answers</b> totals that drift when a model adds</span>
+      <span><b>From</b> Architecture of the Day, Day 40</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Count in Code glyph"><defs><marker id="g1-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="44" y1="48" x2="68" y2="48" class="e flow" marker-end="url(#g1-i)"/>
+<line x1="112" y1="48" x2="132" y2="48" class="e flow" marker-end="url(#g1-i)"/>
+<circle cx="26" cy="48" r="17" class="n-ai"/><text x="26" y="54" text-anchor="middle" class="ta" font-size="16" font-weight="700">M</text>
+<rect x="72" y="28" width="38" height="40" rx="7" class="n-sys"/><text x="91" y="56" text-anchor="middle" class="t" font-size="22" font-weight="600">&#931;</text>
+<rect x="137" y="34" width="26" height="28" rx="5" class="n-guard blink"/><text x="150" y="54" text-anchor="middle" class="tt" font-size="17" font-weight="700">=</text></svg><span>M1 glyph: model, then code, then a checked number</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Friday, 4:50 PM. The payment run looks clean.</h2></div>
+  <div class="prose">
+    <p>An accounts payable team in Rotterdam is closing the week. Their new AI agent has read 212 supplier invoices, worked out tax and early-payment discounts, and drafted the payment run. Every invoice has a total, and every total has a tidy sentence beside it explaining how it got there.</p>
+    <p>On Monday a supplier in Toronto calls. You paid us $8,412.60. Our invoice says $8,142.60. Two digits swapped, in a number the agent wrote itself. Someone checks the rest of the run and finds four more, including a line in Nairobi that was left out of a sum and a tax rate in Lisbon read as 3% instead of 8%.</p>
+    <p>Nobody was careless. The agent was asked to read and to add, and it's very good at the first of those. (The scene, the companies and every number on this page are illustrative.)</p>
+  </div>
+  <p class="pull">A language model predicts the next piece of text. Sometimes that text is a digit. A number someone pays should never be a prediction.</p>
+  <div class="prose">
+    <p>Two pieces of evidence I keep coming back to. In a 2023 study, GPT-4 got about 59% of three-digit by three-digit multiplications right zero-shot, and about 4% at four digits by four. Newer models do much better than that, and I'd expect them to keep improving. But "better" still has no proof attached to each answer. And temperature zero doesn't make a model repeatable: in 2025, Thinking Machines Lab sampled 1,000 completions of the same prompt at temperature zero from an open model and got 80 different ones, because of how inference servers batch requests together.</p>
+    <p>So I'd stop asking the model for the number. Ask it for the inputs, in a form code can check, and let code count.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Read with the model. Count with code. Check against the source.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 400" role="img" aria-labelledby="cw-t"><title id="cw-t">Count in Code circuit: the AI model reads the invoice into a schema, code computes totals, checks compare against the printed total and the purchase order, matches go to the payment run and mismatches to a person.</title><defs><marker id="cw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="cw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="cw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="cw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="60" width="180" height="110" rx="12" class="n-src"/><text x="100.0" y="112" text-anchor="middle" class="t" font-size="20" font-weight="650">Supplier invoice</text><text x="100.0" y="134" text-anchor="middle" class="t2" font-size="16">PDF, scan or email</text><line x1="192" y1="115" x2="236" y2="115" class="e" marker-end="url(#cw-i)"/><circle cx="310" cy="115" r="70" class="n-ai"/><text x="310" y="105" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI model</text><text x="310" y="132" text-anchor="middle" class="t2" font-size="15">reads fields</text><text x="310" y="151" text-anchor="middle" class="t2" font-size="15">into a schema</text><line x1="382" y1="115" x2="426" y2="115" class="e-ai" marker-end="url(#cw-a)"/><rect x="430" y="60" width="180" height="110" rx="12" class="n-sys"/><text x="520.0" y="112" text-anchor="middle" class="t" font-size="20" font-weight="650">Schema</text><text x="520.0" y="134" text-anchor="middle" class="t2" font-size="16">fields, types, units</text><line x1="612" y1="115" x2="656" y2="115" class="e" marker-end="url(#cw-i)"/><rect x="660" y="60" width="190" height="110" rx="12" class="n-sys"/><text x="755.0" y="102" text-anchor="middle" class="t" font-size="20" font-weight="650">Code computes</text><text x="755.0" y="124" text-anchor="middle" class="t2" font-size="16">totals, tax, discount</text><text x="755.0" y="146" text-anchor="middle" class="t2" font-size="16">same input, same output</text><line x1="852" y1="115" x2="896" y2="115" class="e" marker-end="url(#cw-i)"/><rect x="900" y="60" width="190" height="110" rx="12" class="n-guard"/><text x="995.0" y="102" text-anchor="middle" class="tt" font-size="20" font-weight="650">Checks</text><text x="995.0" y="124" text-anchor="middle" class="t2" font-size="16">vs printed total</text><text x="995.0" y="146" text-anchor="middle" class="t2" font-size="16">vs purchase order</text><line x1="995" y1="172" x2="995" y2="286" class="e-g" marker-end="url(#cw-g)"/><text x="1005" y="236" text-anchor="start" class="tt" font-size="17" font-weight="600">match</text><rect x="900" y="290" width="190" height="100" rx="12" class="n-sys"/><text x="995.0" y="337" text-anchor="middle" class="t" font-size="20" font-weight="650">Payment run</text><text x="995.0" y="359" text-anchor="middle" class="t2" font-size="16">ERP, existing</text><path d="M900,150 C 820,180 800,260 800,286" class="e-bad" marker-end="url(#cw-r)"/><text x="790" y="236" text-anchor="end" class="tr" font-size="17" font-weight="600">mismatch</text><rect x="680" y="290" width="200" height="100" rx="12" class="n-src"/><text x="780.0" y="337" text-anchor="middle" class="t" font-size="20" font-weight="650">A person reviews</text><text x="780.0" y="359" text-anchor="middle" class="t2" font-size="16">both numbers side by side</text><path d="M310,187 C 310,300 420,340 660,340" class="e-ai e-dash" marker-end="url(#cw-a)"/><text x="330" y="300" text-anchor="start" class="ta" font-size="16" font-weight="500">explains the result in words,</text><text x="330" y="322" text-anchor="start" class="ta" font-size="16" font-weight="500">quoting the numbers code made</text></svg><svg class="tall" viewBox="0 0 400 830" role="img" aria-labelledby="ct-t"><title id="ct-t">Count in Code circuit, drawn top to bottom: invoice, AI model reads into a schema, code computes, checks, then payment run or a person.</title><defs><marker id="ct-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ct-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ct-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ct-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="35" y="10" width="330" height="88" rx="12" class="n-src"/><text x="200.0" y="51" text-anchor="middle" class="t" font-size="23" font-weight="650">Supplier invoice</text><text x="200.0" y="75" text-anchor="middle" class="t2" font-size="18">PDF, scan or email</text><line x1="200" y1="100" x2="200" y2="126" class="e" marker-end="url(#ct-i)"/><circle cx="200" cy="200" r="70" class="n-ai"/><text x="200" y="190" text-anchor="middle" class="ta" font-size="23" font-weight="700">AI model</text><text x="200" y="219" text-anchor="middle" class="t2" font-size="17">reads fields</text><text x="200" y="240" text-anchor="middle" class="t2" font-size="17">into a schema</text><line x1="200" y1="272" x2="200" y2="298" class="e-ai" marker-end="url(#ct-a)"/><rect x="35" y="302" width="330" height="84" rx="12" class="n-sys"/><text x="200.0" y="341" text-anchor="middle" class="t" font-size="23" font-weight="650">Schema</text><text x="200.0" y="365" text-anchor="middle" class="t2" font-size="18">fields, types, units</text><line x1="200" y1="388" x2="200" y2="414" class="e" marker-end="url(#ct-i)"/><rect x="35" y="418" width="330" height="110" rx="12" class="n-sys"/><text x="200.0" y="459" text-anchor="middle" class="t" font-size="23" font-weight="650">Code computes</text><text x="200.0" y="483" text-anchor="middle" class="t2" font-size="18">totals, tax, discount</text><text x="200.0" y="507" text-anchor="middle" class="t2" font-size="18">same input, same output</text><line x1="200" y1="530" x2="200" y2="556" class="e" marker-end="url(#ct-i)"/><rect x="35" y="560" width="330" height="110" rx="12" class="n-guard"/><text x="200.0" y="601" text-anchor="middle" class="tt" font-size="23" font-weight="650">Checks</text><text x="200.0" y="625" text-anchor="middle" class="t2" font-size="18">vs printed total</text><text x="200.0" y="649" text-anchor="middle" class="t2" font-size="18">vs purchase order</text><path d="M130,672 L98,722" class="e-bad" marker-end="url(#ct-r)"/><path d="M270,672 L302,722" class="e-g" marker-end="url(#ct-g)"/><text x="104" y="700" text-anchor="end" class="tr" font-size="17" font-weight="600">mismatch</text><text x="298" y="700" text-anchor="start" class="tt" font-size="17" font-weight="600">match</text><rect x="4" y="726" width="188" height="96" rx="12" class="n-src"/><text x="98.0" y="771" text-anchor="middle" class="t" font-size="23" font-weight="650">A person</text><text x="98.0" y="795" text-anchor="middle" class="t2" font-size="18">reviews</text><rect x="208" y="726" width="188" height="96" rx="12" class="n-sys"/><text x="302.0" y="771" text-anchor="middle" class="t" font-size="23" font-weight="650">Payment run</text><text x="302.0" y="795" text-anchor="middle" class="t2" font-size="18">ERP, existing</text></svg>
+    <figcaption><b>Fig. 2</b>The model's only job is moving fields from a messy document into a schema. Code computes. Two checks compare the result with things the model didn't write: the total printed on the invoice and the purchase order. A mismatch goes to a person with both numbers side by side. The model may explain the result afterward, quoting the numbers code made.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run the same invoices with the motif off and on</h2><p>Seeded, so you see the same invoices I do. Change the volume and how often the model misreads a field. With the motif off, the model also does the arithmetic and slips on 2 in 100 invoices. All rates are illustrative, chosen to make the shape visible. None of them is measured from a real model.</p></div>
+  <div class="sim" id="sim-cic">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>Invoices: <output data-out="n">200</output></span><input type="range" data-ctl="n" min="50" max="1000" step="50" value="200"></label>
+      <label class="ctl"><span>Model misreads a field: <output data-out="ext">2.0%</output></span><input type="range" data-ctl="ext" min="0" max="100" step="5" value="20"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Animated flow of invoices through the circuit. The counters below give the same information."></canvas></div>
+    <div class="counters" style="--n:4" aria-live="polite">
+      <div class="counter"><div class="v" data-c="proc">0</div><div class="l">Invoices processed</div></div>
+      <div class="counter bad"><div class="v" data-c="wrong">0</div><div class="l">Totals wrong in the payment run</div></div>
+      <div class="counter bad"><div class="v" data-c="usd">$0</div><div class="l">Dollars misstated</div></div>
+      <div class="counter guard"><div class="v" data-c="person">0</div><div class="l">Sent to a person</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. Supplier names are fictional, tax rates are made up, and the error rates are knobs you set.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel stepper" id="cic-step">
+      <h3>Follow one invoice: where is each number made?</h3>
+      <p class="sub">Switch the motif off and on above and step through the same invoice.</p>
+      <div class="row"><button type="button" class="btn" data-act="prev">&#8592; Back</button><button type="button" class="btn" data-act="next">Next step &#8594;</button><button type="button" class="btn" data-act="another">Another invoice</button><button type="button" class="btn" data-act="bad">Show one that goes wrong</button></div>
+      <div class="stepnav"></div>
+      <div class="stepbody"></div>
+    </div>
+    <div class="panel">
+      <h3>Your runs</h3>
+      <p class="sub">Each finished run is logged here. Try the same settings with the motif off, then on.</p>
+      <div class="scroll-x"><table class="t runs" id="cic-runs"><thead><tr><th>Motif</th><th class="n">Invoices</th><th class="n">Misread</th><th class="n">Wrong</th><th class="n">Misstated</th><th class="n">To a person</th></tr></thead><tbody><tr class="empty"><td colspan="6">No runs yet. Press Play.</td></tr></tbody></table></div>
+      <p class="note" style="margin-top:14px">What to look for: with the motif off, wrong totals reach the payment run and nobody sees them. With it on, the same misreads turn into a short queue for a person, and the arithmetic slips disappear because the model no longer does arithmetic. Push the volume and the misread rate up and a few wrong totals still get through with the motif on. That's the hole described under the hard parts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Write the schema first.</b> Fields, types and units: quantity is an integer, unit price is a decimal in a named currency, tax rate is a percentage. If a field can be missing, say so.</li>
+    <li><b>The model fills the schema and nothing else.</b> Use the structured-output or function-calling mode of whichever API you use, so the shape is enforced. The model never writes a total, a tax amount or a discount.</li>
+    <li><b>Validate every field.</b> Types, units, plausible ranges, known suppliers, required fields. Reject and ask again before anything is computed.</li>
+    <li><b>Code computes.</b> Whole cents or decimal arithmetic, one rounding rule, versioned and tested. The same input gives the same output every time, and you can prove it.</li>
+    <li><b>Check against something the model didn't write.</b> The total printed on the document, the purchase order, the goods receipt, last month's figure. A mismatch goes to a person with both numbers in front of them.</li>
+    <li><b>Give every number a receipt.</b> Which function, which version, which inputs. If a figure can't be traced to a function call, it doesn't get shown or paid.</li>
+    <li><b>Let the model explain last.</b> It can turn the result into a plain sentence, quoting the computed numbers. It doesn't recompute them.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when a number leaves the building</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Someone will pay, ship, dose, file or sign on the number.</li>
+      <li>The arithmetic is known and stable: totals, tax, discounts, interest, unit conversions.</li>
+      <li>An auditor or regulator will ask how the figure was made.</li>
+      <li>The same kind of calculation runs thousands of times, so a small error rate becomes real money.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The figure is a rough estimate a person will read as a draft, such as a quick sizing in a brainstorm. Label it as an estimate and move on.</li>
+      <li>The judgment itself is the point, such as a forecast or a risk score. Then the model's reasoning needs review, which is a different motif.</li>
+      <li>There's no stable rule to encode yet. Write the rule down with the people who own it first.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Precise garbage</h3><p>If the model reads 1,250 as 125.0, code does perfect arithmetic on the wrong input. The cross-checks are what catch this, which is why they matter more than the calculator.</p></div>
+    <div><h3>Nothing to check against</h3><p>Some documents have no printed total, and a purchase order often carries no tax. A misread tax rate on such an invoice passes every check. The simulation leaves this hole open on purpose: it's where the remaining wrong totals come from with the motif on. A second, independent reader of the tax field closes most of it.</p></div>
+    <div><h3>Someone has to own the calculators</h3><p>Building and testing them is slow, unglamorous work, and the rules change: tax rates, rounding rules, currencies with zero or three decimals. A tested calculator with an old rule is consistently wrong.</p></div>
+    <div><h3>The person queue can go stale</h3><p>If the checks flag too much, people start approving the queue without reading it. Tune the tolerances so what reaches a person is rare and worth their time.</p></div>
+    <div><h3>A code interpreter isn't a calculator</h3><p>Letting the model write and run Python is useful for analysis. But it still writes a fresh formula each time. For a number someone pays, you want the formula written once, tested and owned.</p></div>
+    <div><h3>More moving parts</h3><p>Schema, validator, calculator, checks and logging. Each is simple, and together they're more to run than one prompt. That's the price of a number you can defend.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: two readers</h3><p>Two different models fill the same schema independently. Where they disagree, a person decides. Useful when there's nothing printed to check against.</p></div>
+    <div><h3>Variant: rules people can sign</h3><p>Put business rules in decision tables, for example in the DMN standard, so a tax lead or a pharmacist can read and approve the rule itself.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Count in Code makes the amount right. Once-Only Key makes sure it's paid once.</p></div>
+    <div><h3>Related: Read-Back (M4, coming soon)</h3><p>After the payment run posts, re-read the ledger and compare it with the computed figures.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>The calculator is exactly the kind of small, tested program the model can help build once, which plain code then runs every day.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>An agent whose numbers come from code with receipts has a track record you can measure cleanly: how often it misreads a field. That's a record it can earn freedom on.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Pick the model you like. Own the calculator.</h2></div>
+  <div class="tools">
+    <div><h3>Schema-constrained output</h3><p>Structured Outputs in the OpenAI API, structured outputs in Anthropic's Claude API, structured output in the Google Gemini API, structured outputs in Azure OpenAI, and structured output in Amazon Bedrock.</p></div>
+    <div><h3>Schemas in code</h3><p>Pydantic in Python and Zod in TypeScript, which the OpenAI and Gemini SDKs accept directly.</p></div>
+    <div><h3>Calculators</h3><p>Your own functions in any language, using decimal or whole-cent arithmetic, with a test suite and a version number.</p></div>
+    <div><h3>Rules people can read</h3><p>Decision tables in DMN, an OMG standard, run by an engine such as Drools from Apache KIE.</p></div>
+    <div><h3>The agent's flow</h3><p>Any tool-calling agent framework, for example LangGraph, with the calculator exposed as a tool the agent must call.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS or Azure, or an open model you host. The motif doesn't care which.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 40 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day40-deterministic-core/">Never Let an AI Agent Do the Math</a>.</p></div>
+  <ol class="sources">
+    <li>N. Dziri et al., <a href="https://arxiv.org/abs/2305.18654" target="_blank" rel="noopener">Faith and Fate: Limits of Transformers on Compositionality</a>, NeurIPS 2023, and the Ai2 summary <a href="https://allenai.org/blog/faith-and-fate-limits-of-transformers-on-compositionality-d90726d635ef" target="_blank" rel="noopener">Faith and Fate: Limits of Transformers on Compositionality</a> (GPT-4 zero-shot multiplication accuracy).</li>
+    <li>Thinking Machines Lab, <a href="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/" target="_blank" rel="noopener">Defeating Nondeterminism in LLM Inference</a>, 10 September 2025 (1,000 completions at temperature 0, 80 unique).</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener">Structured model outputs</a>.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener">Structured outputs</a>.</li>
+    <li>Google, <a href="https://ai.google.dev/gemini-api/docs/structured-output" target="_blank" rel="noopener">Structured outputs (Gemini API)</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/ai-foundry/openai/how-to/structured-outputs" target="_blank" rel="noopener">How to use structured outputs with Azure OpenAI</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.html" target="_blank" rel="noopener">Structured output in Amazon Bedrock</a>.</li>
+    <li>Object Management Group, <a href="https://www.omg.org/spec/DMN/" target="_blank" rel="noopener">DMN: Decision Model and Notation</a>.</li>
+    <li>Apache KIE, <a href="https://kie.apache.org/docs/10.1.x/drools/drools/DMN/index.html" target="_blank" rel="noopener">Decision Model and Notation (DMN) in Drools</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Where does your agent make its own numbers?</h3><p>I'm happy to look at one workflow with you and find the places a model is doing arithmetic it shouldn't.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-count-in-code.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>
