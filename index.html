@@ -36,6 +36,10 @@
     <li><a class="link" href="./" aria-current="page">Motifs</a></li>
     <li><a class="link" href="count-in-code/">Count in Code</a></li>
     <li><a class="link" href="once-only-key/">Once-Only Key</a></li>
+    <li><a class="link" href="budget-fuse/">Budget Fuse</a></li>
+    <li><a class="link" href="read-back/">Read-Back</a></li>
+    <li><a class="link" href="quarantined-reading/">Quarantined Reading</a></li>
+    <li><a class="link" href="sampled-approval/">Sampled Approval</a></li>
     <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
     <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
   </ul></nav>
@@ -81,7 +85,7 @@
 </section>
 
 <section class="sec" id="catalog" aria-labelledby="cat-h">
-  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Six motifs to start</h2><p>Two are live with simulations. The other four are drawn and defined, and their pages are on the way.</p></div>
+  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Six motifs to start</h2><p>All six are live, each with a simulation you can switch on and off. More are on the way.</p></div>
   <div class="catalog">
     <a class="card" href="count-in-code/">
       <div class="top"><span class="num">M1</span><span class="fam">Keep it correct</span></div>
@@ -107,7 +111,7 @@
       <p>Every agent action carries a key built from the business intent. The system of record never uses a key twice.</p>
       <span class="status live">Live simulation &#8594;</span>
     </a>
-    <div class="card soon">
+    <a class="card" href="budget-fuse/">
       <div class="top"><span class="num">M3</span><span class="fam">Keep it contained</span></div>
       <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Budget Fuse glyph"><defs><marker id="g3-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><path d="M40 30 C 10 10, 10 86, 40 66" class="e-ai flow" marker-end="url(#g3-a)"/>
 <circle cx="56" cy="48" r="18" class="n-ai"/>
@@ -117,9 +121,9 @@
 <rect x="132" y="30" width="32" height="36" rx="6" class="n-sys"/></svg></div>
       <h3>Budget Fuse</h3>
       <p>A spend and loop limit outside the agent that trips, and stays tripped until a person resets it.</p>
-      <span class="status soon">Coming soon</span>
-    </div>
-    <div class="card soon">
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="read-back/">
       <div class="top"><span class="num">M4</span><span class="fam">Keep it correct</span></div>
       <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Read-Back glyph"><defs><marker id="g4-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g4-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="42" y1="38" x2="112" y2="38" class="e flow" marker-end="url(#g4-i)"/>
 <path d="M120 62 C 100 86, 70 86, 54 66" class="e-g flow" marker-end="url(#g4-g)"/>
@@ -127,10 +131,10 @@
 <rect x="118" y="20" width="44" height="50" rx="7" class="n-sys"/>
 <rect x="38" y="58" width="22" height="22" rx="5" class="n-guard blink"/><text x="49" y="75" text-anchor="middle" class="tt" font-size="15" font-weight="700">=</text></svg></div>
       <h3>Read-Back</h3>
-      <p>After acting, the agent re-reads the system of record and compares what happened with what it meant to do.</p>
-      <span class="status soon">Coming soon</span>
-    </div>
-    <div class="card soon">
+      <p>After the agent acts, code re-reads the system of record and compares what is stored with what was meant.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="quarantined-reading/">
       <div class="top"><span class="num">M5</span><span class="fam">Keep it contained</span></div>
       <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Quarantined Reading glyph"><defs><marker id="g5-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g5-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g5-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="14" width="72" height="68" rx="9" class="n-src e-dash" style="stroke:var(--red)"/>
 <circle cx="36" cy="48" r="16" class="n-ai"/>
@@ -140,9 +144,9 @@
 <circle cx="144" cy="48" r="17" class="n-ai"/></svg></div>
       <h3>Quarantined Reading</h3>
       <p>Untrusted text is read by a reader with no tools. Only structured fields cross over to the agent that acts.</p>
-      <span class="status soon">Coming soon</span>
-    </div>
-    <div class="card soon">
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="sampled-approval/">
       <div class="top"><span class="num">M6</span><span class="fam">Keep people in charge</span></div>
       <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Sampled Approval glyph"><defs><marker id="g6-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g6-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><g class="f-gray"><circle cx="14" cy="64" r="6"/><circle cx="32" cy="64" r="6"/><circle cx="68" cy="64" r="6"/><circle cx="86" cy="64" r="6"/><circle cx="122" cy="64" r="6"/></g>
 <circle cx="50" cy="64" r="6" class="f-g"/><circle cx="104" cy="64" r="6" class="f-g"/>
@@ -152,8 +156,8 @@
 <rect x="148" y="48" width="18" height="32" rx="4" class="n-sys"/></svg></div>
       <h3>Sampled Approval</h3>
       <p>People review a risk-weighted sample of actions, with a floor that never reaches zero, instead of approving everything.</p>
-      <span class="status soon">Coming soon</span>
-    </div>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
   </div>
 </section>
 

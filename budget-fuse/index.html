@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budget Fuse · Agent Motif M3</title>
+<meta name="description" content="Agent Motif M3, Budget Fuse: a spend, rate and loop limit outside the agent that trips and stays tripped until a person resets it. A seeded simulation of 16 agents running through one night, some caught in loops.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/budget-fuse/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Budget Fuse · one bad loop, one capped night">
+<meta property="og:description" content="Agent Motif M3. Watch a looping agent burn spend until morning, then switch the fuse on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/budget-fuse/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/budget-fuse.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Budget Fuse · one bad loop, one capped night">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Budget Fuse · one bad loop, one capped night">
+<meta name="twitter:description" content="Agent Motif M3. Watch a looping agent burn spend until morning, then switch the fuse on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/budget-fuse.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../count-in-code/">Count in Code</a></li>
+    <li><a class="link" href="../once-only-key/">Once-Only Key</a></li>
+    <li><a class="link" href="../budget-fuse/" aria-current="page">Budget Fuse</a></li>
+    <li><a class="link" href="../read-back/">Read-Back</a></li>
+    <li><a class="link" href="../quarantined-reading/">Quarantined Reading</a></li>
+    <li><a class="link" href="../sampled-approval/">Sampled Approval</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+table.t tr.warn td{background:var(--amber-soft)}
+#bf-log td.k{white-space:nowrap}
+#bf-log .who-sm{display:none;font-family:var(--f-mono);font-size:.95rem}
+@media (max-width:720px){#bf-log .ag{display:none}#bf-log .who-sm{display:inline}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M3 · Keep it contained</div>
+    <h1>Budget Fuse</h1>
+    <p class="def">A spend, rate and loop limit that lives <strong>outside the agent</strong>. It trips when a limit is crossed and stays tripped until a person resets it.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it contained</span>
+      <span><b>Answers</b> one bad loop running all night</span>
+      <span><b>From</b> Architecture of the Day, Day 7</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Budget Fuse glyph"><defs><marker id="g3-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g3-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><path d="M40 30 C 10 10, 10 86, 40 66" class="e-ai flow" marker-end="url(#g3-a)"/>
+<circle cx="56" cy="48" r="18" class="n-ai"/>
+<line x1="76" y1="48" x2="96" y2="48" class="e"/>
+<path d="M96 48 l6 -8 l6 16 l6 -8" class="e-bad blink"/>
+<line x1="114" y1="48" x2="128" y2="48" class="e" marker-end="url(#g3-i)"/>
+<rect x="132" y="30" width="32" height="36" rx="6" class="n-sys"/></svg><span>M3 glyph: a looping agent, a fuse, then the systems it calls</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Friday, 7:40 PM. Everyone has gone home.</h2></div>
+  <div class="prose">
+    <p>A finance team in Toronto leaves its matching agent running over the weekend close. At 7:40 PM the agent calls a vendor lookup tool, and the tool returns an error. The agent's instructions say to retry, so it retries. Then again, and again.</p>
+    <p>Each retry sends the whole conversation back to the model, and the conversation grows with every failed attempt, so each call costs more than the one before. Nothing crashes. The gateway in front of the model sees a steady stream of ordinary, well-formed requests and lets every one through.</p>
+    <p>At 7 AM someone opens the cost dashboard. The agent spent close to a thousand dollars overnight and matched nothing. (Illustrative story and numbers. Most teams running agents have a smaller version of it.)</p>
+  </div>
+  <p class="pull">An agent can't be trusted to notice its own loop. The thing that stops it has to sit outside it, and it has to stay stopped.</p>
+  <div class="prose">
+    <p>Retry loops are only one shape. A planner can re-plan forever with slightly different steps each time. Two agents can keep asking each other questions. A traditional API gateway counts requests, and all three look like healthy traffic to it. What gives them away is spend, call rate and the same call repeated, counted per agent by something the agent can't reach.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The agent calls. The fuse counts. A person resets.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 404" role="img" aria-labelledby="fw-t"><title id="fw-t">Budget Fuse circuit: the AI agent calls models and tools through a fuse at the gateway that counts spend, call rate and repeated calls. When a limit is crossed the fuse trips and stays tripped, the owner gets one alert, and only a person resets it. Every call is tagged in a cost ledger.</title><defs><marker id="fw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="fw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="fw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="fw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="130" cy="170" r="72" class="n-ai"/><text x="130" y="160" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="130" y="187" text-anchor="middle" class="t2" font-size="15">plans and</text><text x="130" y="206" text-anchor="middle" class="t2" font-size="15">calls tools</text><path d="M92,108 C 60,40 200,40 168,108" class="e-bad e-dash" marker-end="url(#fw-r)"/><text x="130" y="30" text-anchor="middle" class="tr" font-size="16" font-weight="600">loops: retry, re-plan,</text><text x="130" y="50" text-anchor="middle" class="tr" font-size="16" font-weight="600">agents calling each other</text><text x="130" y="270" text-anchor="middle" class="tr" font-size="16" font-weight="600">holds no key to its fuse</text><line x1="204" y1="170" x2="290" y2="170" class="e-ai" marker-end="url(#fw-a)"/><rect x="294" y="104" width="236" height="132" rx="12" class="n-guard"/><text x="412.0" y="157" text-anchor="middle" class="tt" font-size="20" font-weight="650">Budget Fuse</text><text x="412.0" y="179" text-anchor="middle" class="t2" font-size="16">outside the agent</text><text x="412.0" y="201" text-anchor="middle" class="t2" font-size="16">spend · rate · loop count</text><path d="M532,150 C 580,150 580,96 626,96" class="e" marker-end="url(#fw-i)"/><path d="M532,190 C 580,190 580,244 626,244" class="e" marker-end="url(#fw-i)"/><rect x="630" y="48" width="210" height="96" rx="12" class="n-sys"/><text x="735.0" y="93" text-anchor="middle" class="t" font-size="20" font-weight="650">Model APIs</text><text x="735.0" y="115" text-anchor="middle" class="t2" font-size="16">any provider</text><rect x="630" y="196" width="210" height="96" rx="12" class="n-sys"/><text x="735.0" y="241" text-anchor="middle" class="t" font-size="20" font-weight="650">Tools and APIs</text><text x="735.0" y="263" text-anchor="middle" class="t2" font-size="16">ERP, CRM, search</text><line x1="842" y1="96" x2="896" y2="140" class="e" marker-end="url(#fw-i)"/><line x1="842" y1="244" x2="896" y2="200" class="e" marker-end="url(#fw-i)"/><rect x="900" y="110" width="190" height="120" rx="12" class="n-sys"/><text x="995.0" y="157" text-anchor="middle" class="t" font-size="20" font-weight="650">Cost ledger</text><text x="995.0" y="179" text-anchor="middle" class="t2" font-size="16">every call tagged:</text><text x="995.0" y="201" text-anchor="middle" class="t2" font-size="16">agent, task, owner</text><line x1="380" y1="238" x2="380" y2="318" class="e-g" marker-end="url(#fw-g)"/><text x="370" y="286" text-anchor="end" class="tt" font-size="16" font-weight="600">trips and latches</text><path d="M460,318 L460,242" class="e-g e-dash" marker-end="url(#fw-g)"/><text x="472" y="286" text-anchor="start" class="tt" font-size="16" font-weight="600">a person resets</text><rect x="294" y="322" width="236" height="74" rx="12" class="n-src"/><text x="412.0" y="356" text-anchor="middle" class="t" font-size="20" font-weight="650">Owner</text><text x="412.0" y="378" text-anchor="middle" class="t2" font-size="16">gets one alert</text></svg><svg class="tall" viewBox="0 0 400 836" role="img" aria-labelledby="ft-t"><title id="ft-t">Budget Fuse circuit, top to bottom: AI agent, the fuse at the gateway, model APIs and tools, the cost ledger, and the owner who gets one alert and resets the fuse.</title><defs><marker id="ft-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ft-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ft-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ft-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><text x="200" y="22" text-anchor="middle" class="tr" font-size="17" font-weight="600">loops: retry, re-plan,</text><text x="200" y="44" text-anchor="middle" class="tr" font-size="17" font-weight="600">agents calling each other</text><path d="M146,106 C 110,50 290,50 254,106" class="e-bad e-dash" marker-end="url(#ft-r)"/><circle cx="200" cy="160" r="70" class="n-ai"/><text x="200" y="150" text-anchor="middle" class="ta" font-size="23" font-weight="700">AI agent</text><text x="200" y="179" text-anchor="middle" class="t2" font-size="17">plans and</text><text x="200" y="200" text-anchor="middle" class="t2" font-size="17">calls tools</text><line x1="200" y1="232" x2="200" y2="262" class="e-ai" marker-end="url(#ft-a)"/><rect x="60" y="266" width="280" height="116" rx="12" class="n-guard"/><text x="200.0" y="310" text-anchor="middle" class="tt" font-size="23" font-weight="650">Budget Fuse</text><text x="200.0" y="334" text-anchor="middle" class="t2" font-size="18">outside the agent</text><text x="200.0" y="358" text-anchor="middle" class="t2" font-size="18">spend · rate · loop count</text><line x1="150" y1="384" x2="128" y2="414" class="e" marker-end="url(#ft-i)"/><line x1="250" y1="384" x2="272" y2="414" class="e" marker-end="url(#ft-i)"/><rect x="60" y="418" width="134" height="96" rx="12" class="n-sys"/><text x="127.0" y="463" text-anchor="middle" class="t" font-size="21" font-weight="650">Models</text><text x="127.0" y="485" text-anchor="middle" class="t2" font-size="16">any provider</text><rect x="206" y="418" width="134" height="96" rx="12" class="n-sys"/><text x="273.0" y="463" text-anchor="middle" class="t" font-size="21" font-weight="650">Tools</text><text x="273.0" y="485" text-anchor="middle" class="t2" font-size="16">ERP, CRM</text><line x1="200" y1="516" x2="200" y2="544" class="e" marker-end="url(#ft-i)"/><rect x="60" y="548" width="280" height="92" rx="12" class="n-sys"/><text x="200.0" y="591" text-anchor="middle" class="t" font-size="23" font-weight="650">Cost ledger</text><text x="200.0" y="615" text-anchor="middle" class="t2" font-size="18">agent, task, owner</text><path d="M60,320 C 26,320 26,320 26,400 L26,700 C 26,724 34,724 56,724" class="e-g" marker-end="url(#ft-g)"/><text x="40" y="660" text-anchor="start" class="tt" font-size="17" font-weight="600">trips, one alert</text><rect x="60" y="682" width="280" height="84" rx="12" class="n-src"/><text x="200.0" y="721" text-anchor="middle" class="t" font-size="23" font-weight="650">Owner</text><text x="200.0" y="745" text-anchor="middle" class="t2" font-size="18">gets one alert</text><path d="M340,724 C 374,724 374,724 374,640 L374,340 C 374,320 366,320 344,320" class="e-g e-dash" marker-end="url(#ft-g)"/><text x="398" y="794" text-anchor="end" class="tt" font-size="18" font-weight="600">only a person resets it</text><text x="200" y="822" text-anchor="middle" class="tr" font-size="18" font-weight="600">The agent holds no key to its fuse.</text></svg>
+    <figcaption><b>Fig. 2</b>Every call from the agent to a model or a tool passes through the fuse at the gateway. The fuse keeps three counters per agent (spend tonight, calls a minute, the same call repeated) and one for spend per team. When a counter crosses its limit the fuse trips: calls stop for that agent, the owner gets one alert, and the fuse stays off until a person resets it. The agent has no credentials for the fuse, so it can't raise or reset its own limit. Every call is tagged with agent, task and owner in a cost ledger.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run one night of sixteen agents with the motif off and on</h2><p>Four teams in four cities, sixteen agents, 7 PM to 7 AM. Choose how many loops happen tonight. Turn the fuse on, then try a fuse that resets itself after an hour, and a fuse set too tight for the work. All costs and rates are illustrative.</p></div>
+  <div class="sim" id="sim-bf">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <div class="ctl"><span>After a trip</span><div class="seg" data-ctl="after" role="group" aria-label="What the fuse does after it trips"><button type="button" data-v="latch" aria-pressed="true">Stays off</button><button type="button" data-v="auto" aria-pressed="false">Resets in 1 h</button></div></div>
+      <label class="ctl"><span>Fuse per agent: <output data-out="fuse">$150</output></span><input type="range" data-ctl="fuse" min="25" max="400" step="25" value="150"></label>
+      <label class="ctl"><span>Loops tonight: <output data-out="loops">3</output></span><input type="range" data-ctl="loops" min="0" max="5" step="1" value="3"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="One night of sixteen agents shown as lanes across time, with a chart of dollars spent. The counters, the night log and the explanation below give the same information."></canvas></div>
+    <div class="counters" style="--n:5" aria-live="polite">
+      <div class="counter"><div class="v" data-c="usd">$0</div><div class="l">Dollars spent</div></div>
+      <div class="counter bad"><div class="v" data-c="waste">$0</div><div class="l">Dollars burned in loops</div></div>
+      <div class="counter"><div class="v" data-c="calls">0</div><div class="l">Model and tool calls</div></div>
+      <div class="counter guard"><div class="v" data-c="trips">0</div><div class="l">Fuses tripped (one alert each)</div></div>
+      <div class="counter bad"><div class="v" data-c="blocked">0</div><div class="l">Healthy tasks blocked</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. Teams and agents are fictional; costs per call, call rates and loop shapes are made up to show the pattern.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The night log, latest first</h3>
+      <p class="sub">Red rows are loops nobody stopped. Teal rows are a fuse tripping on a loop. Amber rows are a fuse stopping healthy work, a team fuse, or a fuse resetting itself.</p>
+      <div class="scroll-x"><table class="t" id="bf-log"><thead><tr><th>Time</th><th class="ag">Agent</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>The latest incident, explained</h3>
+      <p class="sub">Why the agent didn't stop itself, what the fuse counted and what it cost.</p>
+      <div id="bf-explain"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try four runs with the same loops: motif off, on and latched, on but resetting itself, and latched with the fuse at $100.</p>
+    <div class="scroll-x"><table class="t runs" id="bf-runs"><thead><tr><th>Motif and fuse</th><th class="n">Loops</th><th class="n">Spent</th><th class="n">Burned in loops</th><th class="n">Trips</th><th class="n">Healthy blocked</th></tr></thead><tbody><tr class="empty"><td colspan="6">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: each loop shape is caught by a different counter. The retry loop repeats the same call, the two agents asking each other make too many calls a minute, and the re-planning loop only shows up in spend. A fuse that resets itself turns one alert into one every hour, and the loop keeps going. Push the fuse down to $100 and the month-end reconciliation, which is legitimate and expensive, gets stopped too. That's the honest cost of a fuse set too tight.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Route every call through one place.</b> Model calls and tool calls both go through a gateway the agent can't bypass. An agent that holds a provider's API key directly has no fuse.</li>
+    <li><b>Give every agent its own identity there.</b> A virtual key, a subscription or a project per agent, with a named owner. Limits per team or per company are too coarse to catch one agent.</li>
+    <li><b>Count three things per agent.</b> Spend in dollars, calls a minute, and the same call repeated. Each one catches a loop the others miss. Add a spend limit per team for leaks spread across many agents.</li>
+    <li><b>Set limits from real nights.</b> Log for a week or two before enforcing anything. Then set each fuse above the agent's busiest legitimate night, with month-end and other peaks in view.</li>
+    <li><b>Trip, alert once, stay off.</b> When a counter crosses its limit, refuse that agent's calls, send one alert to the owner, and keep refusing. The other agents keep running.</li>
+    <li><b>Only a person resets it.</b> The reset needs a person with the right role, after looking at what the agent was doing. The agent's own credentials can't change the limit or the state.</li>
+    <li><b>Keep the agent's own step limit too.</b> Frameworks can cap turns or graph steps inside the agent. That's useful and cheap, and it lives inside the thing that's misbehaving, so it isn't the fuse.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it on anything that runs while nobody watches</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Agents run unattended: overnight batches, weekends, scheduled jobs, always-on support.</li>
+      <li>An agent can retry, re-plan or call other agents, which is most agents.</li>
+      <li>Calls cost real money, or a tool on the other end can be hammered: a payments API, a supplier portal, a shared database.</li>
+      <li>Many agents share one provider account, so one runaway can use up everyone's quota.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>A person watches every run as it happens, such as an analyst using an assistant in a chat window. A session limit is enough.</li>
+      <li>You haven't measured normal spend yet. A guessed limit stops real work. Log first, then enforce.</li>
+      <li>The work is safety-critical and must finish, such as an incident response agent. Use a much higher fuse with an alert that pages someone at once, not a silent stop.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>A loop looks like a big job</h3><p>The gateway sees tokens, not intent. A month-end reconciliation and a stuck planner can spend at the same rate. The fuse can't tell them apart, which is why someone who knows the work has to set it.</p></div>
+    <div><h3>Most built-in limits reset themselves</h3><p>Vendor budgets and quotas usually run over a window and open again when it ends: a day, a month, a budget period. A loop that's still running simply resumes. The latch, staying off until a person resets it, is often the part you add yourself.</p></div>
+    <div><h3>Enforcement lags</h3><p>Cost is known after a response comes back, and several vendors say concurrent requests can push spend past the limit before enforcement catches up. Set the fuse with that overshoot in mind.</p></div>
+    <div><h3>Stopping mid-task leaves a mess</h3><p>An agent cut off halfway through a run may leave half-posted entries or a half-sent batch. Pair the fuse with Once-Only Key so a resumed run doesn't repeat what already happened, and with Read-Back to see where it stopped.</p></div>
+    <div><h3>Someone has to answer the alert</h3><p>A fuse that trips at 2 AM needs an owner who reads the alert in the morning, or sooner for critical work. Too many trips and people start resetting without looking, which is a fuse with no latch.</p></div>
+    <div><h3>One more component in the path</h3><p>Every call now goes through the gateway, which adds a little latency and a new thing that can fail. Decide whether a gateway outage blocks agents or lets them through, and write that down.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: fuse plus fallback</h3><p>Instead of stopping, a tripped fuse routes the agent to a smaller, cheaper model until a person looks. Kinder to legitimate work, and a loop still burns, only slower.</p></div>
+    <div><h3>Variant: the circuit breaker</h3><p>The classic circuit breaker from distributed systems trips after failures and often resets itself through a half-open trial call. For spend, the self-reset is exactly what a loop exploits, so the fuse keeps the manual reset.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>A retry storm is a spend problem and a duplicate problem. The fuse stops the storm; the key makes sure nothing in it was paid twice.</p></div>
+    <div><h3>Related: <a href="../read-back/">Read-Back (M4)</a> and <a href="../quarantined-reading/">Quarantined Reading (M5)</a></h3><p>After a trip, Read-Back shows what the agent actually changed before it stopped. And an injected instruction that tells an agent to loop is contained by both: the reader can't act, and the fuse caps the cost.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>Work that runs as compiled code instead of model calls can't loop on a prompt, and it costs little to run. The fuse matters most for the parts that still call a model at run time.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>An agent's fuse is a dial you can turn as it earns trust: a low limit while it's new, a higher one once its record shows clean nights. Trips are part of that record. Related: <a href="../sampled-approval/">Sampled Approval (M6)</a> for the people side.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Across vendors and layers</h2><p>Features and names change often, and some are in preview. Check each one's current documentation and plan before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>AI gateways</h3><p>LiteLLM virtual keys with a max budget, a budget window and token and request limits per key, user or team. Cloudflare AI Gateway policies with spend caps per user, model or provider. Kong's AI Rate Limiting Advanced plugin, which can limit by tokens or by cost.</p></div>
+    <div><h3>Cloud API management</h3><p>The llm-token-limit policy in Azure API Management: a token rate limit per minute and a token quota per hour, day, week, month or year, keyed per caller.</p></div>
+    <div><h3>Cloud budgets that block</h3><p>AWS Budgets AI budgets that block new Amazon Bedrock requests at the limit. Google Cloud spend cap budgets for the Gemini API and Vertex AI, which pause the service until the period ends or someone lifts the cap.</p></div>
+    <div><h3>Model provider limits</h3><p>OpenAI hard spend limits per organization, project or API key. Anthropic Console spend limits per organization and per workspace. Treat these as the outer fuse, not the per-agent one.</p></div>
+    <div><h3>Inside the agent</h3><p>LangGraph's recursion limit on graph steps and the OpenAI Agents SDK's max turns. Useful as a first stop, and they sit inside the agent, so keep the outer fuse as well.</p></div>
+    <div><h3>The latch and the alert</h3><p>A small table of fuse states your platform owns, read by the gateway on every call, with a reset that needs a person's role. Alerts to whatever your on-call already uses.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 7 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day07-ai-gateway/">One AI Agent. One Bad Loop.</a></p></div>
+  <ol class="sources">
+    <li>LiteLLM, <a href="https://docs.litellm.ai/docs/proxy/users" target="_blank" rel="noopener">Budgets, Rate Limits</a> (max_budget, budget_duration, tpm_limit and rpm_limit per key, user or team).</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/api-management/llm-token-limit-policy" target="_blank" rel="noopener">Azure API Management policy reference: llm-token-limit</a> (429 on the rate limit, 403 on the quota, concurrent requests can exceed the limit).</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-block-bedrock.html" target="_blank" rel="noopener">Blocking Amazon Bedrock usage with an AI budget</a> (access returns when a new period starts or the budget is raised).</li>
+    <li>Google Cloud, <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps" target="_blank" rel="noopener">Manage spend cap budgets</a> and <a href="https://docs.cloud.google.com/billing/docs/how-to/budgets" target="_blank" rel="noopener">Create, edit, or delete budgets and budget alerts</a> (an alerts-only budget doesn't cap spending).</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/spend-limits" target="_blank" rel="noopener">Spend limits</a> (hard limits per organization, project or API key; enforcement isn't instantaneous).</li>
+    <li>Anthropic, <a href="https://claude.com/blog/workspaces" target="_blank" rel="noopener">Workspaces in the Anthropic API Console</a> (monthly spend limits per workspace), and <a href="https://platform.claude.com/docs/en/api/beta/organization/spend_limits/set" target="_blank" rel="noopener">Set Spend Limit</a> (API reference).</li>
+    <li>Cloudflare, <a href="https://developers.cloudflare.com/ai-gateway/features/policies/" target="_blank" rel="noopener">AI Gateway policies</a> (spend caps per window; concurrent requests can push spend over the limit).</li>
+    <li>Kong, <a href="https://developer.konghq.com/plugins/ai-rate-limiting-advanced/" target="_blank" rel="noopener">AI Rate Limiting Advanced</a> (token and cost strategies; cost is applied from the next request).</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT" target="_blank" rel="noopener">GRAPH_RECURSION_LIMIT</a> (LangGraph).</li>
+    <li>OpenAI, <a href="https://openai.github.io/openai-agents-python/running_agents/" target="_blank" rel="noopener">Running agents</a> (Agents SDK, max_turns and MaxTurnsExceeded).</li>
+    <li>Martin Fowler, <a href="https://martinfowler.com/bliki/CircuitBreaker.html" target="_blank" rel="noopener">CircuitBreaker</a> (manual reset and the self-resetting half-open state).</li>
+  </ol>
+  <div class="cta">
+    <div><h3>What would one of your agents spend tonight if it looped?</h3><p>Send me how your agents reach their models and tools, and I'll tell you where the fuse should sit and what to count.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-budget-fuse.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

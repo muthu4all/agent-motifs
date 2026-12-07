@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Read-Back · Agent Motif M4</title>
+<meta name="description" content="Agent Motif M4, Read-Back: after an AI agent acts, code re-reads the system of record and compares it with the intent. A seeded simulation of an agent updating bookings on a 2009 screen, with wrong-row clicks, truncated fields and saves that never landed.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/read-back/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Read-Back · done is not the same as stored">
+<meta property="og:description" content="Agent Motif M4. Watch an agent report success on records it got wrong, then switch the motif on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/read-back/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/read-back.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Read-Back · done is not the same as stored">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Read-Back · done is not the same as stored">
+<meta name="twitter:description" content="Agent Motif M4. Watch an agent report success on records it got wrong, then switch the motif on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/read-back.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../count-in-code/">Count in Code</a></li>
+    <li><a class="link" href="../once-only-key/">Once-Only Key</a></li>
+    <li><a class="link" href="../budget-fuse/">Budget Fuse</a></li>
+    <li><a class="link" href="../read-back/" aria-current="page">Read-Back</a></li>
+    <li><a class="link" href="../quarantined-reading/">Quarantined Reading</a></li>
+    <li><a class="link" href="../sampled-approval/">Sampled Approval</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M4 · Keep it correct</div>
+    <h1>Read-Back</h1>
+    <p class="def">After the agent acts, code <strong>re-reads the system of record</strong> and compares what is stored with what was meant. A mismatch is undone or sent to a person before anything downstream uses it.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it correct</span>
+      <span><b>Answers</b> the click that landed one row too low</span>
+      <span><b>From</b> Architecture of the Day, Day 32</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Read-Back glyph"><defs><marker id="g4-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g4-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g4-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="42" y1="38" x2="112" y2="38" class="e flow" marker-end="url(#g4-i)"/>
+<path d="M120 62 C 100 86, 70 86, 54 66" class="e-g flow" marker-end="url(#g4-g)"/>
+<circle cx="26" cy="44" r="17" class="n-ai"/>
+<rect x="118" y="20" width="44" height="50" rx="7" class="n-sys"/>
+<rect x="38" y="58" width="22" height="22" rx="5" class="n-guard blink"/><text x="49" y="75" text-anchor="middle" class="tt" font-size="15" font-weight="700">=</text></svg><span>M4 glyph: the agent writes, the record is read back, a check compares</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Monday, 9:40 AM. The pediatrics clinic is full of adults.</h2></div>
+  <div class="prose">
+    <p>A hospital in Toronto books its outpatient clinics on a screen built in 2009. There's no API, so over the weekend an AI agent works through 140 rebookings the way a clerk would: find the patient's row, click it, change the clinic and the time, press Save, move on.</p>
+    <p>On Friday evening someone finally closed a notice banner that had sat above the grid for months. Every row moved up by one. The agent was working from where the rows used to be, so some of its clicks landed one row too low. It changed the next patient's booking, saw its own typing on the screen and reported "done". Its log shows 140 successes.</p>
+    <p>On Monday the pediatrics nurse finds a waiting room of people in their sixties holding diabetes files, and the diabetes clinic has a row of empty chairs. (The hospital, the people and every number on this page are illustrative. The failure is real.)</p>
+  </div>
+  <p class="pull">"Done" means the click happened. It doesn't mean the record changed.</p>
+  <div class="prose">
+    <p>The vendors know this. Anthropic's documentation for its computer-use tool says the model "sometimes acts as if its actions succeeded without explicitly checking their results", and suggests a screenshot after each step. That helps. But a screenshot is the same screen, read by the same model that just misread it. A field that silently cut a phone number to 12 characters still shows all 15 on the form. A save that never landed still shows the typed value.</p>
+    <p>Pilots solved a version of this long ago. When air traffic control gives a clearance, the pilot reads it back, and the controller listens to the read-back and corrects any mistake on the spot. The check comes from the other side of the conversation. In this motif, the system of record does the reading back and code does the listening.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The agent acts on the screen. Code reads the record. Only a match goes downstream.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 40 1100 360" role="img" aria-labelledby="rw-t"><title id="rw-t">Read-Back circuit: a work queue feeds the AI agent, which works a legacy screen and saves to the system of record. Code re-reads the stored record and compares it with the intent the agent wrote down as data. A match goes downstream to reminders and clinic lists; a mismatch is rolled back or held for a person.</title><defs><marker id="rw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="rw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="rw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="rw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="60" width="170" height="110" rx="12" class="n-sys"/><text x="95.0" y="102" text-anchor="middle" class="t" font-size="20" font-weight="650">Work queue</text><text x="95.0" y="124" text-anchor="middle" class="t2" font-size="16">updates to make</text><text x="95.0" y="146" text-anchor="middle" class="t2" font-size="16">from referrals</text><line x1="182" y1="115" x2="222" y2="115" class="e" marker-end="url(#rw-i)"/><circle cx="292" cy="115" r="68" class="n-ai"/><text x="292" y="105" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="292" y="132" text-anchor="middle" class="t2" font-size="15">plans each</text><text x="292" y="151" text-anchor="middle" class="t2" font-size="15">change</text><line x1="362" y1="115" x2="402" y2="115" class="e-ai" marker-end="url(#rw-a)"/><rect x="406" y="60" width="190" height="110" rx="12" class="n-sys"/><text x="501.0" y="102" text-anchor="middle" class="t" font-size="20" font-weight="650">Legacy screen</text><text x="501.0" y="124" text-anchor="middle" class="t2" font-size="16">clicks and types,</text><text x="501.0" y="146" text-anchor="middle" class="t2" font-size="16">no API, 2009</text><line x1="598" y1="115" x2="638" y2="115" class="e" marker-end="url(#rw-i)"/><text x="618" y="102" text-anchor="middle" class="t2" font-size="15" font-weight="600">save</text><rect x="642" y="60" width="200" height="110" rx="12" class="n-sys"/><text x="742.0" y="112" text-anchor="middle" class="t" font-size="20" font-weight="650">System of record</text><text x="742.0" y="134" text-anchor="middle" class="t2" font-size="16">the stored record</text><line x1="742" y1="172" x2="742" y2="236" class="e-g" marker-end="url(#rw-g)"/><text x="754" y="210" text-anchor="start" class="tt" font-size="16" font-weight="600">re-read</text><rect x="642" y="240" width="200" height="110" rx="12" class="n-guard"/><text x="742.0" y="282" text-anchor="middle" class="tt" font-size="20" font-weight="650">Read-back</text><text x="742.0" y="304" text-anchor="middle" class="t2" font-size="16">code compares</text><text x="742.0" y="326" text-anchor="middle" class="t2" font-size="16">stored vs intent</text><path d="M292,185 C 292,296 460,296 638,296" class="e-ai e-dash" marker-end="url(#rw-a)"/><text x="330" y="330" text-anchor="start" class="ta" font-size="16" font-weight="600">the intent, as data:</text><text x="330" y="352" text-anchor="start" class="ta" font-size="16" font-weight="500">patient, field, value</text><line x1="844" y1="318" x2="896" y2="318" class="e-g" marker-end="url(#rw-g)"/><text x="870" y="302" text-anchor="middle" class="tt" font-size="15" font-weight="600">match</text><rect x="900" y="260" width="190" height="100" rx="12" class="n-sys"/><text x="995.0" y="297" text-anchor="middle" class="t" font-size="20" font-weight="650">Downstream</text><text x="995.0" y="319" text-anchor="middle" class="t2" font-size="16">reminders,</text><text x="995.0" y="341" text-anchor="middle" class="t2" font-size="16">clinic lists</text><path d="M844,262 C 890,250 960,222 990,174" class="e-bad" marker-end="url(#rw-r)"/><text x="962" y="236" text-anchor="start" class="tr" font-size="16" font-weight="600">mismatch</text><rect x="900" y="60" width="190" height="110" rx="12" class="n-src"/><text x="995.0" y="102" text-anchor="middle" class="t" font-size="20" font-weight="650">Roll back</text><text x="995.0" y="124" text-anchor="middle" class="t2" font-size="16">or hold for</text><text x="995.0" y="146" text-anchor="middle" class="t2" font-size="16">a person</text><text x="742" y="384" text-anchor="middle" class="tt" font-size="17" font-weight="600">It reads the record, never the agent's own screenshot.</text></svg><svg class="tall" viewBox="-8 0 420 860" role="img" aria-labelledby="rt-t"><title id="rt-t">Read-Back circuit, top to bottom: work queue, AI agent, legacy screen, system of record, read-back that compares the stored record with the intent, then roll back or a person on a mismatch and downstream on a match.</title><defs><marker id="rt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="rt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="rt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="rt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="45" y="10" width="290" height="84" rx="12" class="n-sys"/><text x="190.0" y="49" text-anchor="middle" class="t" font-size="23" font-weight="650">Work queue</text><text x="190.0" y="73" text-anchor="middle" class="t2" font-size="18">updates to make</text><line x1="190" y1="96" x2="190" y2="122" class="e" marker-end="url(#rt-i)"/><circle cx="190" cy="196" r="70" class="n-ai"/><text x="190" y="186" text-anchor="middle" class="ta" font-size="23" font-weight="700">AI agent</text><text x="190" y="215" text-anchor="middle" class="t2" font-size="17">plans each</text><text x="190" y="236" text-anchor="middle" class="t2" font-size="17">change</text><line x1="190" y1="268" x2="190" y2="294" class="e-ai" marker-end="url(#rt-a)"/><rect x="45" y="298" width="290" height="84" rx="12" class="n-sys"/><text x="190.0" y="337" text-anchor="middle" class="t" font-size="23" font-weight="650">Legacy screen</text><text x="190.0" y="361" text-anchor="middle" class="t2" font-size="18">clicks and types, no API</text><line x1="190" y1="384" x2="190" y2="410" class="e" marker-end="url(#rt-i)"/><text x="200" y="402" text-anchor="start" class="t2" font-size="16" font-weight="600">save</text><rect x="45" y="414" width="290" height="84" rx="12" class="n-sys"/><text x="190.0" y="453" text-anchor="middle" class="t" font-size="23" font-weight="650">System of record</text><text x="190.0" y="477" text-anchor="middle" class="t2" font-size="18">the stored record</text><line x1="190" y1="500" x2="190" y2="526" class="e-g" marker-end="url(#rt-g)"/><text x="200" y="518" text-anchor="start" class="tt" font-size="17" font-weight="600">re-read</text><rect x="45" y="530" width="290" height="106" rx="12" class="n-guard"/><text x="190.0" y="569" text-anchor="middle" class="tt" font-size="23" font-weight="650">Read-back</text><text x="190.0" y="593" text-anchor="middle" class="t2" font-size="18">code compares</text><text x="190.0" y="617" text-anchor="middle" class="t2" font-size="18">stored vs intent</text><path d="M260,196 C 392,220 392,560 337,580" class="e-ai e-dash" marker-end="url(#rt-a)"/><text transform="translate(396,400) rotate(90)" text-anchor="middle" class="ta" font-size="17" font-weight="600">the intent, as data</text><path d="M120,638 L92,688" class="e-bad" marker-end="url(#rt-r)"/><path d="M260,638 L288,688" class="e-g" marker-end="url(#rt-g)"/><text x="98" y="664" text-anchor="end" class="tr" font-size="17" font-weight="600">mismatch</text><text x="284" y="664" text-anchor="start" class="tt" font-size="17" font-weight="600">match</text><rect x="0" y="692" width="184" height="96" rx="12" class="n-src"/><text x="92.0" y="737" text-anchor="middle" class="t" font-size="23" font-weight="650">Roll back</text><text x="92.0" y="761" text-anchor="middle" class="t2" font-size="18">or a person</text><rect x="196" y="692" width="184" height="96" rx="12" class="n-sys"/><text x="288.0" y="737" text-anchor="middle" class="t" font-size="23" font-weight="650">Downstream</text><text x="288.0" y="761" text-anchor="middle" class="t2" font-size="18">reminders, lists</text><text x="190" y="822" text-anchor="middle" class="tt" font-size="18" font-weight="600">It reads the record,</text><text x="190" y="846" text-anchor="middle" class="tt" font-size="18" font-weight="600">never the agent's screenshot.</text></svg>
+    <figcaption><b>Fig. 2</b>The agent plans each change and writes it down as data: which patient, which field, which value. It then works the legacy screen like a person would. Code re-reads the stored record through a different channel (a read-only database account, the app's own report or an export) and compares it field by field with the intent. A match is released to the reminder run. A mismatch is rolled back from the before-image, or held for a person when rolling back isn't safe.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Work through the same booking queue with the motif off and on</h2><p>An agent updates patient bookings on a 2009 screen with no API. Sometimes it slips: it clicks one row too low, a field silently cuts what it typed, or a save never lands. Reminders go out every hour from whatever the record holds. Switch the motif on, then try reading back from the agent's own screen instead of the record. Every rate is illustrative.</p></div>
+  <div class="sim" id="sim-rb">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <div class="ctl"><span>Read back from</span><div class="seg" data-ctl="src" role="group" aria-label="Where the read-back reads from"><button type="button" data-v="record" aria-pressed="true">The record</button><button type="button" data-v="screen" aria-pressed="false">Agent's screen</button></div></div>
+      <label class="ctl"><span>Updates: <output data-out="n">120</output></span><input type="range" data-ctl="n" min="40" max="300" step="20" value="120"></label>
+      <label class="ctl"><span>Agent slips: <output data-out="slip">5%</output></span><input type="range" data-ctl="slip" min="0" max="15" step="1" value="5"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Animated view of an AI agent updating bookings on a legacy screen, the stored patient record, the read-back check and the reminder runs over the following days. The counters and tables below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="upd">0</div><div class="l">Updates made</div></div>
+      <div class="counter bad"><div class="v" data-c="wrong">0</div><div class="l">Writes that went wrong</div></div>
+      <div class="counter guard"><div class="v" data-c="caught">0</div><div class="l">Caught by read-back</div></div>
+      <div class="counter bad"><div class="v" data-c="down">0</div><div class="l">Reached the reminder run</div></div>
+      <div class="counter"><div class="v" data-c="detect">&#8211;</div><div class="l">Average time to detect</div></div>
+      <div class="counter"><div class="v" data-c="reads">0</div><div class="l">Extra reads (the cost)</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. Patients, numbers and the hospital are fictional. Each update takes 2 minutes of clock time and each read-back 10 seconds, both made up.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The record, latest first</h3>
+      <p class="sub">Red rows hold something the agent didn't mean. Teal rows were caught by the read-back and fixed or held.</p>
+      <div class="scroll-x"><table class="t" id="rb-log"><thead><tr><th class="hide-sm">Clock</th><th>Patient</th><th>Meant</th><th class="hide-sm">Stored</th><th>Read-back</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>The latest slip, three views</h3>
+      <p class="sub">What the agent meant, what its screen showed, and what the record actually holds.</p>
+      <div id="rb-explain"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try three runs with the same settings: motif off, on reading the record, on reading the agent's screen.</p>
+    <div class="scroll-x"><table class="t runs" id="rb-runs"><thead><tr><th>Motif and source</th><th class="n">Updates</th><th class="n">Slips</th><th class="n">Went wrong</th><th class="n">Caught</th><th class="n">Reached run</th><th class="n">Detect</th><th class="n">Extra reads</th></tr></thead><tbody><tr class="empty"><td colspan="8">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, every slip reaches the reminder run and turns up days later, when a patient sits in the wrong clinic. Reading back the record catches all three kinds of slip within seconds. Reading back the agent's own screen catches only some wrong-row clicks, when the model happens to notice the name. It can't see a truncated field or a save that never landed, because the screen still shows what it typed.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Write the intent down as data before acting.</b> The record's ID plus at least two identifiers, the field and the new value. Hospitals already insist on two identifiers before treating a patient. The same rule works for records.</li>
+    <li><b>Read the record before the write.</b> Keep the before-image. It's what you roll back to, and it shows whether someone else changed the record while the agent was working.</li>
+    <li><b>Act through the screen.</b> Find rows by their text ("the row that says Ana Ruiz, MRN 204417"), never by position. That alone prevents many slips.</li>
+    <li><b>Read back through a different channel.</b> A read-only database account, the application's own report, an export or a change-data feed. Not the agent's screenshot, and not the agent's memory of what it did.</li>
+    <li><b>Compare in code, field by field.</b> The identifiers, the full stored value (its length too) and the count of records that changed. One update should change exactly one record.</li>
+    <li><b>On a mismatch, stop and fix before anything else.</b> Roll back from the before-image when that's safe, and redo the change by name. When it isn't safe, or the field can't hold the value, hold it for a person. Pause the batch if mismatches cluster.</li>
+    <li><b>Let downstream use only verified records.</b> The reminder run, the clinic list and the billing export read records marked as read back. Give the agent its own user ID, so the audit trail says who made each change.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it wherever "done" and "stored" can differ</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>An agent writes through a screen or a form: computer use, browser agents, RPA bots with an AI step.</li>
+      <li>The target system can change what you sent without an error: truncate, round, apply a default, drop a field.</li>
+      <li>Something downstream acts on the record: reminders, shipments, payments, letters, clinic lists.</li>
+      <li>Records look alike and sit next to each other: patients, accounts, policies, line items.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The agent only reads. There's nothing to read back.</li>
+      <li>The system returns the stored record in the same transaction as the write. Compare that response, and skip the second read.</li>
+      <li>You have no independent channel to read from. Then a read-back shares the agent's blind spot. Use small batches and a person instead, and push for a read-only view.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>A read-back can share the blind spot</h3><p>If the same model re-reads the same screenshot, it can misread it the same way twice. The simulation's "Agent's screen" setting shows how much that misses. The channel matters more than the check.</p></div>
+    <div><h3>Finding a second channel</h3><p>Old systems rarely offer a clean read path. A read-only database account needs a DBA who trusts you. A nightly report may be too late. Sometimes the first project is just getting a read-only view.</p></div>
+    <div><h3>Timing</h3><p>Some systems write later: batch jobs, queues, replicas that lag. An early read-back reports a false mismatch. Wait and re-read with a deadline, and treat "still not there" as a mismatch.</p></div>
+    <div><h3>Other people edit too</h3><p>A clerk may change the same record between the agent's write and the read-back. Compare against the before-image and the last-modified user, or the agent will roll back a person's legitimate change.</p></div>
+    <div><h3>Some things can't be undone</h3><p>Once a reminder or a payment has gone out, rolling back the record doesn't recall it. That's why downstream must wait for the read-back, not run beside it.</p></div>
+    <div><h3>It costs reads and time</h3><p>One extra read per write, a slower batch and a queue for a person. Against that, a wrong record found days later costs a patient's morning, a clerk's afternoon and some trust.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: read back by count</h3><p>After a batch of 20, check that the report shows exactly 20 changed records and that their totals add up. Cheap, and a good first layer when per-record reads are expensive.</p></div>
+    <div><h3>Variant: stage, verify, release</h3><p>Write into a holding state the downstream ignores, read it back, then release it. This keeps the window between a bad write and its first use close to zero.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Old systems often have no idempotency keys. Reading the record before a retry tells you whether the first attempt landed, so the agent doesn't do it twice.</p></div>
+    <div><h3>Related: <a href="../count-in-code/">Count in Code (M1)</a></h3><p>The comparison is code, not the model's opinion. Read-Back is Count in Code applied to the result of an action.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a> and <a href="../sampled-approval/">Sampled Approval (M6)</a></h3><p>A run of mismatches should trip the fuse and stop the batch. And a clean read-back record lets people review a smaller sample of the agent's work.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>The comparison is a small, tested function written once. Its results are the agent's track record: a low mismatch rate earns it bigger batches on its own, and a spike takes them back.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Any agent can click. You build the read-back.</h2></div>
+  <div class="tools">
+    <div><h3>Computer-use agents</h3><p>Anthropic's computer use tool, OpenAI's computer use tool, Google's Gemini Computer Use, computer use in Microsoft Copilot Studio, and Amazon Nova Act for browser workflows. They act on the screen. None of them reads your system of record for you.</p></div>
+    <div><h3>Screen-level checks</h3><p>UiPath's Verify execution option on activities like Type Into, which checks that the element shows the expected text. A useful first layer, still on the screen.</p></div>
+    <div><h3>Find by text, not position</h3><p>Playwright locators by role and visible text when the old app runs in a browser. The same idea for desktop apps through UI Automation selectors.</p></div>
+    <div><h3>A second channel to read</h3><p>A read-only database account, the application's report or export, or change data capture with Debezium, which streams every row-level change and shows exactly which rows a session touched.</p></div>
+    <div><h3>Hold for a person</h3><p>LangGraph interrupts, or the approval step in whatever orchestrator you use, to pause a mismatch until someone decides.</p></div>
+    <div><h3>Any model behind the agent</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS or Azure, or an open model. The read-back is plain code and doesn't care which.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 32 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day32-computer-use/">The AI Agent Clicked One Row Too Low</a>. For context on how fast these agents are improving: in the 2024 OSWorld benchmark, people completed about 72% of the tasks and the best model about 12%. Reported scores have climbed steeply since. A benchmark still scores whether a task finished, not whether each record is right.</p></div>
+  <ol class="sources">
+    <li>SKYbrary, <a href="https://skybrary.aero/articles/read-back-or-hear-back" target="_blank" rel="noopener">Read-back or Hear-back</a> and <a href="https://skybrary.aero/articles/atc-clearance" target="_blank" rel="noopener">ATC Clearance</a> (what must be read back under ICAO provisions, and the controller's duty to correct).</li>
+    <li>Anthropic, <a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener">Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku</a>, 22 October 2024.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool" target="_blank" rel="noopener">Computer use tool</a> (checking results after each step; human confirmation for consequential actions).</li>
+    <li>OpenAI, <a href="https://openai.com/index/introducing-operator/" target="_blank" rel="noopener">Introducing Operator</a>, 23 January 2025, and <a href="https://developers.openai.com/api/docs/guides/tools-computer-use" target="_blank" rel="noopener">Computer use</a> (API guide).</li>
+    <li>Google, <a href="https://blog.google/technology/google-deepmind/gemini-computer-use-model/" target="_blank" rel="noopener">Introducing the Gemini 2.5 Computer Use model</a>, 7 October 2025, and <a href="https://ai.google.dev/gemini-api/docs/computer-use" target="_blank" rel="noopener">Computer use</a> (Gemini API, safety decisions that require confirmation).</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/microsoft-copilot-studio/computer-use" target="_blank" rel="noopener">Automate web and desktop apps with computer use</a> (Copilot Studio).</li>
+    <li>AWS, <a href="https://aws.amazon.com/blogs/aws/build-reliable-ai-agents-for-ui-workflow-automation-with-amazon-nova-act-now-generally-available" target="_blank" rel="noopener">Amazon Nova Act now generally available</a>.</li>
+    <li>UiPath, <a href="https://docs.uipath.com/activities/other/latest/ui-automation/n-type-into" target="_blank" rel="noopener">Type Into</a> (Verify execution options) and <a href="https://docs.uipath.com/agents/automation-cloud/latest/user-guide-screenplay/best-practices" target="_blank" rel="noopener">ScreenPlay best practices</a>.</li>
+    <li>Playwright, <a href="https://playwright.dev/docs/locators" target="_blank" rel="noopener">Locators</a>.</li>
+    <li>Red Hat, <a href="https://docs.redhat.com/en/documentation/red_hat_build_of_debezium/2.1.4/html/debezium_user_guide/high-level-overview-of-debezium" target="_blank" rel="noopener">High level overview of Debezium</a>.</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">Interrupts (LangGraph)</a>.</li>
+    <li>The Joint Commission, <a href="https://jointcommission.org/-/media/tjc/documents/standards/national-patient-safety-goals/2024/npsg_chapter_hap_jan2024.pdf" target="_blank" rel="noopener">National Patient Safety Goals, hospital program</a> (NPSG.01.01.01, at least two patient identifiers).</li>
+    <li>T. Xie et al., <a href="https://arxiv.org/abs/2404.07972" target="_blank" rel="noopener">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments</a>, NeurIPS 2024.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Does your agent say "done" without looking?</h3><p>Show me the screen your agent works in and where its records end up, and I'll tell you where the read-back should read from.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-read-back.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

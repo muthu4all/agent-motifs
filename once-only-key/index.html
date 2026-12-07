@@ -36,6 +36,10 @@
     <li><a class="link" href="../">Motifs</a></li>
     <li><a class="link" href="../count-in-code/">Count in Code</a></li>
     <li><a class="link" href="../once-only-key/" aria-current="page">Once-Only Key</a></li>
+    <li><a class="link" href="../budget-fuse/">Budget Fuse</a></li>
+    <li><a class="link" href="../read-back/">Read-Back</a></li>
+    <li><a class="link" href="../quarantined-reading/">Quarantined Reading</a></li>
+    <li><a class="link" href="../sampled-approval/">Sampled Approval</a></li>
     <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
     <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
   </ul></nav>
@@ -171,7 +175,7 @@
     <div><h3>Variant: transport key plus intent key</h3><p>Let the queue drop exact copies cheaply with its own deduplication, and let the ledger catch the rest with the intent key.</p></div>
     <div><h3>Variant: outbox and inbox</h3><p>Write the decision and its key to an outbox table in the same transaction, and have consumers record processed keys in an inbox. The same idea applied at both ends.</p></div>
     <div><h3>Related: <a href="../count-in-code/">Count in Code (M1)</a></h3><p>Once-Only Key makes sure a payment happens once. Count in Code makes sure the amount on it is right.</p></div>
-    <div><h3>Related: Budget Fuse (M3, coming soon)</h3><p>A retry storm is also a spend problem. A fuse outside the agent stops the loop that keeps producing copies.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a></h3><p>A retry storm is also a spend problem. A fuse outside the agent stops the loop that keeps producing copies.</p></div>
     <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>Key derivation is a small, tested function written once. The model never runs it and never sees it.</p></div>
     <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Letting an agent release payments on its own is far easier to justify when a duplicate can't get through whatever the agent does. Refused duplicates are useful evidence in its track record.</p></div>
   </div>

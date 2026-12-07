@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sampled Approval · Agent Motif M6</title>
+<meta name="description" content="Agent Motif M6, Sampled Approval: people review a risk-weighted sample of agent actions, with a floor that never reaches zero, instead of approving everything. A seeded simulation of one working day with the motif off and on.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/sampled-approval/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Sampled Approval · review the right few, properly">
+<meta property="og:description" content="Agent Motif M6. Watch an approve-everything queue turn into a rubber stamp, then switch the motif on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/sampled-approval/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/sampled-approval.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Sampled Approval · review the right few, properly">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sampled Approval · review the right few, properly">
+<meta name="twitter:description" content="Agent Motif M6. Watch an approve-everything queue turn into a rubber stamp, then switch the motif on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/sampled-approval.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../count-in-code/">Count in Code</a></li>
+    <li><a class="link" href="../once-only-key/">Once-Only Key</a></li>
+    <li><a class="link" href="../budget-fuse/">Budget Fuse</a></li>
+    <li><a class="link" href="../read-back/">Read-Back</a></li>
+    <li><a class="link" href="../quarantined-reading/">Quarantined Reading</a></li>
+    <li><a class="link" href="../sampled-approval/" aria-current="page">Sampled Approval</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#sa-rates{display:grid;gap:10px}
+.sa-rate{display:grid;grid-template-columns:minmax(0,1fr) 4.4em 72px 3.4em;gap:4px 10px;align-items:center;font-size:1rem}
+.sa-rate .nm{font-weight:560}
+.sa-rate .bd{font:500 .9rem var(--f-mono);color:var(--ink-2)}
+.sa-rate .bar{height:12px;border-radius:6px;background:var(--sheet-2);border:1px solid var(--rule);overflow:hidden}
+.sa-rate .bar i{display:block;height:100%;background:var(--ink-2)}
+.sa-rate .pc{font:600 1rem var(--f-mono);text-align:right}
+.sa-rate .why{grid-column:1 / -1;font-size:.95rem;color:var(--ink-2);margin-top:-4px}
+.sa-rate.tight .bar i{background:var(--teal)}
+.sa-rate.tight .pc,.sa-rate.tight .why{color:var(--teal);font-weight:600}
+#sa-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#sa-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#sa-story p{margin:0 0 6px}
+#sa-log td{font-size:.98rem}
+#sa-log td:nth-child(3){white-space:nowrap}
+.sa-sm{display:none}
+@media (max-width:720px){.sa-sm{display:inline}}
+#simulation .simgrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){.sa-rate{grid-template-columns:minmax(0,1fr) 4.2em 3.2em}.sa-rate .bar{grid-column:1 / -1;grid-row:2}.sa-rate .why{grid-row:3}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M6 · Keep people in charge</div>
+    <h1>Sampled Approval</h1>
+    <p class="def">People don't approve every agent action. They review a <strong>risk-weighted sample</strong> with a floor that never reaches zero, and what they find changes what the agent may do alone.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep people in charge</span>
+      <span><b>Answers</b> approvals that turned into a rubber stamp</span>
+      <span><b>From</b> Architecture of the Day, Day 26</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Sampled Approval glyph"><defs><marker id="g6-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g6-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g6-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><g class="f-gray"><circle cx="14" cy="64" r="6"/><circle cx="32" cy="64" r="6"/><circle cx="68" cy="64" r="6"/><circle cx="86" cy="64" r="6"/><circle cx="122" cy="64" r="6"/></g>
+<circle cx="50" cy="64" r="6" class="f-g"/><circle cx="104" cy="64" r="6" class="f-g"/>
+<path d="M50 56 C 54 30, 70 22, 78 22" class="e-g flow"/><path d="M104 56 C 100 30, 92 22, 86 22" class="e-g flow"/>
+<circle cx="82" cy="20" r="11" class="n-guard blink"/>
+<line x1="132" y1="64" x2="146" y2="64" class="e" marker-end="url(#g6-i)"/>
+<rect x="148" y="48" width="18" height="32" rx="4" class="n-sys"/></svg><span>M6 glyph: most actions flow, a few are lifted out for a person</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Tuesday, 3:50 PM. Card 188 of 400.</h2></div>
+  <div class="prose">
+    <p>An online retailer runs its customer operations from Dublin. Its AI agent proposes refunds, credits, address changes and reships for customers from Austin to Singapore, and every action waits for a person to press Approve. Ana has been working through the queue since lunch. She's down to about six seconds a card.</p>
+    <p>Card 188 is a $41 refund for a customer in Toronto. It looks exactly like the 187 before it. What the card can't tell her is that the agent's prompt was updated at 12:30, and since then about one small refund in three pays back the whole order instead of the item that came back. Ana approves it. Her colleague has approved a dozen like it this afternoon.</p>
+    <p>The agent asked, as it was designed to. The people clicked, as the design taught them to. (Illustrative scene. Ana and the company are composites, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">A person who approves everything is a slow, expensive way of approving everything.</p>
+  <div class="prose">
+    <p>None of this is a character flaw. Automation bias, trusting a system because it's usually right, is one of the most studied effects in human factors. Parasuraman and Manzey's 2010 review found it in experts as well as novices, and found that training and instructions alone don't prevent it. Attention fades too: in Mackworth's 1948 clock experiments, people watching for a rare signal missed noticeably more of them within the first half hour. Hospitals know the same thing as alert fatigue, where clinicians override the great majority of the warnings their ordering systems show.</p>
+    <p>The EU AI Act names automation bias in Article 14 and asks that the people overseeing a high-risk system stay aware of it. The same article says oversight should be commensurate with the risks, the level of autonomy and the context of use. I read that as permission to spend attention where the risk is, and an obligation to prove the attention is real. Four hundred clicks a day does neither.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Code picks what a person sees. A floor keeps a random few. Findings move the rates.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 40 1100 380" role="img" aria-labelledby="sw-t"><title id="sw-t">Sampled Approval circuit: the AI agent proposes an action, a sampler written in code scores it, most actions run straight away, high-stakes, unusual and a random few go to a person who sees the evidence, approvals run, rejections never run, and findings tighten the sample for that class.</title><defs><marker id="sw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="sw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="sw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="sw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="100" cy="140" r="72" class="n-ai"/><text x="100" y="130" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="100" y="157" text-anchor="middle" class="t2" font-size="15">proposes</text><text x="100" y="176" text-anchor="middle" class="t2" font-size="15">an action</text><line x1="174" y1="140" x2="226" y2="140" class="e-ai" marker-end="url(#sw-a)"/><rect x="230" y="80" width="220" height="120" rx="12" class="n-guard"/><text x="340.0" y="127" text-anchor="middle" class="tt" font-size="20" font-weight="650">Sampler (code)</text><text x="340.0" y="149" text-anchor="middle" class="t2" font-size="16">scores stakes, novelty</text><text x="340.0" y="171" text-anchor="middle" class="t2" font-size="16">floor never 0%</text><line x1="452" y1="140" x2="866" y2="140" class="e" marker-end="url(#sw-i)"/><text x="660" y="126" text-anchor="middle" class="t2" font-size="16" font-weight="500">most actions run straight away, logged</text><rect x="870" y="80" width="220" height="120" rx="12" class="n-sys"/><text x="980.0" y="127" text-anchor="middle" class="t" font-size="20" font-weight="650">Systems of record</text><text x="980.0" y="149" text-anchor="middle" class="t2" font-size="16">refunds, payments,</text><text x="980.0" y="171" text-anchor="middle" class="t2" font-size="16">accounts</text><path d="M420,202 C 420,240 520,226 520,262" class="e-g" marker-end="url(#sw-g)"/><text x="540" y="236" text-anchor="start" class="tt" font-size="16" font-weight="600">sampled: high stakes, unusual, a random few</text><rect x="480" y="266" width="240" height="108" rx="12" class="n-src"/><text x="600.0" y="307" text-anchor="middle" class="t" font-size="20" font-weight="650">A person reviews</text><text x="600.0" y="329" text-anchor="middle" class="t2" font-size="16">sees the evidence</text><text x="600.0" y="351" text-anchor="middle" class="t2" font-size="16">and why it was picked</text><path d="M722,320 C 900,320 980,300 980,206" class="e-g" marker-end="url(#sw-g)"/><text x="850" y="344" text-anchor="start" class="tt" font-size="16" font-weight="600">approve, then it runs</text><line x1="600" y1="376" x2="600" y2="408" class="e-bad" marker-end="url(#sw-r)"/><text x="614" y="404" text-anchor="start" class="tr" font-size="16" font-weight="600">reject: it never runs</text><path d="M478,350 C 330,350 290,300 300,206" class="e-g e-dash" marker-end="url(#sw-g)"/><text x="286" y="300" text-anchor="end" class="tt" font-size="16" font-weight="600">findings tighten the class,</text><text x="286" y="322" text-anchor="end" class="tt" font-size="16" font-weight="600">a clean record relaxes it</text></svg><svg class="tall" viewBox="-12 0 424 816" role="img" aria-labelledby="st-t"><title id="st-t">Sampled Approval circuit, top to bottom: AI agent, sampler in code, then a person for sampled actions or straight through for the rest, then systems of record. Findings feed back to the sampler.</title><defs><marker id="st-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="st-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="st-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="st-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="84" r="74" class="n-ai"/><text x="200" y="74" text-anchor="middle" class="ta" font-size="25" font-weight="700">AI agent</text><text x="200" y="105" text-anchor="middle" class="t2" font-size="19">proposes</text><text x="200" y="128" text-anchor="middle" class="t2" font-size="19">an action</text><line x1="200" y1="160" x2="200" y2="188" class="e-ai" marker-end="url(#st-a)"/><rect x="30" y="192" width="340" height="116" rx="12" class="n-guard"/><text x="200.0" y="236" text-anchor="middle" class="tt" font-size="25" font-weight="650">Sampler (code)</text><text x="200.0" y="261" text-anchor="middle" class="t2" font-size="19">scores stakes, novelty</text><text x="200.0" y="286" text-anchor="middle" class="t2" font-size="19">floor never 0%</text><line x1="124" y1="310" x2="104" y2="410" class="e-g" marker-end="url(#st-g)"/><line x1="292" y1="310" x2="306" y2="410" class="e" marker-end="url(#st-i)"/><text x="104" y="362" text-anchor="end" class="tt" font-size="19" font-weight="600">sampled</text><text x="312" y="362" text-anchor="start" class="t2" font-size="19" font-weight="600">the rest</text><rect x="2" y="414" width="200" height="122" rx="12" class="n-src"/><text x="102.0" y="460" text-anchor="middle" class="t" font-size="24" font-weight="650">A person</text><text x="102.0" y="485" text-anchor="middle" class="t2" font-size="19">sees evidence</text><text x="102.0" y="510" text-anchor="middle" class="t2" font-size="19">and the reason</text><rect x="214" y="414" width="186" height="122" rx="12" class="n-src"/><text x="307.0" y="472" text-anchor="middle" class="t" font-size="24" font-weight="650">Runs now</text><text x="307.0" y="497" text-anchor="middle" class="t2" font-size="19">logged</text><line x1="102" y1="538" x2="102" y2="626" class="e-g" marker-end="url(#st-g)"/><text x="114" y="590" text-anchor="start" class="tt" font-size="19" font-weight="600">approve</text><line x1="306" y1="538" x2="306" y2="626" class="e" marker-end="url(#st-i)"/><rect x="30" y="630" width="340" height="110" rx="12" class="n-sys"/><text x="200.0" y="671" text-anchor="middle" class="t" font-size="25" font-weight="650">Systems of record</text><text x="200.0" y="696" text-anchor="middle" class="t2" font-size="19">refunds, payments,</text><text x="200.0" y="721" text-anchor="middle" class="t2" font-size="19">accounts</text><path d="M2,476 C -8,430 -8,270 28,254" class="e-g e-dash" marker-end="url(#st-g)"/><text x="200" y="776" text-anchor="middle" class="tt" font-size="20" font-weight="600">Dashed: a finding tightens</text><text x="200" y="802" text-anchor="middle" class="tt" font-size="20" font-weight="600">that class at once.</text></svg>
+    <figcaption><b>Fig. 2</b>The agent proposes an action. A sampler written in code scores it on stakes and novelty. High-stakes and unusual actions always go to a person, the middle is sampled, and routine work runs with a small random floor sample that never reaches zero. The person sees the evidence and why the action was picked. A finding tightens that class at once, and a long clean record relaxes it slowly. The agent never decides whether it gets reviewed.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run one working day with the motif off and on</h2><p>An operations agent proposes 400 actions between 9 AM and 5 PM. The reviewers can give approvals a fifth of their day. At 12:30 a prompt update quietly breaks some small refunds. Change the volume, the agent's error rate, the team and the floor. Seeded, so you see the same day I do. All rates are illustrative, chosen to make the shape visible.</p></div>
+  <div class="sim" id="sim-sa">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>Actions per day: <output data-out="n">400</output></span><input type="range" data-ctl="n" min="100" max="1000" step="50" value="400"></label>
+      <label class="ctl"><span>Agent error rate: <output data-out="err">1.0%</output></span><input type="range" data-ctl="err" min="0" max="50" step="5" value="10"></label>
+      <label class="ctl"><span>Reviewers: <output data-out="r">2</output></span><input type="range" data-ctl="r" min="1" max="6" step="1" value="2"></label>
+      <label class="ctl"><span>Floor sample: <output data-out="floor">10%</output></span><input type="range" data-ctl="floor" min="0" max="20" step="1" value="10"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A timeline of one working day. The top strip shows each agent action by risk, and whether it ran unreviewed, was approved, or was an error caught or missed. The bottom chart shows how many seconds a person spent on each review. The counters, the review log and the sample rates below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="act">0</div><div class="l">Agent actions</div></div>
+      <div class="counter"><div class="v" data-c="rev">0</div><div class="l">Reviews by a person</div></div>
+      <div class="counter"><div class="v" data-c="sec">–</div><div class="l">Seconds per review, last hour</div></div>
+      <div class="counter guard"><div class="v" data-c="caught">0</div><div class="l">Errors caught</div></div>
+      <div class="counter bad"><div class="v" data-c="miss">0</div><div class="l">Errors that went through</div></div>
+      <div class="counter"><div class="v" data-c="hrs">0.0 h</div><div class="l">Reviewer hours</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, customers and every rate are made up. Detection falls with fewer seconds per review and with the number of reviews done that day; the curve is a teaching model, not a measurement.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The review log, latest first</h3>
+      <p class="sub">Every review, plus the errors that ran without one. Teal rows were caught. Red rows went through.</p>
+      <div class="scroll-x"><table class="t" id="sa-log"><thead><tr><th>Time</th><th>Action</th><th class="hide-sm">Why</th><th class="n hide-sm">Spent</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>Sample rates right now</h3>
+      <p class="sub">The share of each class a person reviews before it runs. Watch a class jump when a reviewer finds something.</p>
+      <div id="sa-rates"></div>
+      <div id="sa-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try three runs with the same day: motif off, motif on with a 10% floor, and motif on with the floor at 0%.</p>
+    <div class="scroll-x"><table class="t runs" id="sa-runs"><thead><tr><th>Motif</th><th class="n">Actions</th><th class="n hide-sm">Error rate</th><th class="n hide-sm">Reviewers</th><th class="n">Reviews</th><th class="n hide-sm">Avg seconds</th><th class="n">Caught</th><th class="n"><span class="hide-sm">Went through</span><span class="sa-sm">Through</span></th><th class="n hide-sm">Hours</th></tr></thead><tbody><tr class="empty"><td colspan="9">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, the queue builds, the seconds per card slide toward the red band, and most of the broken refunds are approved. Push the volume to 800 and the afternoon falls into it. With it on, people review far fewer actions and spend real time on each, and the floor sample eventually finds the broken refunds and tightens the class. It isn't instant: some go out before the first finding, which is the honest cost of sampling. Set the floor to 0% and nobody ever looks at small refunds, so the regression runs all afternoon unseen. That's why the floor never reaches zero.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Group actions into classes and score them in code.</b> A class is one kind of action in one context: small refunds in one market, supplier payments over a value band. The score uses things code can check: amount, reversibility, a new payee, bank details changed recently, a first order.</li>
+    <li><b>High stakes and unusual always go to a person.</b> Above the value limit, irreversible, or odd for its class. These are few, so each one gets real attention.</li>
+    <li><b>Sample the rest, with a floor that never reaches zero.</b> The middle band gets a meaningful rate. Routine work gets a small random floor. Code makes the random choice and logs it; the agent never chooses what gets reviewed and can't see which actions were picked. Size the middle rate to the people you have, so each review still gets a minute or two. The simulation does this: shrink the team and the medium rate drops, never below the floor.</li>
+    <li><b>Show the evidence and the reason.</b> The card says why it's there: "random floor sample", or "bank details changed two days ago". A person who knows why they're looking finds more than one who's asked "Approve?"</li>
+    <li><b>Let findings move the rates.</b> One confirmed error in a class tightens that class at once, up to 100% until someone finds the cause. Weeks of clean samples relax it slowly. Acceptance sampling in manufacturing works the same way: ISO 2859-1 switches between normal, tightened and reduced inspection as quality changes.</li>
+    <li><b>Measure the reviewers too.</b> Track seconds per review and how often people reject or edit. If reviews drop under ten seconds, or nobody has rejected anything in a month, alert the owner. A reviewer who never says no isn't reviewing.</li>
+    <li><b>Choose before or after per class.</b> Irreversible actions are sampled before they run, and the agent waits durably for the answer. Reversible ones can be reviewed after they run, so nobody waits, as long as you can undo what the sample finds.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when the queue is long and most of it is routine</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>An agent proposes many similar actions a day and only a few of them carry real stakes.</li>
+      <li>Most actions can be undone or are small: refunds, credits, address changes, ticket replies, reorders.</li>
+      <li>You can score risk with facts code can check, not with the agent's own opinion of its work.</li>
+      <li>You need to show an auditor or a regulator that oversight is real, with times, reasons and findings.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>There are only a handful of actions a day. Review them all, properly.</li>
+      <li>One mistake is catastrophic or can't be undone, such as releasing a large transfer or deleting production data. Keep 100% review, or two people.</li>
+      <li>A rule requires a person on every decision. Article 14 of the EU AI Act, for example, asks for two people to verify a match from certain remote biometric identification systems before anyone acts on it.</li>
+      <li>The agent is new to the work. Start with a person approving everything and let the sample shrink as the record grows.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>A sample finds patterns, not every error</h3><p>Some errors run before the first finding. The simulation shows it: the broken refunds that went out before the floor sample caught one. Size the floor to what that delay costs you, and pair it with outcome checks such as refund totals per hour.</p></div>
+    <div><h3>"We sampled 40" is a harder sentence than "a person approved all 400"</h3><p>Auditors have used sampling for decades, and PCAOB AS 2315 defines it as testing less than 100 percent of the items. For agents the conversation is only starting. Write down the design, the rates, how items are picked and what happens after a finding.</p></div>
+    <div><h3>The score becomes the target</h3><p>Anyone who learns the thresholds can stay under them, for example by splitting one payment into several small ones. Keep the floor random, keep thresholds out of the agent's context, and score patterns too, such as the total per payee per day.</p></div>
+    <div><h3>Careful reviewers still get tired</h3><p>A short queue of careful reviews beats four hundred clicks, and it's still a shift. Rotate people, keep sessions short, and watch the seconds-per-review chart for the same slide you saw with the motif off.</p></div>
+    <div><h3>Sampled actions wait</h3><p>A held refund or payment may wait hours for a person. The agent has to pause durably, resume where it stopped and not repeat the action when it wakes. That's real engineering.</p></div>
+    <div><h3>Someone has to own the rates</h3><p>Which classes, which limits, which floor: a business decision that needs an owner and a monthly review. Some teams give it to an AI agent manager, a role whose title is still settling. The accountability isn't.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: review after it runs</h3><p>For reversible work, sample after the action instead of before. Nobody waits, and the finding reverses the action and tightens the class.</p></div>
+    <div><h3>Variant: a model screens, a person samples</h3><p>An AI reviewer checks every action and passes the doubtful ones on. Keep a random human floor under it anyway: the screener is another model, and it can drift too.</p></div>
+    <div><h3>Related: <a href="../count-in-code/">Count in Code (M1)</a></h3><p>A reviewer can only check what's on the card. When the numbers come from code with receipts, the reviewer can spend their seconds on the decision itself.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>A sampled action may wait hours. When the agent resumes after approval, the key makes sure it acts once.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a> and <a href="../read-back/">Read-Back (M4)</a></h3><p>While the sample is still looking, a fuse caps how much a regression can cost. Read-Back checks that each action did what the agent said; the sample checks whether it should have.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>This motif is how the Oversight Desk works day to day. Each level up the ladder lowers the sample, and even at the top it never reaches zero. A finding demotes the class at once; promotion takes a long clean record. In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> terms, the sampler is small, tested code the model never runs.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">The sampler is yours. The pause can come from anywhere.</h2></div>
+  <div class="tools">
+    <div><h3>Pause and resume</h3><p>LangGraph interrupts with a checkpointer, and Temporal's approval pattern, where a workflow waits on a signal for hours or days.</p></div>
+    <div><h3>Approval in agent SDKs</h3><p>The OpenAI Agents SDK's needsApproval on a tool, and the Claude Agent SDK's canUseTool permission callback. Both can call your sampler to decide.</p></div>
+    <div><h3>Approval workflows</h3><p>Multistage approvals in Microsoft Copilot Studio agent flows, which mix AI and human stages with conditions between them (in preview).</p></div>
+    <div><h3>Sampling built in</h3><p>Amazon Augmented AI lets a human-review loop fire on a random sampling percentage as well as on low confidence. It's no longer open to new customers, but the shape is worth copying.</p></div>
+    <div><h3>Your own code</h3><p>The risk score, the per-class rates, the random draw and the log, in plain tested code beside the agent. The cheapest and most important part.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The sampler doesn't care which one proposed the action.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 26 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day26-human-in-loop/">Your AI Agent Asks Before Paying. Your Team Clicks "Approve" 400 Times a Day.</a></p></div>
+  <ol class="sources">
+    <li>European Commission, AI Act Service Desk, <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14" target="_blank" rel="noopener">Article 14: Human oversight</a> (paragraphs 3, 4(b) and 5).</li>
+    <li>R. Parasuraman and D. H. Manzey, <a href="https://doi.org/10.1177/0018720810376055" target="_blank" rel="noopener">Complacency and Bias in Human Use of Automation: An Attentional Integration</a>, Human Factors 52(3), 2010.</li>
+    <li>N. H. Mackworth, <a href="https://doi.org/10.1080/17470214808416738" target="_blank" rel="noopener">The breakdown of vigilance during prolonged visual search</a>, Quarterly Journal of Experimental Psychology 1, 1948.</li>
+    <li>AHRQ Patient Safety Network, <a href="https://psnet.ahrq.gov/primer/alert-fatigue" target="_blank" rel="noopener">Alert Fatigue</a> (primer).</li>
+    <li>B. Green, <a href="https://doi.org/10.1016/j.clsr.2022.105681" target="_blank" rel="noopener">The flaws of policies requiring human oversight of government algorithms</a>, Computer Law &amp; Security Review 45, 2022.</li>
+    <li>PCAOB, <a href="https://pcaobus.org/oversight/standards/auditing-standards/details/AS2315" target="_blank" rel="noopener">AS 2315: Audit Sampling</a>.</li>
+    <li>ISO, <a href="https://www.iso.org/standard/85464.html" target="_blank" rel="noopener">ISO 2859-1:2026, Sampling procedures for inspection by attributes, Part 1</a>.</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">Interrupts (LangGraph)</a>.</li>
+    <li>Temporal, <a href="https://docs.temporal.io/design-patterns/approval" target="_blank" rel="noopener">Approval Pattern</a>.</li>
+    <li>OpenAI, <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">Human in the loop (Agents SDK)</a>.</li>
+    <li>Anthropic, <a href="https://code.claude.com/docs/en/agent-sdk/permissions" target="_blank" rel="noopener">Permissions (Claude Agent SDK)</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/microsoft-copilot-studio/flows-advanced-approvals" target="_blank" rel="noopener">Multistage and AI approvals in agent flows (Copilot Studio)</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-json-humantaskactivationconditions-textract-example.html" target="_blank" rel="noopener">Human loop activation conditions with Amazon Textract (Amazon A2I)</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>How many times does your team click Approve in a day?</h3><p>Send me one approval queue. I'll help you find the few cards that deserve a person, and the floor that keeps the rest honest.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-sampled-approval.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>
