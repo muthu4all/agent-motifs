@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two-Key Action · Agent Motif M10</title>
+<meta name="description" content="Agent Motif M10, Two-Key Action: a short list of high-stakes agent actions needs two independent keys, the second from a different person on its own channel, enforced in the system of record. A seeded simulation of a month of payments, bank-detail changes and admin grants, with business email compromise attempts.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/two-key-action/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Two-Key Action · one fooled approval isn't enough">
+<meta property="og:description" content="Agent Motif M10. Watch look-alike emails and cloned voices get through one approval, then add a second key on its own channel. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/two-key-action/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/two-key-action.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Two-Key Action · one fooled approval isn't enough">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two-Key Action · one fooled approval isn't enough">
+<meta name="twitter:description" content="Agent Motif M10. Watch look-alike emails and cloned voices get through one approval, then add a second key on its own channel. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/two-key-action.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.seg button:disabled{cursor:not-allowed}
+#tk-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#tk-story .att{flex-direction:column;align-items:flex-start;gap:4px}
+#tk-story .att b{min-width:0}
+#tk-log td{font-size:.98rem}
+#simulation .simgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M10 · Keep people in charge</div>
+    <h1>Two-Key Action</h1>
+    <p class="def">A short list of high-stakes actions needs <strong>two independent keys</strong>: the agent and a person, or two people. The second key comes through its own channel, the requester can never turn it, and the system of record counts the keys, not the agent.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep people in charge</span>
+      <span><b>Answers</b> one fooled approval that moves the money</span>
+      <span><b>From</b> Architecture of the Day, Day 39</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Two-Key Action glyph"><defs><marker id="g10-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g10-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g10-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g10-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="4" y="38" width="20" height="20" rx="4" class="n-src"/>
+<line x1="26" y1="48" x2="40" y2="48" class="e flow" marker-end="url(#g10-i)"/>
+<circle cx="84" cy="50" r="40" class="n-sys"/>
+<circle cx="84" cy="66" r="11" class="e" fill="none"/>
+<rect x="64" y="26" width="11" height="22" rx="3" class="n-ai"/>
+<rect x="93" y="26" width="11" height="22" rx="3" class="n-guard blink"/>
+<path d="M160 6 C 140 8, 112 6, 102 22" class="e-g e-dash flow"/>
+<line x1="126" y1="50" x2="144" y2="50" class="e-g flow" marker-end="url(#g10-g)"/>
+<rect x="148" y="36" width="18" height="28" rx="4" class="n-sys"/></svg><span>M10 glyph: a vault door with two key slots, one amber for the agent and one teal for a second person</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Thursday, 4:40 PM. New bank details for a supplier.</h2></div>
+  <div class="prose">
+    <p>A manufacturer runs accounts payable from Toronto with an AI agent that reads the supplier inbox, matches invoices to orders and prepares payments. An email arrives from Rotterdam Steel: they've moved banks, and here are the new details. It's on the right letterhead, it quotes the right invoice numbers, and it replies to a real thread from last week.</p>
+    <p>The agent checks everything it can: the supplier exists, the invoices match the purchase orders, the amounts are right. They are right, because the attacker copied them from a mailbox they'd broken into. The sender is <code>accounts@rotterdam-steeI.com</code>, with a capital I where the l should be. The clerk approves the change. On Monday the agent pays $212,400 into the new account, exactly as designed. Rotterdam Steel calls three weeks later to ask why they haven't been paid. (Illustrative scene. The companies are fictional, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">A second key on the attacker's channel isn't a second key. It's an echo.</p>
+  <div class="prose">
+    <p>This is business email compromise, and it's a large, steady business. The FBI's Internet Crime Complaint Center counted 24,768 BEC complaints in 2025 with over $3 billion in reported losses, out of about $20.9 billion for all internet crime. Its advice hasn't changed in years: verify payment changes in person or through a known phone number, not the one in the email.</p>
+    <p>The channel is the whole point. In early 2024 an employee of the engineering firm Arup in Hong Kong made 15 transfers totaling HK$200 million, about US$25 million, after a video call in which the CFO and other colleagues were deepfakes. There was a check. It ran on the attacker's channel. An agent that reads inboxes and takes calls makes this easier to attack, and it can make the defense easier too, because code can insist on the second key every single time.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The agent turns one key. A different person turns the other, on its own channel. Code counts them.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 50 1100 400" role="img" aria-labelledby="tkw-t"><title id="tkw-t">Two-Key Action circuit: a request by email, chat or call reaches the AI agent, which checks it and turns the first key. A two-key gate in code refuses the action unless a different person also approves through their own channel, such as a call-back to the number on file, and the requester can never approve. With both keys the system of record runs it; with one key it is stopped and logged. Break-glass allows one key with a review by morning.</title><defs><marker id="tkw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="tkw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="tkw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="tkw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="90" width="170" height="110" rx="12" class="n-src"/><text x="95.0" y="132" text-anchor="middle" class="t" font-size="20" font-weight="650">Request</text><text x="95.0" y="154" text-anchor="middle" class="t2" font-size="16">email, chat,</text><text x="95.0" y="176" text-anchor="middle" class="t2" font-size="16">or a call</text><line x1="182" y1="145" x2="226" y2="145" class="e" marker-end="url(#tkw-i)"/><circle cx="298" cy="145" r="68" class="n-ai"/><text x="298" y="135" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="298" y="162" text-anchor="middle" class="t2" font-size="15">checks it,</text><text x="298" y="181" text-anchor="middle" class="t2" font-size="15">turns key 1</text><line x1="368" y1="145" x2="426" y2="145" class="e-ai" marker-end="url(#tkw-a)"/><text x="397" y="130" text-anchor="middle" class="ta" font-size="16" font-weight="600">key 1</text><rect x="430" y="80" width="260" height="130" rx="12" class="n-guard"/><text x="560.0" y="132" text-anchor="middle" class="tt" font-size="20" font-weight="650">Two-key gate (code)</text><text x="560.0" y="154" text-anchor="middle" class="t2" font-size="16">two different people,</text><text x="560.0" y="176" text-anchor="middle" class="t2" font-size="16">requester never approves</text><line x1="692" y1="145" x2="846" y2="145" class="e-g" marker-end="url(#tkw-g)"/><text x="769" y="130" text-anchor="middle" class="tt" font-size="16" font-weight="600">both keys: it runs</text><rect x="850" y="80" width="240" height="130" rx="12" class="n-sys"/><text x="970.0" y="132" text-anchor="middle" class="t" font-size="20" font-weight="650">System of record</text><text x="970.0" y="154" text-anchor="middle" class="t2" font-size="16">payments, bank details,</text><text x="970.0" y="176" text-anchor="middle" class="t2" font-size="16">identity, backups</text><rect x="760" y="290" width="270" height="100" rx="12" class="n-src"/><text x="895.0" y="327" text-anchor="middle" class="t" font-size="20" font-weight="650">A different person</text><text x="895.0" y="349" text-anchor="middle" class="t2" font-size="16">approves on its</text><text x="895.0" y="371" text-anchor="middle" class="t2" font-size="16">own channel</text><path d="M820,288 C 790,250 720,240 680,214" class="e-g" marker-end="url(#tkw-g)"/><text x="872" y="250" text-anchor="start" class="tt" font-size="16" font-weight="600">key 2: a call-back</text><text x="872" y="272" text-anchor="start" class="tt" font-size="16" font-weight="600">to the number on file</text><line x1="560" y1="212" x2="560" y2="286" class="e-bad" marker-end="url(#tkw-r)"/><text x="572" y="252" text-anchor="start" class="tr" font-size="16" font-weight="600">one key only</text><rect x="430" y="290" width="260" height="100" rx="12" class="n-src"/><text x="560.0" y="337" text-anchor="middle" class="t" font-size="20" font-weight="650">Stopped, logged</text><text x="560.0" y="359" text-anchor="middle" class="t2" font-size="16">and the owner told</text><text x="560" y="428" text-anchor="middle" class="tt" font-size="17" font-weight="600">Break-glass: one key now, a second person reviews it by morning.</text></svg><svg class="tall" viewBox="-6 0 412 650" role="img" aria-labelledby="tkt-t"><title id="tkt-t">Two-Key Action circuit, top to bottom: a request, the AI agent turning key 1 and a second person turning key 2 on their own channel, a two-key gate in code, then stopped with one key or run in the system of record with two. Break-glass allows one key with a review by morning.</title><defs><marker id="tkt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="tkt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="tkt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="tkt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="30" y="8" width="340" height="84" rx="12" class="n-src"/><text x="200.0" y="47" text-anchor="middle" class="t" font-size="23" font-weight="650">Request</text><text x="200.0" y="71" text-anchor="middle" class="t2" font-size="18">email, chat or a call</text><line x1="128" y1="94" x2="128" y2="112" class="e" marker-end="url(#tkt-i)"/><circle cx="128" cy="180" r="64" class="n-ai"/><text x="128" y="170" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agent</text><text x="128" y="199" text-anchor="middle" class="t2" font-size="17">turns key 1</text><rect x="214" y="128" width="186" height="104" rx="12" class="n-src"/><text x="307.0" y="168" text-anchor="middle" class="t" font-size="22" font-weight="650">Person 2</text><text x="307.0" y="190" text-anchor="middle" class="t2" font-size="16">own channel,</text><text x="307.0" y="212" text-anchor="middle" class="t2" font-size="16">not the requester</text><line x1="128" y1="246" x2="128" y2="298" class="e-ai" marker-end="url(#tkt-a)"/><line x1="306" y1="234" x2="306" y2="298" class="e-g" marker-end="url(#tkt-g)"/><text x="140" y="276" text-anchor="start" class="ta" font-size="17" font-weight="600">key 1</text><text x="318" y="276" text-anchor="start" class="tt" font-size="17" font-weight="600">key 2</text><rect x="30" y="302" width="340" height="112" rx="12" class="n-guard"/><text x="200.0" y="344" text-anchor="middle" class="tt" font-size="23" font-weight="650">Two-key gate (code)</text><text x="200.0" y="368" text-anchor="middle" class="t2" font-size="18">two different people,</text><text x="200.0" y="392" text-anchor="middle" class="t2" font-size="18">requester never approves</text><path d="M112,416 L92,468" class="e-bad" marker-end="url(#tkt-r)"/><path d="M288,416 L306,468" class="e-g" marker-end="url(#tkt-g)"/><text x="96" y="444" text-anchor="end" class="tr" font-size="17" font-weight="600">one key</text><text x="306" y="444" text-anchor="start" class="tt" font-size="17" font-weight="600">two keys</text><rect x="2" y="472" width="186" height="96" rx="12" class="n-src"/><text x="95.0" y="517" text-anchor="middle" class="t" font-size="23" font-weight="650">Stopped</text><text x="95.0" y="541" text-anchor="middle" class="t2" font-size="18">logged</text><rect x="212" y="472" width="188" height="96" rx="12" class="n-sys"/><text x="306.0" y="518" text-anchor="middle" class="t" font-size="23" font-weight="650">It runs</text><text x="306.0" y="541" text-anchor="middle" class="t2" font-size="17">system of record</text><text x="200" y="606" text-anchor="middle" class="tt" font-size="18" font-weight="600">Break-glass: one key now,</text><text x="200" y="632" text-anchor="middle" class="tt" font-size="18" font-weight="600">reviewed by morning.</text></svg>
+    <figcaption><b>Fig. 2</b>A request for a two-key action reaches the agent, which checks what it can and turns the first key. The gate is plain code inside the system of record: the payments platform, the identity system, the backup vault. It refuses the action until a second, different person approves it through a channel the request didn't come through, such as a call-back to the number on file. The requester can never be the approver. In an emergency, break-glass opens with one key and a second person reviews it the next morning.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run one month of high-stakes requests with one key, then two</h2><p>Northbay, a fictional manufacturer, sends 120 high-stakes requests through its operations agent in a month: large payments, bank-detail changes, payroll, admin rights and production deletes. A few are attacks. Turn the motif on, then move the second key onto the request's own channel and watch what happens. Seeded, so you see the same month I do. All rates are illustrative.</p></div>
+  <div class="sim" id="sim-tk">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <div class="ctl"><span>Second key comes through</span><div class="seg" data-ctl="chan" role="group" aria-label="Channel for the second key"><button type="button" data-v="ind" aria-pressed="true">Its own channel</button><button type="button" data-v="same" aria-pressed="false">The same channel</button></div></div>
+      <label class="ctl"><span>Attack rate: <output data-out="rate">8%</output></span><input type="range" data-ctl="rate" min="0" max="20" step="1" value="8"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A vault door with two key slots. Requests queue on the left, the agent turns the first key, and with the motif on a second person turns the second key through a call-back or the same thread. Trays count genuine requests done, attacks stopped and attacks that got through with the money lost. The counters, the log and the key-by-key panel below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="req">0</div><div class="l">Requests</div></div>
+      <div class="counter"><div class="v" data-c="att">0</div><div class="l">Attacks tried</div></div>
+      <div class="counter guard"><div class="v" data-c="stop">0</div><div class="l">Attacks stopped</div></div>
+      <div class="counter bad"><div class="v" data-c="thru">0</div><div class="l">Attacks that got through</div></div>
+      <div class="counter bad"><div class="v" data-c="usd">$0</div><div class="l">Money lost</div></div>
+      <div class="counter"><div class="v" data-c="wait">0 h</div><div class="l">Added wait for genuine requests</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. Northbay, its suppliers and every rate are made up. Attacks get a slow, close look at the vault; genuine requests pass quickly so the month fits in half a minute.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The log, latest first</h3>
+      <p class="sub">Every attack, plus the latest genuine request and any break-glass or held one. Teal rows were stopped. Red rows got through.</p>
+      <div class="scroll-x"><table class="t" id="tk-log"><thead><tr><th>When</th><th>Request</th><th class="hide-sm">From</th><th class="n">Keys</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>The latest attack, key by key</h3>
+      <p class="sub">What each key saw, and where the attack stopped or got through.</p>
+      <div id="tk-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try three runs: motif off, on with the second key on its own channel, and on with the second key on the same channel.</p>
+    <div class="scroll-x"><table class="t runs" id="tk-runs"><thead><tr><th>Motif</th><th class="n hide-sm">Attack rate</th><th class="n">Attacks</th><th class="n">Stopped</th><th class="n">Through</th><th class="n">Lost</th><th class="n hide-sm">Added wait</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with one key, most attacks get through, because the approver sees exactly what the attacker wrote. With the second key on its own channel, nearly all of them stop, and the cost shows up as hours of waiting on genuine requests, plus a day's hold when a call-back reaches nobody. An independent channel isn't perfect: if an earlier attack changed the number on file, the call-back reaches the attacker. The simulation gives that a few percent per attack, which is why changes to contact details need two keys too. Put the second key on the same channel and the two keys behave almost like one: a second person reading the same fake thread is fooled for the same reasons.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Write the list, and keep it short.</b> Payments over a limit, any change to a payee's bank details or contact details, payroll releases, granting admin or production access, deleting production data or backups, turning off logging. Code checks the list, not the agent.</li>
+    <li><b>Enforce it in the system of record.</b> The payments platform, the identity system or the backup vault refuses the action until two valid approvals are attached. The agent can't skip a check it can't reach. NIST's control catalog calls this dual authorization, also known as two-person control.</li>
+    <li><b>The requester never turns the second key.</b> Neither does the agent acting for them. Code compares the identities and refuses a match. Most privileged-access tools already refuse self-approval.</li>
+    <li><b>The second key travels on its own channel.</b> A call-back to the number held in master data since onboarding, a separate approval app, the supplier's portal. Never the phone number, link or thread that came with the request.</li>
+    <li><b>Show the second person facts, not the story.</b> Old account and new, the date the details last changed, the account name check where your bank offers one, the amount compared with the usual. Not the email's urgency.</li>
+    <li><b>Plan for emergencies.</b> Break-glass opens with one key, alerts loudly, and a second person reviews it by the next morning. If break-glass gets used every week, the list or the process is wrong.</li>
+    <li><b>Put both keys on the receipt.</b> Who turned each key, when, and through which channel. When a transfer is questioned, that's the first thing anyone will ask.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it for the few actions you'd never want to explain</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>The action is hard or impossible to undo: money leaving, bank details, payroll, deletes, admin rights, turning off a control.</li>
+      <li>An attacker would want the action, and would ask for it in email, chat or on a call.</li>
+      <li>The agent reads untrusted inbound text, so it can be told a convincing story.</li>
+      <li>A rule or an auditor expects segregation of duties, and you need to prove it every time.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The action happens hundreds of times a day. Two keys on everything become two rubber stamps. Use <a href="../sampled-approval/">Sampled Approval</a> for the many.</li>
+      <li>It's small and reversible, like a $40 refund. The friction costs more than the risk.</li>
+      <li>The second person can't judge, because they don't see the facts. Fix what they see first.</li>
+      <li>There's only one person who could approve. Use a time lock instead: the action waits a day and someone else is told and can stop it.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>It's slower, on purpose</h3><p>Every genuine request waits for a second person, and some wait a day when a call-back reaches nobody. The simulation counts those hours. Verify supplier phone numbers at onboarding, agree call-back times, and keep the list short so the wait lands only where it's worth it.</p></div>
+    <div><h3>Two people can agree to cheat</h3><p>Two keys stop one person, not a pair. Assign the second approver at random from a pool, rotate it, and flag pairs who always approve each other.</p></div>
+    <div><h3>The second key can become a click</h3><p>If the second approver sees forty of these a day, they'll start pressing yes. That's the rubber-stamp problem from <a href="../sampled-approval/">Sampled Approval</a>. Measure their seconds per decision and their reject rate. Some teams also send known-bad test requests to see who notices.</p></div>
+    <div><h3>The channel itself can be attacked</h3><p>The number on file can be changed in an earlier attack, a phone number can be moved to a new SIM, and a voice can be cloned. So changes to contact details are two-key actions too, and the call-back always goes out from your side to a number you already held.</p></div>
+    <div><h3>Which actions deserve two keys?</h3><p>Too many and people stop reading. Too few and the attacker picks the one you left out. Review the list every quarter against your near misses, and ask the people who'd be attacked.</p></div>
+    <div><h3>Is another agent a key?</h3><p>Only if it reads different evidence. An agent that reads the same email as the first is fooled by the same email. Some teams give the policy to an AI agent manager, a role whose title is still settling. Somebody has to own the list.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: the time lock</h3><p>For a small team with one approver: the action waits, a second person is told, and they can stop it before it runs. A weaker second key, and far better than none.</p></div>
+    <div><h3>Variant: an agent as one key</h3><p>A second agent can hold a key if it checks different data, like the fraud agent in <a href="https://muthu4all.github.io/writing/a-day08-agent-mesh/">Two AI Agents Disagreed on a Refund. Who's Responsible?</a> Keep a person on the second key for anything irreversible.</p></div>
+    <div><h3>Related: <a href="../sampled-approval/">Sampled Approval (M6)</a></h3><p>Two keys for the few, a risk-weighted sample for the many. Watch the second approvers the way M6 watches reviewers.</p></div>
+    <div><h3>Related: <a href="../quarantined-reading/">Quarantined Reading (M5)</a> and <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>The email asking for new bank details is untrusted text, so the agent reads it in quarantine and the second key never relies on it. Once both keys turn, the key from M2 makes sure the payment goes out exactly once.</p></div>
+    <div><h3>Related: <a href="../replayable-receipt/">Replayable Receipt (M9)</a></h3><p>Both keys, both identities and the channel go on the receipt. When the auditor asks who approved the transfer, the answer is two names and a phone log, not a shrug.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/architecture/#board">Proven Autonomy</a></h3><p>No level on the ladder removes the second key: two-key actions stay outside every envelope. Proven Autonomy uses the motif on itself, too. From L3, a promotion needs two named approvers. In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> terms, the gate is a small tested program in the system of record, and the model never runs it.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Two-person control already exists in most of your stack. Switch it on.</h2></div>
+  <div class="tools">
+    <div><h3>Privileged access</h3><p>Microsoft Entra Privileged Identity Management can require approval to activate a role, and approvers can't approve their own. Google Cloud Privileged Access Manager refuses self-approval; its multi-level approvals are in preview. Teleport Enterprise access requests can need two reviewers.</p></div>
+    <div><h3>Cloud guardrails</h3><p>AWS multi-party approval, part of AWS Organizations, covers operations such as restoring from AWS Backup logically air-gapped vaults. Azure Backup multi-user authorization uses a Resource Guard owned by someone else. Google Workspace can require a second admin for sensitive settings.</p></div>
+    <div><h3>Secrets and payments</h3><p>HashiCorp Vault Enterprise control groups hold a request until enough authorizers approve. For payees, the UK's Confirmation of Payee and the EU's Verification of Payee check the account name against the account before money moves.</p></div>
+    <div><h3>Pausing the agent</h3><p>The OpenAI Agents SDK's needsApproval, the Claude Agent SDK's canUseTool callback (calls that are auto-approved skip it, so add a hook too), LangGraph interrupts and Temporal's approval pattern all let an agent wait for the keys.</p></div>
+    <div><h3>Your own code</h3><p>The two-key list, the requester-is-not-approver check, the call-back directory and the break-glass review, inside the system of record. Small and boring, which is what you want.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The gate doesn't care which one turned the first key.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 39 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day39-agent-identity/">Who Gave the AI Agent Admin Access? Nobody Remembers.</a></p></div>
+  <ol class="sources">
+    <li>FBI Internet Crime Complaint Center, <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">2025 Internet Crime Report</a> (PDF).</li>
+    <li>FBI Internet Crime Complaint Center, <a href="https://www.ic3.gov/PSA/2020/PSA200406" target="_blank" rel="noopener">Public service announcement I-040620-PSA</a> on verifying payment changes.</li>
+    <li>Fortune, <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" target="_blank" rel="noopener">Arup confirmed as the victim of a $25 million deepfake scam</a>, 17 May 2024.</li>
+    <li>NIST, <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener">SP 800-53 Rev. 5</a>: AC-5 Separation of Duties, AC-3(2) and CM-5(4) Dual Authorization.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow" target="_blank" rel="noopener">Approve or deny requests for Microsoft Entra roles in PIM</a> and <a href="https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept" target="_blank" rel="noopener">Multi-user authorization using Resource Guard (Azure Backup)</a>.</li>
+    <li>Google Cloud, <a href="https://docs.cloud.google.com/iam/docs/pam-approve-deny-grants" target="_blank" rel="noopener">Approve and deny grants (Privileged Access Manager)</a>; Google Workspace, <a href="https://knowledge.workspace.google.com/admin/security/multi-party-approval-for-sensitive-actions" target="_blank" rel="noopener">Multi-party approval for sensitive actions</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/mpa/latest/userguide/what-is.html" target="_blank" rel="noopener">What is multi-party approval?</a></li>
+    <li>HashiCorp, <a href="https://developer.hashicorp.com/vault/docs/enterprise/control-groups" target="_blank" rel="noopener">Vault Enterprise control groups</a>.</li>
+    <li>Teleport, <a href="https://goteleport.com/docs/identity-governance/access-requests/" target="_blank" rel="noopener">Access Requests</a>.</li>
+    <li>Pay.UK, <a href="https://www.wearepay.uk/what-we-do/overlay-services/confirmation-of-payee/" target="_blank" rel="noopener">Confirmation of Payee</a>; European Central Bank, <a href="https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html" target="_blank" rel="noopener">Instant Payments Regulation and Verification of Payee</a>.</li>
+    <li>OpenAI, <a href="https://openai.github.io/openai-agents-js/guides/human-in-the-loop/" target="_blank" rel="noopener">Human in the loop (Agents SDK)</a>; Anthropic, <a href="https://code.claude.com/docs/en/agent-sdk/permissions" target="_blank" rel="noopener">Permissions (Claude Agent SDK)</a>.</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">Interrupts (LangGraph)</a>; Temporal, <a href="https://docs.temporal.io/design-patterns/approval" target="_blank" rel="noopener">Approval Pattern</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Which action in your company opens with one key today?</h3><p>Send me the list of things your agents can do. I'll help you find the few that need two keys, and make sure the second one travels on its own channel.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-two-key-action.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

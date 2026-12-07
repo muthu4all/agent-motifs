@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Context Pack · Agent Motif M12</title>
+<meta name="description" content="Agent Motif M12, Context Pack: a team where every person works with their own AI assistant shares one versioned pack of definitions, decisions, constraints, current state and owners. Every output carries the pack version it used. A seeded simulation of a team over six weeks with the motif off and on.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/context-pack/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Context Pack · one team, one version of the truth">
+<meta property="og:description" content="Agent Motif M12. Watch six people's assistants drift apart on what words mean and what was decided, then switch the shared pack on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/context-pack/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/context-pack.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Context Pack · one team, one version of the truth">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Context Pack · one team, one version of the truth">
+<meta name="twitter:description" content="Agent Motif M12. Watch six people's assistants drift apart on what words mean and what was decided, then switch the shared pack on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/context-pack.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#cp-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#cp-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#cp-log td,#cp-team td{font-size:.98rem}
+#simulation .simgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M12 · Keep it correct</div>
+    <h1>Context Pack</h1>
+    <p class="def">A team whose people each work with their own AI assistant shares <strong>one versioned pack of context</strong>: what words mean, what was decided and why, the limits, the current state and who owns what. Every output says which version it used.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it correct</span>
+      <span><b>Answers</b> six assistants, six versions of the truth</span>
+      <span><b>From</b> Problem and Solution, and a method for teams in progress</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Context Pack glyph"><defs><marker id="g12-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g12-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g12-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g12-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="24" y1="48" x2="68" y2="48" class="e-g"/><line x1="146" y1="48" x2="102" y2="48" class="e-g"/>
+<line x1="48" y1="16" x2="72" y2="34" class="e-g"/><line x1="122" y1="16" x2="98" y2="34" class="e-g"/>
+<line x1="48" y1="80" x2="72" y2="62" class="e-g"/><line x1="122" y1="80" x2="98" y2="62" class="e-bad e-dash blink"/>
+<rect x="68" y="30" width="34" height="36" rx="5" class="n-guard"/>
+<line x1="75" y1="41" x2="95" y2="41" class="e-g"/><line x1="75" y1="49" x2="95" y2="49" class="e-g"/><line x1="75" y1="57" x2="89" y2="57" class="e-g"/>
+<circle cx="22" cy="48" r="9" class="n-ai"/><circle cx="148" cy="48" r="9" class="n-ai"/>
+<circle cx="46" cy="14" r="9" class="n-ai"/><circle cx="124" cy="14" r="9" class="n-ai"/>
+<circle cx="46" cy="82" r="9" class="n-ai"/><circle cx="124" cy="82" r="9" class="n-ai"/></svg><span>M12 glyph: six assistants load one shared pack; one thread has drifted</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Thursday, 4 PM. Three reports, three numbers of active customers.</h2></div>
+  <div class="prose">
+    <p>A software company runs its product team across Lisbon, Accra, Singapore, Berlin, São Paulo and Toronto. Six people, and each of them now works with an AI assistant that drafts their reports, emails, proposals and specs. It's fast. Everyone is shipping more than last quarter.</p>
+    <p>On Monday the leadership call changed what "active customer" means: bought in the last 60 days, not 90. Ana heard it on the call and told her assistant. Kofi was on a flight. Mei read about it in a chat thread on Wednesday. On Thursday afternoon the board pack has three different counts of active customers in it, each one confident and nicely formatted, and a pricing proposal that still offers the old 15% discount ceiling.</p>
+    <p>Nobody was careless. Every assistant used what its person had told it. (Illustrative scene. The company and the people are composites, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">Six assistants with six private notebooks don't make a team. They make six confident versions of the truth.</p>
+  <div class="prose">
+    <p>I wrote about one side of this in a Problem and Solution piece: a company that added three AI tools in an afternoon, each with its own login and its own copy of the customer list. A shared drive full of PDFs doesn't fix it either. What fixes it is a short, owned, versioned document that every assistant loads, and a stamp that says which version each piece of work was built on.</p>
+    <p>Software teams have quietly built this already. Coding agents read a project file checked into the repository: AGENTS.md, which OpenAI contributed to the Linux Foundation's Agentic AI Foundation in December 2025; CLAUDE.md for Claude Code, shared with the team through version control; GEMINI.md for Gemini CLI; and copilot-instructions.md for GitHub Copilot. The rest of the company deserves the same thing for its words and decisions, not just its code.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">One pack, reviewed like code. Every output carries its version.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 10 1110 384" role="img" aria-labelledby="kw-t"><title id="kw-t">Context Pack circuit: a change to a decision, a definition or an owner goes through review like code, then into one versioned context pack with the glossary, decisions and reasons, constraints, current state and owners, kept in Git or a wiki. Every person's AI assistant loads the same version. Every output is stamped with the version it used; a stamp check ships current work and flags work made on an older version for a re-check.</title><defs><marker id="kw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="kw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="kw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="kw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="150" width="170" height="104" rx="12" class="n-src"/><text x="95.0" y="189" text-anchor="middle" class="t" font-size="20" font-weight="650">A change</text><text x="95.0" y="211" text-anchor="middle" class="t2" font-size="16">a decision, a new</text><text x="95.0" y="233" text-anchor="middle" class="t2" font-size="16">definition, an owner</text><line x1="182" y1="202" x2="222" y2="202" class="e" marker-end="url(#kw-i)"/><rect x="226" y="140" width="180" height="124" rx="12" class="n-guard"/><text x="316.0" y="189" text-anchor="middle" class="tt" font-size="20" font-weight="650">Review</text><text x="316.0" y="211" text-anchor="middle" class="t2" font-size="16">an owner approves,</text><text x="316.0" y="233" text-anchor="middle" class="t2" font-size="16">the diff is visible</text><line x1="408" y1="202" x2="448" y2="202" class="e-g" marker-end="url(#kw-g)"/><rect x="452" y="56" width="220" height="292" rx="14" class="n-guard"/><text x="562" y="92" text-anchor="middle" class="tt" font-size="21" font-weight="700">Context pack</text><text x="562" y="118" text-anchor="middle" class="t2" font-size="15" font-weight="500">v14 · every assistant loads it</text><rect x="472" y="140" width="180" height="30" rx="7" class="f-sheet" style="stroke:var(--rule-2)"/><text x="562" y="161" text-anchor="middle" class="t" font-size="16" font-weight="600">Glossary</text><rect x="472" y="180" width="180" height="30" rx="7" class="f-sheet" style="stroke:var(--rule-2)"/><text x="562" y="201" text-anchor="middle" class="t" font-size="16" font-weight="600">Decisions + reasons</text><rect x="472" y="220" width="180" height="30" rx="7" class="f-sheet" style="stroke:var(--rule-2)"/><text x="562" y="241" text-anchor="middle" class="t" font-size="16" font-weight="600">Constraints</text><rect x="472" y="260" width="180" height="30" rx="7" class="f-sheet" style="stroke:var(--rule-2)"/><text x="562" y="281" text-anchor="middle" class="t" font-size="16" font-weight="600">Current state</text><rect x="472" y="300" width="180" height="30" rx="7" class="f-sheet" style="stroke:var(--rule-2)"/><text x="562" y="321" text-anchor="middle" class="t" font-size="16" font-weight="600">Owners</text><text x="562" y="374" text-anchor="middle" class="t2" font-size="15" font-weight="500">kept in Git or the wiki you already run</text><line x1="674" y1="90" x2="710" y2="90" class="e-g" marker-end="url(#kw-g)"/><circle cx="762" cy="90" r="48" class="n-ai"/><text x="762" y="80" text-anchor="middle" class="ta" font-size="16" font-weight="700">Assistant</text><text x="762" y="107" text-anchor="middle" class="t2" font-size="15">Ana</text><line x1="674" y1="202" x2="710" y2="202" class="e-g" marker-end="url(#kw-g)"/><circle cx="762" cy="202" r="48" class="n-ai"/><text x="762" y="192" text-anchor="middle" class="ta" font-size="16" font-weight="700">Assistant</text><text x="762" y="219" text-anchor="middle" class="t2" font-size="15">Kofi</text><line x1="674" y1="314" x2="710" y2="314" class="e-g" marker-end="url(#kw-g)"/><circle cx="762" cy="314" r="48" class="n-ai"/><text x="762" y="304" text-anchor="middle" class="ta" font-size="16" font-weight="700">Assistant</text><text x="762" y="331" text-anchor="middle" class="t2" font-size="15">Mei</text><line x1="812" y1="100" x2="872" y2="168" class="e-ai" marker-end="url(#kw-a)"/><line x1="812" y1="202" x2="872" y2="202" class="e-ai" marker-end="url(#kw-a)"/><line x1="812" y1="304" x2="872" y2="236" class="e-ai" marker-end="url(#kw-a)"/><rect x="876" y="140" width="214" height="124" rx="12" class="n-guard"/><text x="983.0" y="189" text-anchor="middle" class="tt" font-size="20" font-weight="650">Stamp check</text><text x="983.0" y="211" text-anchor="middle" class="t2" font-size="16">every output says</text><text x="983.0" y="233" text-anchor="middle" class="t2" font-size="16">which pack it used</text><line x1="983" y1="266" x2="983" y2="306" class="e-g" marker-end="url(#kw-g)"/><rect x="900" y="310" width="170" height="70" rx="12" class="n-sys"/><text x="985.0" y="342" text-anchor="middle" class="t" font-size="20" font-weight="650">Shared work</text><text x="985.0" y="364" text-anchor="middle" class="t2" font-size="16">current: ship it</text><line x1="983" y1="138" x2="983" y2="102" class="e-bad" marker-end="url(#kw-r)"/><text x="993" y="126" text-anchor="start" class="tr" font-size="15" font-weight="600">older than v14</text><rect x="898" y="28" width="170" height="70" rx="12" class="n-src"/><text x="983.0" y="60" text-anchor="middle" class="t" font-size="18" font-weight="650">Re-check</text><text x="983.0" y="81" text-anchor="middle" class="t2" font-size="15">flagged, minutes</text></svg><svg class="tall" viewBox="-6 0 412 878" role="img" aria-labelledby="kt-t"><title id="kt-t">Context Pack circuit, top to bottom: a change, review by an owner, the versioned context pack, three assistants that load the same version, the stamp check, then a re-check for work made on an older version or shared work for current work.</title><defs><marker id="kt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="kt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="kt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="kt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="40" y="10" width="320" height="84" rx="12" class="n-src"/><text x="200.0" y="49" text-anchor="middle" class="t" font-size="23" font-weight="650">A change</text><text x="200.0" y="73" text-anchor="middle" class="t2" font-size="18">decision, definition, owner</text><line x1="200" y1="96" x2="200" y2="122" class="e" marker-end="url(#kt-i)"/><rect x="40" y="126" width="320" height="106" rx="12" class="n-guard"/><text x="200.0" y="165" text-anchor="middle" class="tt" font-size="23" font-weight="650">Review</text><text x="200.0" y="189" text-anchor="middle" class="t2" font-size="18">an owner approves,</text><text x="200.0" y="213" text-anchor="middle" class="t2" font-size="18">the diff is visible</text><line x1="200" y1="234" x2="200" y2="260" class="e-g" marker-end="url(#kt-g)"/><rect x="40" y="264" width="320" height="176" rx="14" class="n-guard"/><text x="200" y="300" text-anchor="middle" class="tt" font-size="23" font-weight="700">Context pack v14</text><text x="200" y="340" text-anchor="middle" class="t" font-size="18" font-weight="600">Glossary · Decisions</text><text x="200" y="370" text-anchor="middle" class="t" font-size="18" font-weight="600">Constraints · State</text><text x="200" y="400" text-anchor="middle" class="t" font-size="18" font-weight="600">Owners</text><text x="200" y="428" text-anchor="middle" class="t2" font-size="16" font-weight="500">in Git or the wiki</text><line x1="72" y1="442" x2="72" y2="486" class="e-g" marker-end="url(#kt-g)"/><circle cx="72" cy="532" r="44" class="n-ai"/><text x="72" y="528" text-anchor="middle" class="ta" font-size="16" font-weight="700">Assistant</text><text x="72" y="550" text-anchor="middle" class="t2" font-size="16" font-weight="500">Ana</text><line x1="200" y1="442" x2="200" y2="486" class="e-g" marker-end="url(#kt-g)"/><circle cx="200" cy="532" r="44" class="n-ai"/><text x="200" y="528" text-anchor="middle" class="ta" font-size="16" font-weight="700">Assistant</text><text x="200" y="550" text-anchor="middle" class="t2" font-size="16" font-weight="500">Kofi</text><line x1="328" y1="442" x2="328" y2="486" class="e-g" marker-end="url(#kt-g)"/><circle cx="328" cy="532" r="44" class="n-ai"/><text x="328" y="528" text-anchor="middle" class="ta" font-size="16" font-weight="700">Assistant</text><text x="328" y="550" text-anchor="middle" class="t2" font-size="16" font-weight="500">Mei</text><path d="M72,578 L150,628" class="e-ai" marker-end="url(#kt-a)"/><line x1="200" y1="578" x2="200" y2="628" class="e-ai" marker-end="url(#kt-a)"/><path d="M328,578 L250,628" class="e-ai" marker-end="url(#kt-a)"/><rect x="40" y="632" width="320" height="106" rx="12" class="n-guard"/><text x="200.0" y="671" text-anchor="middle" class="tt" font-size="23" font-weight="650">Stamp check</text><text x="200.0" y="695" text-anchor="middle" class="t2" font-size="18">every output says</text><text x="200.0" y="719" text-anchor="middle" class="t2" font-size="18">which pack it used</text><path d="M120,740 L96,782" class="e-bad" marker-end="url(#kt-r)"/><path d="M280,740 L304,782" class="e-g" marker-end="url(#kt-g)"/><text x="100" y="766" text-anchor="end" class="tr" font-size="17" font-weight="600">older</text><text x="300" y="766" text-anchor="start" class="tt" font-size="17" font-weight="600">current</text><rect x="0" y="786" width="190" height="84" rx="12" class="n-src"/><text x="95.0" y="825" text-anchor="middle" class="t" font-size="21" font-weight="650">Re-check</text><text x="95.0" y="847" text-anchor="middle" class="t2" font-size="16">flagged</text><rect x="210" y="786" width="190" height="84" rx="12" class="n-sys"/><text x="305.0" y="825" text-anchor="middle" class="t" font-size="21" font-weight="650">Shared work</text><text x="305.0" y="847" text-anchor="middle" class="t2" font-size="16">ship it</text></svg>
+    <figcaption><b>Fig. 2</b>A change, such as a new definition, a moved date or a new owner, goes through a short review by the person who owns that part. It then lands in one context pack with five parts: the glossary, decisions and their reasons, constraints, the current state, and owners. The pack lives in a place the team already runs, such as Git or a wiki. Every person's AI assistant loads the same version, and every output is stamped with it. A check compares the stamp with the current version; current work ships, and work made on an older version is flagged for a quick re-check.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run six weeks of a team with the motif off and on</h2><p>Each person's assistant makes about two outputs a working day. Each output depends on one or two pieces of shared context, and those keep changing. With the motif off, people hear about changes when they hear about them. With it on, changes are reviewed, merged and loaded by everyone. Change the team size, how often things change, and how many people skip the pack. Seeded, so you see the same weeks I do. Every rate is illustrative.</p></div>
+  <div class="sim" id="sim-cp">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>Team size: <output data-out="n">6</output></span><input type="range" data-ctl="n" min="3" max="10" step="1" value="6"></label>
+      <label class="ctl"><span>Changes: <output data-out="rate">3 a week</output></span><input type="range" data-ctl="rate" min="1" max="8" step="1" value="3"></label>
+      <label class="ctl"><span>Outputs that skip the pack: <output data-out="skip">5%</output></span><input type="range" data-ctl="skip" min="0" max="30" step="5" value="5"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="The team's assistants drawn in a ring around the shared context in the middle. Each thread to the middle turns red when that person's assistant is working from an out-of-date definition or decision. Small dots fly out of each assistant as it makes outputs: gray for fine, red for built on an old version, a teal ring for flagged by its stamp. A strip at the bottom shows the six weeks and each change. The counters, the output log and the team table below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="out">0</div><div class="l">Outputs made</div></div>
+      <div class="counter bad"><div class="v" data-c="bad">0</div><div class="l">Built on an old version, reached someone</div></div>
+      <div class="counter guard"><div class="v" data-c="flag">0</div><div class="l">Flagged by their stamp</div></div>
+      <div class="counter bad"><div class="v" data-c="hrs">0.0 h</div><div class="l">Rework and re-checks</div></div>
+      <div class="counter"><div class="v" data-c="sync">6/6</div><div class="l">People current right now</div></div>
+      <div class="counter guard"><div class="v" data-c="ver">none</div><div class="l">Pack version</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The team, the changes and every rate are made up. Off: each person hears about a change after a few days on average, and about one in five never does until their own work is found and redone (2.5 hours). On: a change takes a few working hours to review; outputs made in that window are flagged when it merges (a 0.4-hour re-check). Outputs that skip the pack behave as if the motif were off.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The output log, latest first</h3>
+      <p class="sub">What each assistant made and whether the context behind it was current. Red rows reached someone on an old version. Teal rows were flagged first.</p>
+      <div class="scroll-x"><table class="t" id="cp-log"><thead><tr><th>When</th><th>Who</th><th class="hide-sm">Output</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>The team right now</h3>
+      <p class="sub">What the ring shows, as text: how current each person's context is, and their outputs so far.</p>
+      <div class="scroll-x"><table class="t" id="cp-team"><thead><tr><th>Person</th><th class="hide-sm">City</th><th>Context</th><th class="n">Outputs</th><th class="n">Old</th></tr></thead><tbody></tbody></table></div>
+      <div id="cp-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try the same six weeks three ways: motif off, motif on, and motif on with a quarter of the outputs skipping the pack.</p>
+    <div class="scroll-x"><table class="t runs" id="cp-runs"><thead><tr><th>Motif</th><th class="n">People</th><th class="n hide-sm">Changes</th><th class="n">Outputs</th><th class="n">Old version</th><th class="n hide-sm">Flagged</th><th class="n">Hours lost</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, threads go red after every change and stay red for days; a few people never catch up until their own work bounces back. Push the changes to eight a week and the team spends a real share of its time redoing work. With it on, the ring stays teal and the only misses are outputs made during a review, which their stamps catch. Raise the skip rate and red comes back, one person at a time. A pack only works if people actually use it.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Write the pack in five short parts.</b> The glossary ("active customer: bought in the last 60 days, trials excluded"). Decisions with their reasons and dates. Constraints ("no customer names to vendors"). The current state ("pilot: UK and Canada"). Owners, one name per part.</li>
+    <li><b>Keep it short enough to load every time.</b> A page or two, not a wiki. Link to the long documents; don't paste them in. If it doesn't fit comfortably in every assistant's context, it's too long.</li>
+    <li><b>Store it where versions are free.</b> Git, or a wiki page with history. Every change gets a version number and a one-line reason, the way an architecture decision record does.</li>
+    <li><b>Change it through review.</b> Anyone can propose; the owner of that part approves. The diff shows exactly what changed. It's the same habit as a code owner approving a pull request.</li>
+    <li><b>Every assistant loads the same version.</b> At the start of each task, not once a month. Which assistant doesn't matter: the pack is plain text that any of them can read.</li>
+    <li><b>Stamp every output.</b> "Built on pack v14." A report, an email draft, a spec section: one short line at the end, or a field in the document's properties.</li>
+    <li><b>Flag work made on an old version.</b> When a change merges, find recent outputs stamped with an older version that use the changed part, and send them back to their owners for a quick look. Minutes, not a rewrite.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when several people's assistants have to agree</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Three or more people each use an AI assistant for work that other people read or build on.</li>
+      <li>The team's words carry decisions: definitions, dates, limits, regions, owners.</li>
+      <li>Those decisions change every week or two, and they're announced in meetings and chats rather than in one place.</li>
+      <li>You've already had the meeting where two reports disagreed and nobody could say which was right.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>One person works alone. A personal notes file is enough.</li>
+      <li>The facts come from a system of record. Then read the system, with a <a href="../stale-data-guard/">Stale-Data Guard</a>; don't copy live numbers into a pack.</li>
+      <li>Nobody will own it. A pack without an owner rots faster than private notes, because everyone trusts it.</li>
+      <li>The material is secret and only a few people may see it. Don't put it in the shared pack at all.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Who owns the pack?</h3><p>Every part needs a named owner who approves changes and removes what's no longer true. Without that, it becomes the shared drive again. Some teams give the whole pack to a context engineer, a title that's still settling. Even then, each part needs a business owner.</p></div>
+    <div><h3>Short enough to load, long enough to matter</h3><p>Models don't use long context evenly. Chroma's 2025 "Context Rot" report found results getting less reliable as input grows, even on simple tasks. A pack that tries to hold everything ends up holding nothing reliably. Prune it every month.</p></div>
+    <div><h3>Secrets and access levels</h3><p>One pack for everyone means everything in it is visible to everyone and to every assistant. Keep salaries, deal terms and personal data out. If you need levels, use a small shared pack plus a restricted one for the few, and don't let the restricted one leak into shared outputs.</p></div>
+    <div><h3>People will bypass it</h3><p>It's quicker to tell your own assistant "use 90 days" than to propose a change. The simulation's skip rate shows what that costs. Make proposing a change easy, and make the stamp visible so a missing one stands out.</p></div>
+    <div><h3>Review adds a delay</h3><p>Between a decision and its merge, everyone works on the old version. Keep reviews to hours, not days, and let the stamp catch what was made in between. The simulation counts those re-checks honestly.</p></div>
+    <div><h3>A pack guides; it doesn't enforce</h3><p>Assistants treat the pack as context, not as rules that can't be broken. Claude Code's own docs say as much about CLAUDE.md. Anything that must hold every time, like a discount ceiling, also belongs in code that checks it.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: layered packs</h3><p>A company pack, a team pack and a project pack, loaded in that order, with clear rules for which one wins. The coding tools already do this with nested instruction files.</p></div>
+    <div><h3>Variant: definitions that point at code</h3><p>The glossary entry for "active customer" names the query or function that computes it. People read the words; the number always comes from the same code.</p></div>
+    <div><h3>Related: <a href="../count-in-code/">Count in Code (M1)</a></h3><p>The pack says what "active customer" means; Count in Code makes sure the count itself is done by code, the same way for everyone.</p></div>
+    <div><h3>Related: <a href="../stale-data-guard/">Stale-Data Guard (M11)</a> and <a href="../read-back/">Read-Back (M4)</a></h3><p>Same idea, different stuff. The guard puts an as-of time on facts from systems; the pack puts a version on the team's own decisions. Read-Back compares what was stored with what was meant; the stamp check compares what was built on with what's current.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>A Data Sphere's contract is the machine version of a pack: a versioned schema, rules and owners, where a contract change triggers the capsules bound to it to be regenerated and retested. The context pack is the same discipline for the words people and their assistants use.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Trust there belongs to a version: the model, prompt and tool versions that earned it. A pack is part of the prompt, so I'd record its version in every track-record event and treat a large pack change like a prompt change, with heavier sampling until the record catches up.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Plain text, version control, and the files the tools already read</h2></div>
+  <div class="tools">
+    <div><h3>Project files agents already read</h3><p>AGENTS.md, which OpenAI says Codex, Cursor, GitHub Copilot, Gemini CLI and VS Code have adopted; CLAUDE.md for Claude Code; GEMINI.md for Gemini CLI; .github/copilot-instructions.md for GitHub Copilot. Proof that the shape works.</p></div>
+    <div><h3>Versions and review</h3><p>Git with pull requests, and a CODEOWNERS file so the owner of each part is asked to approve changes to it. A wiki with page history works too, if someone really reviews the changes.</p></div>
+    <div><h3>Decisions with reasons</h3><p>Architecture decision records, the short format Michael Nygard proposed in 2011: context, decision, consequences. Use the same shape for business decisions.</p></div>
+    <div><h3>Layers and imports</h3><p>Gemini CLI joins context files from the home folder, the project and its subfolders, and can import smaller files with @file.md. GitHub Copilot in VS Code can add path-specific instruction files. Good models for a company, team and project pack.</p></div>
+    <div><h3>The stamp and the check</h3><p>A footer line or a document property with the pack version, and a small script that lists recent outputs on an older version after each merge. Plain code, a few dozen lines.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The pack is text; every assistant can read it.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif grows out of my Problem and Solution piece <a href="https://muthu4all.github.io/writing/b-day24-app-sprawl/">You Log Into 14 Apps Before Lunch. Will AI Agents Make It 15?</a>, and the one about <a href="https://muthu4all.github.io/writing/b-day11-meeting-actions/">the meeting summary whose owner column said "Team"</a>. I'm also writing up a fuller method for teams that work this way; it's coming to the Atlas soon.</p></div>
+  <ol class="sources">
+    <li>OpenAI, <a href="https://openai.com/index/agentic-ai-foundation/" target="_blank" rel="noopener">OpenAI co-founds the Agentic AI Foundation under the Linux Foundation</a> (contributing AGENTS.md), December 2025.</li>
+    <li>Anthropic, <a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">Manage Claude's memory (Claude Code)</a>: project CLAUDE.md shared through source control.</li>
+    <li>Google, <a href="https://geminicli.com/docs/cli/gemini-md/" target="_blank" rel="noopener">Provide context with GEMINI.md files (Gemini CLI)</a>.</li>
+    <li>GitHub, <a href="https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions" target="_blank" rel="noopener">Adding repository custom instructions for GitHub Copilot</a>.</li>
+    <li>GitHub, <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" target="_blank" rel="noopener">About code owners</a>.</li>
+    <li>M. Nygard, <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">Documenting Architecture Decisions</a>, 2011.</li>
+    <li>K. Hong, A. Troynikov and J. Huber, <a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener">Context Rot: How Increasing Input Tokens Impacts LLM Performance</a>, Chroma, July 2025.</li>
+    <li>Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Effective context engineering for AI agents</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>How many versions of "active customer" does your team have?</h3><p>Send me the three words your team argues about most. I'll help you write the first page of your context pack and decide who owns it.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-context-pack.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

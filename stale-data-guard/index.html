@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stale-Data Guard · Agent Motif M11</title>
+<meta name="description" content="Agent Motif M11, Stale-Data Guard: every fact an AI agent acts on carries an as-of time and a source, and code checks its age against a maximum for that kind of fact before the agent acts. A seeded simulation of one trading day of quotes, orders and policy questions while upstream feeds fail.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/stale-data-guard/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Stale-Data Guard · old data, said confidently">
+<meta property="og:description" content="Agent Motif M11. Watch an agent quote old prices and promise stock that's gone while its feeds fail, then switch the guard on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/stale-data-guard/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/stale-data-guard.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Stale-Data Guard · old data, said confidently">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stale-Data Guard · old data, said confidently">
+<meta name="twitter:description" content="Agent Motif M11. Watch an agent quote old prices and promise stock that's gone while its feeds fail, then switch the guard on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/stale-data-guard.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#sdg-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#sdg-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#sdg-log td,#sdg-facts td{font-size:.98rem}
+#simulation .simgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M11 · Keep it correct</div>
+    <h1>Stale-Data Guard</h1>
+    <p class="def">Every fact the agent acts on carries an <strong>as-of time and a source</strong>, and each kind of fact has a maximum age. Code checks it before the agent acts, reads the source again or holds, and every answer says "as of".</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it correct</span>
+      <span><b>Answers</b> old data, said confidently</span>
+      <span><b>From</b> Architecture of the Day, Days 13 and 16</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Stale-Data Guard glyph"><defs><marker id="g11-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g11-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g11-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g11-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="8" y="26" width="66" height="52" rx="7" class="n-sys"/>
+<line x1="18" y1="46" x2="50" y2="46" class="e"/><line x1="18" y1="60" x2="42" y2="60" class="e"/>
+<circle cx="70" cy="28" r="16" class="n-guard"/>
+<path d="M70 28 L70 19 M70 28 L77 32" class="e-g"/>
+<path d="M70 12 A16 16 0 0 1 85.2 33" class="e-bad blink"/>
+<line x1="92" y1="52" x2="118" y2="52" class="e-g flow" marker-end="url(#g11-g)"/>
+<circle cx="142" cy="52" r="18" class="n-ai"/></svg><span>M11 glyph: a fact card with a freshness clock, checked before it reaches the agent</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">12:20 PM. The new price list went live at noon. The agent hasn't heard.</h2></div>
+  <div class="prose">
+    <p>A distributor of pumps and valves runs warehouses in Rotterdam and Austin and sells to contractors from Nairobi to Toronto. Its AI agent answers quotes, takes orders and handles returns questions all day, reading from a fact store that feeds and jobs keep up to date.</p>
+    <p>At 11:40 the job that syncs the price list fails. It sends an email to a shared inbox, and everyone's at lunch. At noon a new list takes effect, about 6% higher. The fact store still holds the morning's list, and nothing about it looks old: same table, same columns, same confident numbers. By the time someone in pricing notices, the agent has sent dozens of quotes on last month's prices, each one polite, fast and signed with the company's name.</p>
+    <p>The model didn't make anything up. It read exactly what it was given. Nobody had told it that a price list has an end date, or that a failed job means the numbers behind it stopped moving. (The company, the people and every number on this page are illustrative. The failure is common.)</p>
+  </div>
+  <p class="pull">Old data, said confidently, is the most expensive kind of wrong.</p>
+  <div class="prose">
+    <p>For years this was survivable, because a person read the dashboard and usually noticed something looked off. An agent doesn't notice. It acts. And the company owns what it says: in Moffatt v. Air Canada (2024), a British Columbia tribunal held the airline responsible for wrong fare information its website chatbot gave a customer, and didn't accept that the chatbot was somehow separate from the airline.</p>
+    <p>The web solved a version of this decades ago. HTTP caching gives every response a freshness lifetime and an age; once the age passes the lifetime, the response is stale and the cache has to check again. Most agents don't have even that much. A fact in their context has no age at all.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Every fact carries its age. Code checks it before the agent acts.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 40 1100 336" role="img" aria-labelledby="dw-t"><title id="dw-t">Stale-Data Guard circuit: systems of record feed jobs that load a fact store where every fact carries its value, as-of time and source. Before the AI agent acts, a freshness guard in code compares each fact's age with the maximum for its kind and checks its version and expiry. Fresh facts go to the agent, whose answer says "as of". Stale facts are read again from the source. If the source is down, orders are held and quotes carry a clear "as of" caveat. A failed load marks its facts stale instead of leaving them looking current.</title><defs><marker id="dw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="dw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="dw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="dw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="60" width="170" height="110" rx="12" class="n-sys"/><text x="95.0" y="101" text-anchor="middle" class="t" font-size="18" font-weight="650">Systems of record</text><text x="95.0" y="123" text-anchor="middle" class="t2" font-size="16">stock, prices,</text><text x="95.0" y="145" text-anchor="middle" class="t2" font-size="16">rates, policies</text><line x1="182" y1="115" x2="222" y2="115" class="e" marker-end="url(#dw-i)"/><rect x="226" y="60" width="170" height="110" rx="12" class="n-sys"/><text x="311.0" y="102" text-anchor="middle" class="t" font-size="20" font-weight="650">Feeds and jobs</text><text x="311.0" y="124" text-anchor="middle" class="t2" font-size="16">nightly loads,</text><text x="311.0" y="146" text-anchor="middle" class="t2" font-size="16">syncs, streams</text><line x1="398" y1="115" x2="438" y2="115" class="e" marker-end="url(#dw-i)"/><rect x="442" y="60" width="190" height="110" rx="12" class="n-sys"/><text x="537.0" y="102" text-anchor="middle" class="t" font-size="20" font-weight="650">Fact store</text><text x="537.0" y="124" text-anchor="middle" class="t2" font-size="16">each fact: value,</text><text x="537.0" y="146" text-anchor="middle" class="t2" font-size="16">as of, source</text><line x1="634" y1="115" x2="674" y2="115" class="e" marker-end="url(#dw-i)"/><rect x="678" y="60" width="200" height="110" rx="12" class="n-guard"/><text x="778.0" y="102" text-anchor="middle" class="tt" font-size="20" font-weight="650">Freshness guard</text><text x="778.0" y="124" text-anchor="middle" class="t2" font-size="16">age vs max age,</text><text x="778.0" y="146" text-anchor="middle" class="t2" font-size="16">version, expiry</text><line x1="880" y1="115" x2="924" y2="115" class="e-g" marker-end="url(#dw-g)"/><text x="902" y="100" text-anchor="middle" class="tt" font-size="15" font-weight="600">fresh</text><circle cx="994" cy="115" r="66" class="n-ai"/><text x="994" y="105" text-anchor="middle" class="ta" font-size="19" font-weight="700">AI agent</text><text x="994" y="132" text-anchor="middle" class="t2" font-size="15">quotes, orders,</text><text x="994" y="151" text-anchor="middle" class="t2" font-size="15">answers</text><line x1="994" y1="183" x2="994" y2="262" class="e-ai" marker-end="url(#dw-a)"/><rect x="930" y="266" width="160" height="96" rx="12" class="n-src"/><text x="1010.0" y="301" text-anchor="middle" class="t" font-size="20" font-weight="650">Answer</text><text x="1010.0" y="323" text-anchor="middle" class="t2" font-size="16">says "as of</text><text x="1010.0" y="345" text-anchor="middle" class="t2" font-size="16">10:42, pricing"</text><path d="M311,172 C 320,236 528,236 537,174" class="e-bad e-dash" marker-end="url(#dw-r)"/><text x="424" y="250" text-anchor="middle" class="tr" font-size="16" font-weight="600">a failed load marks its facts stale</text><path d="M716,172 C 660,340 120,346 95,174" class="e-g e-dash" marker-end="url(#dw-g)"/><text x="410" y="352" text-anchor="middle" class="tt" font-size="16" font-weight="600">stale: read the source again, then act</text><line x1="820" y1="172" x2="820" y2="262" class="e-bad" marker-end="url(#dw-r)"/><text x="810" y="222" text-anchor="end" class="tr" font-size="15" font-weight="600">source down</text><rect x="732" y="266" width="176" height="96" rx="12" class="n-src"/><text x="820.0" y="301" text-anchor="middle" class="t" font-size="20" font-weight="650">Hold or caveat</text><text x="820.0" y="323" text-anchor="middle" class="t2" font-size="16">orders wait;</text><text x="820.0" y="345" text-anchor="middle" class="t2" font-size="16">quotes say "as of"</text></svg><svg class="tall" viewBox="-24 0 434 784" role="img" aria-labelledby="dt-t"><title id="dt-t">Stale-Data Guard circuit, top to bottom: systems of record, feeds and jobs, the fact store with an as-of time on every fact, the freshness guard, then the AI agent for fresh facts and an answer that says "as of", a read from the source for stale ones, or a hold when the source is down.</title><defs><marker id="dt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="dt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="dt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="dt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="60" y="10" width="300" height="84" rx="12" class="n-sys"/><text x="210.0" y="49" text-anchor="middle" class="t" font-size="23" font-weight="650">Systems of record</text><text x="210.0" y="73" text-anchor="middle" class="t2" font-size="18">stock, prices, rates, policies</text><line x1="210" y1="96" x2="210" y2="122" class="e" marker-end="url(#dt-i)"/><rect x="60" y="126" width="300" height="84" rx="12" class="n-sys"/><text x="210.0" y="165" text-anchor="middle" class="t" font-size="23" font-weight="650">Feeds and jobs</text><text x="210.0" y="189" text-anchor="middle" class="t2" font-size="18">loads, syncs, streams</text><line x1="210" y1="212" x2="210" y2="238" class="e" marker-end="url(#dt-i)"/><text x="222" y="230" text-anchor="start" class="tr" font-size="16" font-weight="600">failed load: stale</text><rect x="60" y="242" width="300" height="84" rx="12" class="n-sys"/><text x="210.0" y="281" text-anchor="middle" class="t" font-size="23" font-weight="650">Fact store</text><text x="210.0" y="305" text-anchor="middle" class="t2" font-size="18">value, as of, source</text><line x1="210" y1="328" x2="210" y2="354" class="e" marker-end="url(#dt-i)"/><rect x="60" y="358" width="300" height="106" rx="12" class="n-guard"/><text x="210.0" y="397" text-anchor="middle" class="tt" font-size="23" font-weight="650">Freshness guard</text><text x="210.0" y="421" text-anchor="middle" class="t2" font-size="18">age vs max age,</text><text x="210.0" y="445" text-anchor="middle" class="t2" font-size="18">version, expiry</text><path d="M60,410 C -18,410 -18,52 56,52" class="e-g e-dash" marker-end="url(#dt-g)"/><text transform="translate(42,232) rotate(-90)" text-anchor="middle" class="tt" font-size="17" font-weight="600">stale: read the source again</text><path d="M150,466 L130,510" class="e-g" marker-end="url(#dt-g)"/><path d="M290,466 L312,510" class="e-bad" marker-end="url(#dt-r)"/><text x="134" y="494" text-anchor="end" class="tt" font-size="17" font-weight="600">fresh</text><text x="288" y="494" text-anchor="end" class="tr" font-size="17" font-weight="600">source down</text><circle cx="130" cy="586" r="70" class="n-ai"/><text x="130" y="576" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agent</text><text x="130" y="605" text-anchor="middle" class="t2" font-size="17">quotes,</text><text x="130" y="626" text-anchor="middle" class="t2" font-size="17">promises</text><rect x="226" y="514" width="172" height="106" rx="12" class="n-src"/><text x="312.0" y="554" text-anchor="middle" class="t" font-size="21" font-weight="650">Hold</text><text x="312.0" y="576" text-anchor="middle" class="t2" font-size="16">orders wait,</text><text x="312.0" y="598" text-anchor="middle" class="t2" font-size="16">quotes caveat</text><line x1="130" y1="658" x2="130" y2="686" class="e-ai" marker-end="url(#dt-a)"/><rect x="30" y="690" width="340" height="84" rx="12" class="n-src"/><text x="200.0" y="729" text-anchor="middle" class="t" font-size="23" font-weight="650">Answer</text><text x="200.0" y="753" text-anchor="middle" class="t2" font-size="18">says "as of 10:42, pricing"</text></svg>
+    <figcaption><b>Fig. 2</b>Feeds load facts from the systems of record into a fact store, and every fact keeps its value, its as-of time and its source. Before the agent acts, a freshness guard written in code compares each fact's age with the maximum for its kind, and checks whether its version has ended. A failed load marks its facts stale instead of leaving them looking current. Stale facts are read again from the source. If the source is down too, orders wait and quotes go out with a plain "as of" caveat. The agent never decides whether its own facts are fresh enough.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run one trading day with the guard off and on</h2><p>The agent answers 300 requests between 7 AM and 7 PM: quotes, orders and returns questions. Six kinds of fact sit behind them, each with its own feed and its own maximum age. Feeds fail now and then; at 11:40 the price sync fails, at noon new prices start, and at 3 PM the returns policy changes. Seeded, so you see the same day I do. Every rate is illustrative, chosen to make the shape visible.</p></div>
+  <div class="sim" id="sim-sdg">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>Chance a feed breaks: <output data-out="fail">10% an hour</output></span><input type="range" data-ctl="fail" min="0" max="30" step="2" value="10"></label>
+      <label class="ctl"><span>Max ages: <output data-out="age">as set</output></span><input type="range" data-ctl="age" min="0" max="4" step="1" value="1"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Six fact cards, each with a freshness clock that turns from teal to amber to red as the fact ages past its maximum, with the feed's status under it. Beside them, the agent's latest answers, marked as answered, read fresh, held, caveated, or acted on stale data. A strip at the bottom shows the day. The counters, the answer log and the fact table below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="act">0</div><div class="l">Requests answered</div></div>
+      <div class="counter bad"><div class="v" data-c="wrong">0</div><div class="l">Acted on stale data</div></div>
+      <div class="counter guard"><div class="v" data-c="fresh">0</div><div class="l">Read the source first</div></div>
+      <div class="counter guard"><div class="v" data-c="held">0</div><div class="l">Orders held</div></div>
+      <div class="counter guard"><div class="v" data-c="cav">0</div><div class="l">Answered "as of"</div></div>
+      <div class="counter"><div class="v" data-c="reads">0</div><div class="l">Extra source reads</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, feeds and every rate are made up. A request counts as "acted on stale data" when a fact it used had changed at the source after the fact's as-of time. The maximum-age setting only applies with the motif on.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The answer log, latest first</h3>
+      <p class="sub">Each request, the facts it read and how old they were. Red rows acted on a fact that had already changed.</p>
+      <div class="scroll-x"><table class="t" id="sdg-log"><thead><tr><th>Time</th><th>Request</th><th class="hide-sm">Facts read</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>The facts right now</h3>
+      <p class="sub">What the cards show, as text. Red rows are past their maximum age, past their end date, or behind a failed load.</p>
+      <div class="scroll-x"><table class="t" id="sdg-facts"><thead><tr><th>Fact</th><th>As of</th><th class="n hide-sm">Age</th><th class="hide-sm">Max age</th><th>Feed</th></tr></thead><tbody></tbody></table></div>
+      <div id="sdg-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try the same day three ways: motif off, motif on with the max ages as set, and motif on with the max ages at 8×.</p>
+    <div class="scroll-x"><table class="t runs" id="sdg-runs"><thead><tr><th>Motif</th><th class="n hide-sm">Feed breaks</th><th class="n hide-sm">Max ages</th><th class="n">Requests</th><th class="n">Stale</th><th class="n">Read first</th><th class="n hide-sm">Held</th><th class="n hide-sm">"As of"</th><th class="n">Extra reads</th></tr></thead><tbody><tr class="empty"><td colspan="9">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the guard off, the price-list card turns red at noon and stays red, and quote after quote goes out on the old list; at 3 PM every returns answer quotes the expired policy, because the index has no date on it. Turn it on and the guard reads the pricing system directly, holds orders while a stock source is down, and says "as of" when it can't refresh. Loosen the max ages to 8× and stock promises start to slip through again. Tighten them to half and the extra reads climb. Neither end is free, which is why someone has to choose the numbers.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Stamp every fact.</b> A fact the agent can act on travels with its value, its as-of time and its source: "stock 140 · Austin WMS · as of 10:42". Not the time the job ran, the time the data was true at the source.</li>
+    <li><b>Give each kind of fact a maximum age.</b> A stock level: minutes. An exchange rate you quote on: an hour or less. A price list: until its effective date ends. A policy: its version and its expiry. Write these down as a small table that a business owner signs, not as words in a prompt.</li>
+    <li><b>Let failure mark data stale.</b> When a load fails, the facts it should have refreshed are flagged at once. Yesterday's numbers must never look like today's just because nothing overwrote them.</li>
+    <li><b>Check in code before the action.</b> The tool the agent calls returns the fact and the guard's verdict. Fresh: go. Stale: read the source directly, then go. The agent can't talk its way past the check, because it never runs it.</li>
+    <li><b>When the source is down too, hold or caveat.</b> Actions that bind you, like an order or a payment, wait and the customer hears when you'll confirm. Answers that only inform can go out with "as of 09:15, may have changed". "I don't know yet" is a valid answer.</li>
+    <li><b>Say "as of" in every answer.</b> "$12.40 a unit, price list effective 1 March, as of 12:05." A customer or a colleague can spot a wrong date in one glance.</li>
+    <li><b>Count the misses and the reads.</b> Log every stale fact caught, every hold and every extra read. They tell you whether the max ages are right and which feed is quietly failing.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when the agent's facts change faster than anyone checks them</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>The agent quotes, promises or decides from data that changes during the day: stock, prices, rates, balances, schedules.</li>
+      <li>Its data arrives through feeds or jobs that can fail quietly, especially overnight and on long weekends.</li>
+      <li>Documents in its index have versions and end dates: price lists, policies, contracts, rate cards.</li>
+      <li>A wrong answer becomes a written promise a customer can hold you to.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The facts don't change, or change once a year and a person approves the change anyway.</li>
+      <li>The agent reads the system of record live on every request. Then the age is zero; spend the effort on <a href="../read-back/">Read-Back</a> instead.</li>
+      <li>Nobody can say what "too old" means for a fact. Fix that first; a guard with made-up limits is theater.</li>
+      <li>The answer is a draft a person will check against the source anyway, and the check is real.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Max ages are a business call</h3><p>Fifteen minutes for stock or five? An hour for a rate or ten minutes? The right number depends on how fast the thing moves and what a wrong promise costs. Engineers can't pick it alone, and the simulation shows both ends hurt.</p></div>
+    <div><h3>Refreshes cost and slow things down</h3><p>Every extra read hits a system of record that may be old, rate-limited or billed per call, and the customer waits for it. Tight limits on a busy day can turn the guard into the biggest load on your ERP. Cache the fresh read for the next request, and watch the read count.</p></div>
+    <div><h3>Documents in a RAG index have no reliable dates</h3><p>"Last modified" often means someone fixed a typo. A file called Final_v3_NEW says nothing about when it stopped being true. Until each document has an owner, an effective date and an end date, the guard has nothing to check. That's the slow, unglamorous part of the work.</p></div>
+    <div><h3>"As of" caveats can annoy people</h3><p>Put a timestamp and a warning on everything and people stop reading both. Keep the caveat for answers that are actually old, keep the stamp short, and reserve holds for actions that bind you.</p></div>
+    <div><h3>Fresh isn't the same as right</h3><p>A five-minute-old stock count can still be wrong if ten units sold in the last minute. The guard bounds how wrong you can be; for the last unit, reserve stock in the system of record at order time.</p></div>
+    <div><h3>Someone has to own the table of max ages</h3><p>The limits drift as the business changes. Give the table an owner and a review date. Some teams hand it to a context engineer, someone who decides what an agent may read and how fresh it must be. The title is still settling; the job isn't.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: freshness as a retrieval filter</h3><p>For documents, filter before you rank: superseded and expired files don't compete on similarity at all. Most vector stores can filter on metadata before the search.</p></div>
+    <div><h3>Variant: a freshness stamp on every report</h3><p>For answers that only inform, skip the hold and print the oldest as-of time behind the answer, like a bank statement prints its date.</p></div>
+    <div><h3>Related: <a href="../read-back/">Read-Back (M4)</a></h3><p>Two halves of one habit. The guard checks the facts before the agent acts; Read-Back checks the record after it acts. Neither trusts a cached picture of the system of record.</p></div>
+    <div><h3>Related: <a href="../count-in-code/">Count in Code (M1)</a> and <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Code can only count right from numbers that are still true; the guard makes sure they are. And when a held order resumes after the source comes back, the key makes sure it's placed once.</p></div>
+    <div><h3>Related: <a href="../context-pack/">Context Pack (M12)</a></h3><p>The same idea for a team's shared knowledge: definitions and decisions carry a version, and work made with an old version gets flagged.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>A Data Sphere's contract already declares how fresh each source is: streaming, every 15 minutes, nightly. The guard turns that declaration into a check at run time, and it's a natural capsule: small, tested code with no model in it. In Proven Autonomy, I'd put a maximum data age into each action class's envelope, so an action on stale data counts as an envelope breach in the track record.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">The signals exist. The wire to the agent is yours.</h2></div>
+  <div class="tools">
+    <div><h3>Freshness in the pipeline</h3><p>dbt's freshness config with warn_after and error_after thresholds, Dagster's freshness checks and policies, and Soda's freshness checks. They already know when a table is late.</p></div>
+    <div><h3>Dates in the index</h3><p>Metadata filters that run before the vector search: Amazon Bedrock Knowledge Bases, Azure AI Search with preFilter, and OpenAI's file search attribute filters. Filter on effective dates, not just on topic.</p></div>
+    <div><h3>The guard in the tool layer</h3><p>A tool that returns value, as-of time, source and verdict, callable from the OpenAI Agents SDK, Claude tool use, Gemini function calling or a LangGraph node. The guard is plain code; any of them can call it.</p></div>
+    <div><h3>Holds that survive a restart</h3><p>A held order has to wait durably and resume once. Temporal workflows or LangGraph checkpoints keep the wait; the <a href="../once-only-key/">Once-Only Key</a> keeps the resume safe.</p></div>
+    <div><h3>An old idea worth copying</h3><p>HTTP caching's max-age and Age header (RFC 9111): every cached response knows how old it is and when it goes stale. Give your facts the same two numbers.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The guard doesn't care which one asks for the fact.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from two days of my Architecture of the Day series: Day 13, <a href="https://muthu4all.github.io/writing/a-day13-pipelines/">Last Night's Data Job Failed. Your AI Agent Answered Anyway.</a>, and <a href="https://muthu4all.github.io/writing/a-day16-rag/">Day 16, about the agent that read last year's price list</a>. The policy side is in my Problem and Solution piece <a href="https://muthu4all.github.io/writing/b-day08-expired-policy/">Your AI Agent Quoted a Policy That Expired in 2023. The Customer Has It in Writing.</a></p></div>
+  <ol class="sources">
+    <li>Civil Resolution Tribunal of British Columbia, <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" target="_blank" rel="noopener">Moffatt v. Air Canada, 2024 BCCRT 149</a> (14 February 2024).</li>
+    <li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc9111.html" target="_blank" rel="noopener">RFC 9111: HTTP Caching</a>, sections 4.2 (freshness) and 5.1 (Age).</li>
+    <li>dbt Labs, <a href="https://docs.getdbt.com/reference/resource-properties/freshness" target="_blank" rel="noopener">freshness (warn_after, error_after, loaded_at_field)</a>.</li>
+    <li>Dagster, <a href="https://dagster.io/docs/guides/test/data-freshness-testing" target="_blank" rel="noopener">Data freshness checks</a>.</li>
+    <li>Soda, <a href="https://docs.soda.io/soda-documentation/soda-v3/sodacl-reference/freshness" target="_blank" rel="noopener">Freshness checks (SodaCL)</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrievalFilter.html" target="_blank" rel="noopener">RetrievalFilter (Amazon Bedrock Knowledge Bases)</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/search/vector-search-filters" target="_blank" rel="noopener">Add a filter to a vector query in Azure AI Search</a>.</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/tools-file-search" target="_blank" rel="noopener">File search: metadata filtering</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>How old is the oldest fact your agent quoted today?</h3><p>Send me one agent and the feeds behind it. I'll help you write the table of max ages and find the job that's failing quietly.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-stale-data-guard.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

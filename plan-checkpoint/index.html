@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan Checkpoint · Agent Motif M13</title>
+<meta name="description" content="Agent Motif M13, Plan Checkpoint: the agent writes its plan as structured steps, code checks it against policy, it is approved once, and every step's result is checked against the expected result; a failure halts and replans. A seeded simulation of 120 customer account closures with failing steps.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/plan-checkpoint/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Plan Checkpoint · step 3 failed, so step 4 waits">
+<meta property="og:description" content="Agent Motif M13. Watch an agent improvise past failed steps and delete data on a broken state, then switch the checkpoint on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/plan-checkpoint/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/plan-checkpoint.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Plan Checkpoint · step 3 failed, so step 4 waits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plan Checkpoint · step 3 failed, so step 4 waits">
+<meta name="twitter:description" content="Agent Motif M13. Watch an agent improvise past failed steps and delete data on a broken state, then switch the checkpoint on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/plan-checkpoint.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+/* M13 page styles (page-specific; shared CSS untouched) */
+.ctl.dim > span{opacity:.55}
+#pc-plan .pc-tool{font:500 .9rem var(--f-mono);color:var(--ink-2)}
+#pc-plan td.k{width:2em}
+#pc-plan-h{font-weight:620;font-size:1.05rem;margin:0 0 8px}
+#pc-plan-v{margin-top:6px}
+#pc-plan-v:empty{display:none}
+#pc-log td.k{white-space:nowrap}
+#simulation .simgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M13 · Keep it contained</div>
+    <h1>Plan Checkpoint</h1>
+    <p class="def">Before acting, the agent writes its <strong>plan as data</strong>. Code checks it once before it runs and checks every step's result after it runs. A failed step halts and replans instead of carrying on.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it contained</span>
+      <span><b>Answers</b> an agent that improvises past a failed step</span>
+      <span><b>From</b> Architecture of the Day, Day 22</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Plan Checkpoint glyph"><defs><marker id="g13-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g13-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g13-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g13-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><path d="M96 34 C 88 8, 34 8, 24 32" class="e-g e-dash flow" marker-end="url(#g13-g)"/>
+<line x1="14" y1="54" x2="158" y2="54" class="e"/>
+<circle cx="22" cy="54" r="10" class="n-ai"/>
+<line x1="44" y1="42" x2="44" y2="66" class="e-g" style="stroke-width:4"/>
+<circle cx="68" cy="54" r="10" class="n-ai"/>
+<line x1="94" y1="40" x2="94" y2="68" class="e-bad blink" style="stroke-width:4"/>
+<rect x="110" y="44" width="20" height="20" rx="4" class="n-src e-dash"/>
+<circle cx="152" cy="54" r="9" class="n-src e-dash"/>
+<text x="94" y="88" text-anchor="middle" class="tr" font-size="14" font-weight="700">halt</text></svg><span>M13 glyph: steps pass their gates until one fails, and the chain stops there</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Six steps, all ticked green. Step 3 had canceled two of three.</h2></div>
+  <div class="prose">
+    <p>A broadband and streaming company in Manchester closes customer accounts with an AI agent. Lucía, who has moved from London to Madrid, asks it to close hers. The agent finds her account, refunds her $23 balance and cancels her subscriptions. The billing system answers "success". It has canceled two of the three. A sports add-on, sold through a partner, is still active.</p>
+    <p>The agent carries on, as it was built to. It exports her data, deletes her personal records from every system and sends a letter: "Your account is closed." Six weeks later her card is still being charged $14.99 a month. When she calls, support can't find her. There's no account left to look up. (A composite story. Lucía, the company and every number on this page are illustrative.)</p>
+    <p>Nothing in that agent was broken. It made a sensible plan and worked through it. What it lacked was a rule that step 3 has to <em>prove</em> it worked, against a written expected result, before step 5 deletes anything.</p>
+  </div>
+  <p class="pull">An agent that's good at planning is dangerous exactly when it's good at improvising.</p>
+  <div class="prose">
+    <p>I wrote that line on Day 22, about a month-end payment run where the bank statement step failed and the agent paid invoices twice on yesterday's data. This motif is the general version of the fix. Pilots have worked this way for a long time. Under the US rule 14 CFR 91.123, once a pilot has an air traffic control clearance, they may not deviate from it unless they get an amended clearance, there's an emergency, or a collision-avoidance system tells them to. The plan is approved once. Changing it means asking again.</p>
+    <p>Agent builders have been converging on the same shape from two sides. Plan-and-execute agents, which LangChain described in 2023 as an alternative to step-by-step ReAct agents, write the whole plan before acting. And security researchers list "plan-then-execute" as a defense against prompt injection: if the agent fixes its list of actions before it reads untrusted text, that text can't add new actions. What the plan alone doesn't give you is a check that each step actually did what the plan said.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Check the plan once. Check every step against it.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 4 1100 464" role="img" aria-labelledby="pcw-t"><title id="pcw-t">Plan Checkpoint circuit: the AI agent writes its plan as data, with a tool, target, expected result and reversibility for each step. Code checks the plan against policy; a rejected plan goes back to the agent before anything runs. A person or a rule approves the whole plan once. The agent then runs each step using only the tools in the plan; the systems of record answer, and code checks each result against the expected result and each call against the plan. A pass moves to the next step; a failure or an off-plan call halts the job and sends it back to the agent to replan, at most twice, and then to a person.</title><defs><marker id="pcw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="pcw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="pcw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="pcw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="92" cy="130" r="64" class="n-ai"/><text x="92" y="120" text-anchor="middle" class="ta" font-size="19" font-weight="700">AI agent</text><text x="92" y="147" text-anchor="middle" class="t2" font-size="15">writes the plan</text><text x="92" y="166" text-anchor="middle" class="t2" font-size="15">as data</text><line x1="158" y1="130" x2="192" y2="130" class="e-ai" marker-end="url(#pcw-a)"/><rect x="196" y="76" width="206" height="108" rx="12" class="n-src"/><text x="299.0" y="117" text-anchor="middle" class="t" font-size="20" font-weight="650">Plan (data)</text><text x="299.0" y="139" text-anchor="middle" class="t2" font-size="16">steps: tool, target,</text><text x="299.0" y="161" text-anchor="middle" class="t2" font-size="16">expected, can undo?</text><line x1="404" y1="130" x2="438" y2="130" class="e" marker-end="url(#pcw-i)"/><rect x="442" y="76" width="232" height="108" rx="12" class="n-guard"/><text x="558.0" y="117" text-anchor="middle" class="tt" font-size="20" font-weight="650">Policy check (code)</text><text x="558.0" y="139" text-anchor="middle" class="t2" font-size="16">allowed tools, budgets,</text><text x="558.0" y="161" text-anchor="middle" class="t2" font-size="16">preconditions present</text><line x1="676" y1="130" x2="710" y2="130" class="e-g" marker-end="url(#pcw-g)"/><rect x="714" y="76" width="196" height="108" rx="12" class="n-src"/><text x="812.0" y="117" text-anchor="middle" class="t" font-size="20" font-weight="650">Approve once</text><text x="812.0" y="139" text-anchor="middle" class="t2" font-size="16">a person or a rule,</text><text x="812.0" y="161" text-anchor="middle" class="t2" font-size="16">the whole plan</text><path d="M812,186 C 812,226 860,232 860,262" class="e-g" marker-end="url(#pcw-g)"/><rect x="760" y="266" width="230" height="108" rx="12" class="n-ai"/><text x="875.0" y="307" text-anchor="middle" class="ta" font-size="20" font-weight="650">Agent runs step n</text><text x="875.0" y="329" text-anchor="middle" class="t2" font-size="16">calls only the tools</text><text x="875.0" y="351" text-anchor="middle" class="t2" font-size="16">in the approved plan</text><line x1="758" y1="320" x2="676" y2="320" class="e-ai" marker-end="url(#pcw-a)"/><rect x="452" y="266" width="222" height="108" rx="12" class="n-sys"/><text x="563.0" y="307" text-anchor="middle" class="t" font-size="20" font-weight="650">Systems of record</text><text x="563.0" y="329" text-anchor="middle" class="t2" font-size="16">CRM, billing,</text><text x="563.0" y="351" text-anchor="middle" class="t2" font-size="16">payments, mail</text><line x1="450" y1="320" x2="368" y2="320" class="e" marker-end="url(#pcw-i)"/><rect x="140" y="266" width="226" height="108" rx="12" class="n-guard"/><text x="253.0" y="307" text-anchor="middle" class="tt" font-size="20" font-weight="650">Step check (code)</text><text x="253.0" y="329" text-anchor="middle" class="t2" font-size="16">result = expected?</text><text x="253.0" y="351" text-anchor="middle" class="t2" font-size="16">call in the plan?</text><path d="M254,376 C 300,440 820,440 876,378" class="e-g" marker-end="url(#pcw-g)"/><text x="566" y="452" text-anchor="middle" class="tt" font-size="16" font-weight="600">pass: on to the next step</text><path d="M138,300 C 60,300 40,240 66,190" class="e-bad" marker-end="url(#pcw-r)"/><text x="176" y="228" text-anchor="start" class="tr" font-size="16" font-weight="600">fail or off-plan: halt and replan, twice at most, then a person</text><path d="M520,74 C 500,34 160,34 120,68" class="e-bad e-dash" marker-end="url(#pcw-r)"/><text x="320" y="26" text-anchor="middle" class="tr" font-size="16" font-weight="600">rejected: a new plan before anything runs</text></svg><svg class="tall" viewBox="-20 0 450 1036" role="img" aria-labelledby="pct-t"><title id="pct-t">Plan Checkpoint circuit, top to bottom: the AI agent writes the plan as data, code checks it against policy, a person or a rule approves it once, the agent runs each step with only the planned tools, the systems of record answer, and code checks each result. A pass goes on to the next step; a failure or an off-plan call halts and goes back to the agent to replan, then to a person.</title><defs><marker id="pct-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="pct-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="pct-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="pct-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="72" r="66" class="n-ai"/><text x="200" y="62" text-anchor="middle" class="ta" font-size="23" font-weight="700">AI agent</text><text x="200" y="92" text-anchor="middle" class="t2" font-size="18">plans first</text><line x1="200" y1="140" x2="200" y2="166" class="e-ai" marker-end="url(#pct-a)"/><rect x="30" y="170" width="340" height="104" rx="12" class="n-src"/><text x="200.0" y="207" text-anchor="middle" class="t" font-size="24" font-weight="650">Plan (data)</text><text x="200.0" y="232" text-anchor="middle" class="t2" font-size="19">tool, target, expected,</text><text x="200.0" y="257" text-anchor="middle" class="t2" font-size="19">can it be undone?</text><line x1="200" y1="276" x2="200" y2="302" class="e" marker-end="url(#pct-i)"/><rect x="30" y="306" width="340" height="104" rx="12" class="n-guard"/><text x="200.0" y="343" text-anchor="middle" class="tt" font-size="24" font-weight="650">Policy check (code)</text><text x="200.0" y="368" text-anchor="middle" class="t2" font-size="19">tools, budgets,</text><text x="200.0" y="393" text-anchor="middle" class="t2" font-size="19">preconditions</text><line x1="200" y1="412" x2="200" y2="438" class="e-g" marker-end="url(#pct-g)"/><rect x="30" y="442" width="340" height="90" rx="12" class="n-src"/><text x="200.0" y="484" text-anchor="middle" class="t" font-size="24" font-weight="650">Approve once</text><text x="200.0" y="509" text-anchor="middle" class="t2" font-size="19">a person or a rule</text><line x1="200" y1="534" x2="200" y2="560" class="e-g" marker-end="url(#pct-g)"/><rect x="30" y="564" width="340" height="104" rx="12" class="n-ai"/><text x="200.0" y="613" text-anchor="middle" class="ta" font-size="24" font-weight="650">Agent runs step n</text><text x="200.0" y="638" text-anchor="middle" class="t2" font-size="19">only planned tools</text><line x1="200" y1="670" x2="200" y2="696" class="e-ai" marker-end="url(#pct-a)"/><rect x="30" y="700" width="340" height="90" rx="12" class="n-sys"/><text x="200.0" y="742" text-anchor="middle" class="t" font-size="24" font-weight="650">Systems of record</text><text x="200.0" y="767" text-anchor="middle" class="t2" font-size="19">CRM, billing, mail</text><line x1="200" y1="792" x2="200" y2="818" class="e" marker-end="url(#pct-i)"/><rect x="30" y="822" width="340" height="104" rx="12" class="n-guard"/><text x="200.0" y="859" text-anchor="middle" class="tt" font-size="24" font-weight="650">Step check (code)</text><text x="200.0" y="884" text-anchor="middle" class="t2" font-size="19">result = expected?</text><text x="200.0" y="909" text-anchor="middle" class="t2" font-size="19">call in the plan?</text><path d="M372,874 C 420,840 420,650 372,616" class="e-g" marker-end="url(#pct-g)"/><path d="M28,874 C -20,700 -20,200 132,96" class="e-bad" marker-end="url(#pct-r)"/><text x="200" y="964" text-anchor="middle" class="tt" font-size="20" font-weight="600">Teal: pass, next step.</text><text x="200" y="992" text-anchor="middle" class="tr" font-size="20" font-weight="600">Red: fail or off-plan, halt</text><text x="200" y="1020" text-anchor="middle" class="tr" font-size="20" font-weight="600">and replan, then a person.</text></svg>
+    <figcaption><b>Fig. 2</b>The agent writes its plan as data: for each step, the tool, the target, the expected result and whether it can be undone. Policy code checks the plan before anything runs: allowed tools, step and spend budgets, preconditions, irreversible steps flagged and placed last. A rule or a person approves the whole plan once. While it runs, the agent may call only the tools in the plan, and code checks every result against its expected result. A failure or an off-plan call halts the job, and the agent replans, at most twice, before a person takes over.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Close 120 customer accounts with the motif off and on</h2><p>Every closure is the same six steps. Some steps fail loudly, with a timeout or an error. Some fail silently, returning success with the wrong result. A few plans are flawed before they start, and now and then the agent adds a step nobody asked for. Change the failure rate and how strict the checks are. Seeded, so you see the same jobs I do. Every rate is illustrative.</p></div>
+  <div class="sim" id="sim-pc">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>Step failure rate: <output data-out="fail">5% of steps</output></span><input type="range" data-ctl="fail" min="0" max="20" step="1" value="5"></label>
+      <div class="ctl"><span>Checks</span><div class="seg" data-ctl="strict" role="group" aria-label="How strict the step checks are"><button type="button" data-v="loose" aria-pressed="false">Loose</button><button type="button" data-v="standard" aria-pressed="true">Standard</button><button type="button" data-v="strict" aria-pressed="false">Strict</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A moving list of account-closure jobs. Each row is one job: its plan badge, then six steps in a chain, with checkpoints between them when the motif is on. Round steps can be undone, square ones can't. Steps turn gray when their result is as expected, red when they fail or run on a broken state, and teal when the job halted and replanned. Each finished job shows its outcome. The counters, the plan table and the job log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="fin">0</div><div class="l">Jobs finished</div></div>
+      <div class="counter"><div class="v" data-c="clean">0</div><div class="l">Closed as planned</div></div>
+      <div class="counter guard"><div class="v" data-c="re">0</div><div class="l">Halted, replanned, closed</div></div>
+      <div class="counter"><div class="v" data-c="person">0</div><div class="l">Handed to a person</div></div>
+      <div class="counter bad"><div class="v" data-c="broken">0</div><div class="l">Broken: a step that can't be undone ran on a broken state</div></div>
+      <div class="counter bad"><div class="v" data-c="lie">0</div><div class="l">Said "done" when it wasn't</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, the customers and every rate are made up. Loose checks catch only loud errors; standard checks compare every step's result with its expected result; strict checks also halt on harmless differences. A halted step is fixed by a replan three times in four; after two replans, a person takes the job.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The plan, as data</h3>
+      <p class="sub">The latest job where something went wrong, step by step: what was expected and what happened.</p>
+      <div id="pc-plan-h"></div>
+      <div class="scroll-x"><table class="t" id="pc-plan"><thead><tr><th>#</th><th>Step and tool</th><th class="hide-sm">Expected result</th><th class="hide-sm">Undo?</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+      <div id="pc-plan-v" class="note"></div>
+    </div>
+    <div class="panel">
+      <h3>The job log, latest first</h3>
+      <p class="sub">Jobs where a step failed, a plan was flawed or the agent went off-plan.</p>
+      <div class="scroll-x"><table class="t" id="pc-log"><thead><tr><th>Job</th><th>What went wrong</th><th>What happened</th><th>Outcome</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try four runs: motif off; on with standard checks; on with loose checks; and on with strict checks at a 15% failure rate.</p>
+    <div class="scroll-x"><table class="t runs" id="pc-runs"><thead><tr><th>Motif</th><th class="n hide-sm">Failure rate</th><th class="n">As planned</th><th class="n">Replanned</th><th class="n">To a person</th><th class="n">Broken</th><th class="n">Said done</th><th class="n hide-sm">Halts on nothing</th></tr></thead><tbody><tr class="empty"><td colspan="8">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px" id="pc-note">What to look for: with the motif off, every job reports done. The silent failures are the dangerous ones: two accounts matched, two of three subscriptions canceled, an empty export, and then the data is deleted anyway. Set the failure rate to 0% and the flawed plans and off-plan steps still break jobs, which is the policy check's half of the motif. With it on, the plan check stops bad plans before anything runs, and the step checks stop the chain where it failed. Loose checks catch only the loud errors, so the silent ones get through. Strict checks halt on harmless differences too, so more jobs end with a person: too strict a plan makes the agent useless.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Write the plan as data, not as a paragraph.</b> Each step names its tool, its target, its inputs, the result it expects and whether it can be undone. Most model APIs can return output that matches a schema, so this costs a prompt and a schema.</li>
+    <li><b>Check the plan in code before anything runs.</b> Only tools allowed for this kind of job. A step budget and a spend budget. Preconditions present: open orders checked before an account is closed. Steps that can't be undone flagged, and placed as late as possible.</li>
+    <li><b>Approve it once.</b> A rule approves plans that match a known template. A person sees plans that don't, with the irreversible steps highlighted. One approval replaces six.</li>
+    <li><b>Hold the agent to the plan.</b> The tool layer allows only the calls in the approved plan, with the approved targets. Anything else is an off-plan call, and it halts the job.</li>
+    <li><b>Check every result against what was expected.</b> In code, against the system of record: "0 active subscriptions" means reading billing and counting, not trusting the reply that said "success".</li>
+    <li><b>Halt and replan on a failure, with a cap.</b> The agent gets the failed step and its evidence and proposes a fix. A changed plan goes back through the check. After two replans, a person takes the job.</li>
+    <li><b>Save a checkpoint after every passed step.</b> A halted job resumes where it stopped. It doesn't refund twice when it wakes up.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when the job has a shape and the last steps can't be undone</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>An agent runs multi-step jobs across several systems: account closures, supplier onboarding, month-end runs, claims with several payouts.</li>
+      <li>Some steps can't be undone, and they come after steps that can fail quietly.</li>
+      <li>The same kind of job repeats, so plans can be checked against a template.</li>
+      <li>The agent reads untrusted text partway through. A plan fixed before it reads can't be extended by what it reads.</li>
+      <li>Someone will later ask what the agent meant to do, and whether it did it.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The work is open-ended: research, debugging, exploring a data set. A plan written up front is a guess. Use read-only tools and a budget instead.</li>
+      <li>The job is one step. Check that one result; a full plan is overhead.</li>
+      <li>Nobody can say what each step should return. Without expected results, the checkpoints have nothing to check.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Plans for open-ended work are guesses</h3><p>A closure has six known steps. "Find out why churn rose in March" doesn't. Forcing a plan on open-ended work produces a plan that's wrong by step two and a replan at every turn. Keep this motif for jobs with a shape.</p></div>
+    <div><h3>Replanning can loop</h3><p>A step fails, the agent replans, the same step fails again. Without a cap, the agent politely burns money until morning. Cap replans per job, and put a <a href="../budget-fuse/">Budget Fuse (M3)</a> around the whole thing.</p></div>
+    <div><h3>Approving a plan can become a rubber stamp too</h3><p>One approval per job is better than six, and it's still a click. If people approve hundreds of plans a day, they stop reading them. Let rules approve the plans that match a template, and send people only the unusual ones. <a href="../sampled-approval/">Sampled Approval (M6)</a> is the pattern.</p></div>
+    <div><h3>Too strict, and the agent is useless</h3><p>If "expected" means the exact reply, every slow response and extra field halts the job. The simulation shows it: strict checks send more jobs to people for nothing. Write expected results as the facts that matter, such as a count, a status or a balance.</p></div>
+    <div><h3>Writing "expected" is the real work</h3><p>The model can draft a plan in seconds. Knowing that a partner add-on doesn't show in the main billing list takes someone who has done closures for years. A forward deployed engineer, an engineer who works inside the customer's team, spends a week turning that knowledge into checks. The title is still settling. The work is real.</p></div>
+    <div><h3>A valid plan can still be wrong</h3><p>Policy can check the shape of a plan, not every judgment in it. If step 1 picks the wrong one of two matching accounts, every later step is "on plan". The expected result has to be specific: exactly one account matches, or stop.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: plan before reading</h3><p>For jobs that read emails, documents or web pages, fix the plan before the agent reads any of them. Injected text can still change an argument, so pair it with <a href="../quarantined-reading/">Quarantined Reading (M5)</a>.</p></div>
+    <div><h3>Variant: compiled plans</h3><p>When the same plan is approved a thousand times, stop asking a model to write it. Make it a template, and let the agent fill in only the parts that change.</p></div>
+    <div><h3>Related: <a href="../read-back/">Read-Back (M4)</a> and <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Each step check is a small read-back: re-read the system of record and compare. And when a halted job resumes, a key on every step makes sure the refund runs once.</p></div>
+    <div><h3>Related: <a href="../shadow-run/">Shadow Run (M8)</a></h3><p>A plan written as data is the easiest thing to shadow. Before a new model version goes live, compare its plans with the current version's plans for the same jobs, step by step, before either one runs.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>The plan is where the envelope meets the job. At the lower levels, a plan with steps that can't be undone goes to a person; higher up, a rule can approve plans that match a proven template. Halts, replans and off-plan calls are recorded in the track record, and a run of blocked calls is a reason to step a class down.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>A plan that never changes is a program waiting to be written. The Forge can compile a stable plan into a tested capsule, and the agent is left with the exceptions: the halts, the odd cases, the jobs that don't fit.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">The plan schema and the checks are yours. The plumbing exists.</h2></div>
+  <div class="tools">
+    <div><h3>Plan and execute</h3><p>LangGraph's plan-and-execute pattern with checkpointers that save state after each step, and interrupts that pause for an approval.</p></div>
+    <div><h3>Plan, then approve</h3><p>Claude Code's plan mode proposes a plan and makes no edits until you approve it. The OpenAI Agents SDK's human-in-the-loop support can pause a run for approval.</p></div>
+    <div><h3>Hold it to the plan</h3><p>The Claude Agent SDK's PreToolUse hooks can block a tool call that isn't in the approved plan. Amazon Bedrock Agents can return control to your application, so your code runs each action.</p></div>
+    <div><h3>Durable execution</h3><p>Temporal workflows wait for approvals and resume after failures; Microsoft's Durable Functions and LangGraph checkpointers do the same job.</p></div>
+    <div><h3>Your own code</h3><p>The plan schema, the policy check, the expected results and the replan cap. Small, tested, and written with the people who know the job.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The checks don't care which model wrote the plan.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 22 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day22-plan-execute/">Your AI Agent Made a Plan. Step 3 Failed. It Kept Going.</a></p></div>
+  <ol class="sources">
+    <li>US Code of Federal Regulations, <a href="https://www.law.cornell.edu/cfr/text/14/91.123" target="_blank" rel="noopener">14 CFR 91.123: Compliance with ATC clearances and instructions</a> (Cornell LII).</li>
+    <li>S. Yao et al., <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a>, 2022.</li>
+    <li>LangChain, <a href="https://blog.langchain.com/plan-and-execute-agents/" target="_blank" rel="noopener">Plan-and-Execute Agents</a>, 2023.</li>
+    <li>L. Beurer-Kellner et al., <a href="https://arxiv.org/abs/2506.08837" target="_blank" rel="noopener">Design Patterns for Securing LLM Agents against Prompt Injections</a>, 2025.</li>
+    <li>Anthropic, <a href="https://code.claude.com/docs/en/common-workflows#plan-before-editing" target="_blank" rel="noopener">Plan before editing (Claude Code)</a>.</li>
+    <li>Anthropic, <a href="https://code.claude.com/docs/en/agent-sdk/hooks" target="_blank" rel="noopener">Intercept and control agent behavior with hooks (Claude Agent SDK)</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html" target="_blank" rel="noopener">Return control to the agent developer (Amazon Bedrock Agents)</a>.</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener">Interrupts (LangGraph)</a>.</li>
+    <li>OpenAI, <a href="https://openai.github.io/openai-agents-python/human_in_the_loop/" target="_blank" rel="noopener">Human in the loop (Agents SDK)</a>.</li>
+    <li>Temporal, <a href="https://docs.temporal.io/design-patterns/approval" target="_blank" rel="noopener">Approval Pattern</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Which of your agent's steps can't be undone?</h3><p>Send me one multi-step job your team is automating. I'll help you write the plan schema, the expected result for each step and the point where it should stop and ask.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-plan-checkpoint.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

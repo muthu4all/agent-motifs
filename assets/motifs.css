@@ -100,7 +100,7 @@ section.sec > .head p{color:var(--ink-2);font-size:1.12rem;margin:4px 0 0}
 .pull{font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.4;font-weight:560;border-left:3px solid var(--amber);padding:4px 0 4px 20px;margin:26px 0;max-width:760px}
 
 /* families */
-.families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.families{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .family{border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:22px}
 .family .k{font:600 .92rem var(--f-mono);color:var(--teal);letter-spacing:.04em}
 .family h3{margin:8px 0 10px;font-size:1.35rem}
@@ -187,6 +187,7 @@ svg .f-paper{fill:var(--paper)} svg .f-sheet{fill:var(--sheet)}
 .gl .flow{stroke-dasharray:5 7;animation:gl-dash 1.6s linear infinite}
 @keyframes gl-dash{to{stroke-dashoffset:-24}}
 @keyframes gl-blink{0%,40%{opacity:.25}55%,85%{opacity:1}100%{opacity:.25}}
+@keyframes gl-move{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.gl .pulse,.gl .blink,.gl .flow{animation:none}.gl .blink{opacity:1}}
 
 /* lists: use / don't use */
@@ -288,7 +289,7 @@ footer.site b{color:var(--ink);font-weight:600}
 /* responsive */
 @media (max-width:1020px){
   .hero{grid-template-columns:1fr}
-  .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog,.families{grid-template-columns:repeat(2,minmax(0,1fr))}
   .links{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .simgrid{grid-template-columns:1fr}

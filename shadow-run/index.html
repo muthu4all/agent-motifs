@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shadow Run · Agent Motif M8</title>
+<meta name="description" content="Agent Motif M8, Shadow Run: a new agent or version runs beside the current one on real traffic, its actions recorded and never executed, and code promotes it one task class at a time when its errors stay under a bar. A seeded simulation of six weeks of airline servicing requests with a hidden regression.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/shadow-run/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Shadow Run · rehearse on real traffic, run nothing">
+<meta property="og:description" content="Agent Motif M8. Watch a better new version strand travelers after a direct cutover, then switch the shadow run on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/shadow-run/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/shadow-run.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Shadow Run · rehearse on real traffic, run nothing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shadow Run · rehearse on real traffic, run nothing">
+<meta name="twitter:description" content="Agent Motif M8. Watch a better new version strand travelers after a direct cutover, then switch the shadow run on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/shadow-run.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+/* M8 page styles (page-specific; shared CSS untouched) */
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#sr-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#sr-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#sr-story p{margin:0 0 6px}
+#sr-log td.k{white-space:nowrap}
+#sr-board td:first-child{font-weight:560}
+#simulation .simgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M8 · Keep it contained</div>
+    <h1>Shadow Run</h1>
+    <p class="def">A new agent, or a new version, runs <strong>beside the current one on real traffic</strong>. What it would have done is recorded, never run, and it goes live one class at a time when the comparison says so.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it contained</span>
+      <span><b>Answers</b> a better new version that breaks one thing nobody tested</span>
+      <span><b>From</b> Proven Autonomy, level L0</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Shadow Run glyph"><defs><marker id="g8-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g8-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g8-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="8" y1="30" x2="158" y2="30" class="e" marker-end="url(#g8-i)"/>
+<line x1="8" y1="68" x2="110" y2="68" class="e-ai e-dash flow"/>
+<line x1="44" y1="38" x2="44" y2="60" class="e e-dash"/><line x1="80" y1="38" x2="80" y2="60" class="e e-dash"/>
+<circle cx="44" cy="30" r="8" class="f-gray"/><circle cx="80" cy="30" r="8" class="f-gray"/>
+<circle cx="44" cy="68" r="7.5" class="n-ai" style="fill:var(--sheet)"/><circle cx="80" cy="68" r="7.5" class="n-ai" style="fill:var(--sheet)"/>
+<rect x="112" y="14" width="28" height="68" rx="7" class="n-guard blink"/></svg><span>M8 glyph: the live track runs, the ghost track is only compared</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Thursday, 6:10 AM, Frankfurt. The return flight is gone.</h2></div>
+  <div class="prose">
+    <p>An airline moved its servicing agent to a new model and a reworked prompt on Monday. Version 2 beat version 1 on the eval set by a wide margin: fewer wrong seat changes, cleaner refunds, better name corrections. Everyone was pleased, and it went live for every kind of request at once.</p>
+    <p>On Thursday morning a traveler from Singapore misses her connection in Frankfurt. The agent rebooks her onward flight to Toronto in under a minute. It also quietly drops her return flight from Toronto, because v2 treats a missed connection as a new one-way trip about one time in five. She finds out at the check-in desk a week later. By then dozens of travelers from Nairobi to São Paulo have the same problem, and the complaints are only starting to arrive. (A composite scene. The airline and every number on this page are illustrative.)</p>
+    <p>The eval set had a few hundred cases. A handful were missed connections, and none of them was a round trip. Nobody did anything careless. The test simply never asked the question that real travelers ask every day.</p>
+  </div>
+  <p class="pull">Evals test the cases you thought of. A shadow run tests the ones your customers actually send.</p>
+  <div class="prose">
+    <p>Software teams have done this for years. GitHub rewrote its permissions code by running the new code beside the old on real requests, comparing the two results and always returning the old one; its open-source Scientist library is built on that idea. Service meshes such as Istio can mirror live traffic to a second version and throw its responses away. Amazon SageMaker AI offers shadow tests that send a copy of real requests to a new model while only the production model's answers go back to the caller.</p>
+    <p>An agent needs one more thing: its <em>actions</em> have to be caught, not just its answers. A shadow agent that's allowed to really call the refund tool isn't in shadow at all. And because one version can be better at most things and worse at one, the verdict has to be given class by class, not for the version as a whole.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Two agents, one set of requests. Only one of them can touch anything.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 36 1100 414" role="img" aria-labelledby="srw-t"><title id="srw-t">Shadow Run circuit: real requests reach a router written in code. Per class it sends them to agent v1, which acts on the systems of record, to agent v2, whose tool calls go to a recorder that logs them and runs nothing, or to both. Code compares what v2 proposed with what v1 actually did, per class, with a judge and a sample checked by people. Results flow back to the router: a class moves to v2 only when its errors stay under the bar long enough.</title><defs><marker id="srw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="srw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="srw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="srw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="150" width="150" height="100" rx="12" class="n-src"/><text x="85.0" y="187" text-anchor="middle" class="t" font-size="20" font-weight="650">Real requests</text><text x="85.0" y="209" text-anchor="middle" class="t2" font-size="16">the same traffic,</text><text x="85.0" y="231" text-anchor="middle" class="t2" font-size="16">arrives once</text><line x1="162" y1="200" x2="196" y2="200" class="e" marker-end="url(#srw-i)"/><rect x="200" y="145" width="180" height="110" rx="12" class="n-guard"/><text x="290.0" y="187" text-anchor="middle" class="tt" font-size="20" font-weight="650">Router (code)</text><text x="290.0" y="209" text-anchor="middle" class="t2" font-size="16">per class: v1, v2,</text><text x="290.0" y="231" text-anchor="middle" class="t2" font-size="16">or both</text><path d="M382,175 C 420,130 426,110 452,108" class="e-ai" marker-end="url(#srw-a)"/><path d="M382,225 C 420,270 426,292 452,294" class="e-ai e-dash" marker-end="url(#srw-a)"/><circle cx="520" cy="108" r="64" class="n-ai"/><text x="520" y="98" text-anchor="middle" class="ta" font-size="19" font-weight="700">Agent v1</text><text x="520" y="125" text-anchor="middle" class="t2" font-size="15">current,</text><text x="520" y="144" text-anchor="middle" class="t2" font-size="15">runs for real</text><circle cx="520" cy="294" r="64" class="n-ai e-dash"/><text x="520" y="284" text-anchor="middle" class="ta" font-size="19" font-weight="700">Agent v2</text><text x="520" y="311" text-anchor="middle" class="t2" font-size="15">new version,</text><text x="520" y="330" text-anchor="middle" class="t2" font-size="15">proposes only</text><line x1="586" y1="92" x2="716" y2="92" class="e" marker-end="url(#srw-i)"/><text x="650" y="78" text-anchor="middle" class="t2" font-size="16" font-weight="500">acts</text><rect x="720" y="50" width="360" height="90" rx="12" class="n-sys"/><text x="900.0" y="82" text-anchor="middle" class="t" font-size="20" font-weight="650">Systems of record</text><text x="900.0" y="104" text-anchor="middle" class="t2" font-size="16">bookings, refunds, tickets: what</text><text x="900.0" y="126" text-anchor="middle" class="t2" font-size="16">actually happened</text><line x1="586" y1="300" x2="640" y2="300" class="e-ai e-dash" marker-end="url(#srw-a)"/><rect x="644" y="252" width="170" height="96" rx="12" class="n-guard"/><text x="729.0" y="287" text-anchor="middle" class="tt" font-size="20" font-weight="650">Recorder</text><text x="729.0" y="309" text-anchor="middle" class="t2" font-size="16">tools stubbed:</text><text x="729.0" y="331" text-anchor="middle" class="t2" font-size="16">logged, never run</text><line x1="816" y1="300" x2="866" y2="300" class="e-g" marker-end="url(#srw-g)"/><line x1="990" y1="142" x2="990" y2="236" class="e" marker-end="url(#srw-i)"/><text x="1000" y="196" text-anchor="start" class="t2" font-size="16" font-weight="500">what ran</text><rect x="870" y="240" width="210" height="120" rx="12" class="n-guard"/><text x="975.0" y="287" text-anchor="middle" class="tt" font-size="20" font-weight="650">Compare (code)</text><text x="975.0" y="309" text-anchor="middle" class="t2" font-size="16">per class; a judge</text><text x="975.0" y="331" text-anchor="middle" class="t2" font-size="16">and a person's sample</text><path d="M960,362 C 900,420 330,420 290,258" class="e-g e-dash" marker-end="url(#srw-g)"/><text x="620" y="430" text-anchor="middle" class="tt" font-size="16" font-weight="600">promote a class when v2 stays under the bar long enough; hold it when it doesn't</text></svg><svg class="tall" viewBox="-18 0 430 812" role="img" aria-labelledby="srt-t"><title id="srt-t">Shadow Run circuit, top to bottom: real requests, a router in code, agent v1 acting on the systems of record and agent v2 whose tool calls are only recorded, then a comparison per class. Results go back to the router, which moves a class to v2 only when its errors stay under the bar.</title><defs><marker id="srt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="srt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="srt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="srt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="30" y="6" width="340" height="84" rx="12" class="n-src"/><text x="200.0" y="45" text-anchor="middle" class="t" font-size="24" font-weight="650">Real requests</text><text x="200.0" y="70" text-anchor="middle" class="t2" font-size="19">the same traffic</text><line x1="200" y1="92" x2="200" y2="120" class="e" marker-end="url(#srt-i)"/><rect x="30" y="124" width="340" height="104" rx="12" class="n-guard"/><text x="200.0" y="161" text-anchor="middle" class="tt" font-size="24" font-weight="650">Router (code)</text><text x="200.0" y="186" text-anchor="middle" class="t2" font-size="19">per class: v1, v2</text><text x="200.0" y="211" text-anchor="middle" class="t2" font-size="19">or both</text><line x1="120" y1="230" x2="108" y2="254" class="e-ai" marker-end="url(#srt-a)"/><line x1="280" y1="230" x2="294" y2="254" class="e-ai e-dash" marker-end="url(#srt-a)"/><circle cx="104" cy="320" r="64" class="n-ai"/><text x="104" y="310" text-anchor="middle" class="ta" font-size="23" font-weight="700">Agent v1</text><text x="104" y="340" text-anchor="middle" class="t2" font-size="18">runs for real</text><circle cx="298" cy="320" r="64" class="n-ai e-dash"/><text x="298" y="310" text-anchor="middle" class="ta" font-size="23" font-weight="700">Agent v2</text><text x="298" y="340" text-anchor="middle" class="t2" font-size="18">proposes</text><line x1="104" y1="386" x2="104" y2="434" class="e" marker-end="url(#srt-i)"/><line x1="298" y1="386" x2="298" y2="434" class="e-ai e-dash" marker-end="url(#srt-a)"/><rect x="6" y="438" width="196" height="112" rx="12" class="n-sys"/><text x="104.0" y="479" text-anchor="middle" class="t" font-size="23" font-weight="650">Systems</text><text x="104.0" y="504" text-anchor="middle" class="t2" font-size="19">of record:</text><text x="104.0" y="529" text-anchor="middle" class="t2" font-size="19">what ran</text><rect x="212" y="438" width="190" height="112" rx="12" class="n-guard"/><text x="307.0" y="479" text-anchor="middle" class="tt" font-size="23" font-weight="650">Recorder</text><text x="307.0" y="504" text-anchor="middle" class="t2" font-size="19">logged,</text><text x="307.0" y="529" text-anchor="middle" class="t2" font-size="19">never run</text><line x1="104" y1="552" x2="140" y2="616" class="e" marker-end="url(#srt-i)"/><line x1="306" y1="552" x2="270" y2="616" class="e-g" marker-end="url(#srt-g)"/><rect x="30" y="620" width="340" height="112" rx="12" class="n-guard"/><text x="200.0" y="661" text-anchor="middle" class="tt" font-size="24" font-weight="650">Compare (code)</text><text x="200.0" y="686" text-anchor="middle" class="t2" font-size="19">per class, judged</text><text x="200.0" y="711" text-anchor="middle" class="t2" font-size="19">a sample by people</text><path d="M30,676 C -14,620 -14,200 28,176" class="e-g e-dash" marker-end="url(#srt-g)"/><text x="200" y="770" text-anchor="middle" class="tt" font-size="20" font-weight="600">Dashed: a class moves to v2</text><text x="200" y="796" text-anchor="middle" class="tt" font-size="20" font-weight="600">when it stays under the bar.</text></svg>
+    <figcaption><b>Fig. 2</b>A router written in code decides, per class of task, who handles a request: v1 alone, v2 alone, or v1 for real with v2 in shadow. v2's tool calls go to a recorder that logs them and runs nothing. Code compares what v2 proposed with what v1 actually did, a judge decides who was right when they disagree, and people check a sample of the judge. A class moves to v2 only when its errors stay under the bar for long enough, and it's held on v1 when they don't. Both agents are AI (amber); the router, recorder and comparison are code (teal).</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Six weeks of real requests, with and without a shadow run</h2><p>An airline's servicing agent handles 600 traveler requests a day in six classes. Version 2 is better than version 1 on five of them. On missed connections it has a hidden regression. Switch the motif off and on, change how long the shadow lasts and how big the regression is. Seeded, so you see the same six weeks I do. Every rate is illustrative.</p></div>
+  <div class="sim" id="sim-sr">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>Minimum shadow: <output data-out="days">14 days</output></span><input type="range" data-ctl="days" min="3" max="28" step="1" value="14"></label>
+      <label class="ctl"><span>Hidden regression: <output data-out="reg">20% of rebookings</output></span><input type="range" data-ctl="reg" min="0" max="30" step="2" value="20"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Two tracks. The live track carries requests to bookings and travelers, colored by the version that handled them; wrong actions turn red when they reach a traveler. The ghost track carries version 2's proposals in shadow to a comparison, where wrong proposals are stopped. Below, one card per class shows whether it runs on version 1, version 2 or both, its shadow samples and the judged error rates. The counters, the promotion board and the log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="req">0</div><div class="l">Requests handled</div></div>
+      <div class="counter bad"><div class="v" data-c="wrong">0</div><div class="l">Wrong actions that ran</div></div>
+      <div class="counter bad"><div class="v" data-c="strand">0</div><div class="l">Travelers stranded by the regression</div></div>
+      <div class="counter guard"><div class="v" data-c="caught">0</div><div class="l">Wrong proposals caught in shadow</div></div>
+      <div class="counter"><div class="v" data-c="v2">0 of 6</div><div class="l">Classes running v2</div></div>
+      <div class="counter"><div class="v" data-c="cost">$0</div><div class="l">Extra model spend for the shadow</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The airline, the classes and every rate are made up. The judge that settles disagreements is wrong 5% of the time; a class is promoted after the minimum shadow period once it has at least 400 samples and v2's judged error rate is clearly no worse than v1's. Complaints reach the team one to three days after a wrong action.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The promotion board</h3>
+      <p class="sub">Per class: who runs it, how much shadow evidence there is, and how often each version was judged wrong.</p>
+      <div class="scroll-x"><table class="t" id="sr-board"><thead><tr><th>Class</th><th>Running</th><th class="n hide-sm">Samples</th><th class="n hide-sm">v1 wrong</th><th class="n">v2 wrong</th><th class="n">Wrong ran</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>What happened, latest first</h3>
+      <p class="sub">Go-lives, promotions, holds, complaints and rollbacks.</p>
+      <div class="scroll-x"><table class="t" id="sr-log"><thead><tr><th>Day</th><th>Event</th></tr></thead><tbody></tbody></table></div>
+      <div id="sr-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try four runs: motif off; on with 14 days; on with the regression at 0%; and on with a 3-day shadow and a 2% regression.</p>
+    <div class="scroll-x"><table class="t runs" id="sr-runs"><thead><tr><th>Motif</th><th class="n">Shadow</th><th class="n hide-sm">Regression</th><th class="n">Wrong ran</th><th class="n">Stranded</th><th class="n hide-sm">Caught</th><th class="n">On v2</th><th class="n hide-sm">Shadow spend</th></tr></thead><tbody><tr class="empty"><td colspan="8">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, v2 makes the first days better on five classes and strands travelers on the sixth, and the complaints arrive after the damage. The rollback takes every class back to v1, so the gains go too. With it on, v1 keeps serving everyone while the evidence builds. The five good classes move to v2 one by one, and missed connections are held on v1 without a single traveler stranded. Set the regression to 0% and the direct cutover wins: two weeks of v1's higher error rate is the honest price of the shadow, and the rare class stays in shadow all six weeks because nothing proves it's better. Shorten the shadow to 3 days and the five good classes go live sooner; missed connections still wait until the evidence is clear, however small the regression.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Treat every change as a new version.</b> A new model, a new prompt, a new tool or a new tool version. Day 35 of my series argued that a prompt is code; this is what you do after its evals pass.</li>
+    <li><b>Split the work into classes.</b> One kind of task in one context: a missed connection, a refund for a canceled flight, a name correction. The verdict is given per class, because one version can be better at five things and worse at the sixth.</li>
+    <li><b>Run the new version on the same requests, with its hands tied.</b> Every write tool is replaced by a recorder that logs the call and its arguments and returns a plausible stub. Reads can be real if the systems behind them can take the extra load. Nothing the shadow does reaches a customer.</li>
+    <li><b>Compare structured actions, not prose.</b> "Rebook flight X on date Y, keep booking Z" can be compared by code. Where it can't, a judge model decides who was right, and people check a sample of the judge, because the judge can be wrong too.</li>
+    <li><b>Promote per class, on a bar written in advance.</b> Enough samples, a minimum number of days, and an error rate clearly no worse than today's, with the uncertainty counted. Write the bar down before you look at the numbers.</li>
+    <li><b>Hold what fails, and say why.</b> A held class stays on the current version, with the evidence attached. The new version may still go live everywhere else.</li>
+    <li><b>Keep watching after promotion.</b> A shadow sees what was proposed, not what happened weeks later. Keep a sample and outcome checks on promoted classes, and let complaints pull a class back on their own.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when a version change is cheap to make and expensive to get wrong</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>An agent is already in production and you're changing its model, prompt or tools.</li>
+      <li>It handles many requests across several classes, so a regression in one can hide behind gains in the rest.</li>
+      <li>Its actions are structured tool calls that a recorder can catch and code can compare.</li>
+      <li>A wrong action is costly or hard to undo: travel, payments, health records, account changes.</li>
+      <li>A brand-new agent would replace work people do today. Shadow it against the people, as Proven Autonomy's level L0 does.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The work is a long, multi-step conversation where the shadow's second step depends on its own first step. It drifts away from reality after the first difference.</li>
+      <li>You can't see the result without acting: sending the email, placing the order. Use a small canary instead.</li>
+      <li>Volume is tiny. A shadow of thirty requests proves very little.</li>
+      <li>The change is small, low-stakes and easy to reverse. A short canary with rollback is cheaper.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>You pay for every request twice</h3><p>The shadow doubles model calls for the classes it covers, and the judge adds more. The simulation counts it. Shadow the classes that carry risk, sample the high-volume, low-stakes ones, and end each shadow when its class has a verdict.</p></div>
+    <div><h3>Multi-step agents drift apart</h3><p>If v2 would have rebooked a different flight at step one, everything it proposes after that is about a world that doesn't exist. Compare the first point where the two versions part ways, or replay v2 against v1's observations step by step and judge each decision on its own.</p></div>
+    <div><h3>The judge can be wrong</h3><p>Comparing free text needs a judge, and judges have biases. The 2023 "Judging LLM-as-a-Judge" paper found position, verbosity and self-enhancement biases. Keep code checks for anything that can be a rule, and have people check a sample of the judge's calls.</p></div>
+    <div><h3>Rare classes take a long time</h3><p>If a class sees 36 requests a day and you want to show its errors are under 1%, the statistician's rule of three says that even zero errors in 300 cases only gets you there: the upper bound is about 3 divided by the number of cases. That's more than a week of clean shadow for one rare class, and a small regression takes far longer to see.</p></div>
+    <div><h3>A shadow sees proposals, not outcomes</h3><p>It tells you v2 would have done something different. Whether that was better may take weeks to settle. Promote on agreement and judged errors, then keep checking verified outcomes after go-live.</p></div>
+    <div><h3>Stubs leak</h3><p>One write tool left unstubbed and the shadow is live. Build the recorder in the tool layer, deny every write by default, and test it like any other safety control. Shadow reads also add load to legacy systems that may not have it to spare.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: shadow, then canary</h3><p>After the shadow gives a class its verdict, send a small share of that class's real traffic to v2 for real and watch the outcomes. The shadow finds disagreements without risk; the canary finds what only acting reveals.</p></div>
+    <div><h3>Variant: shadow against people</h3><p>For a brand-new agent, the current version is a person. The agent proposes, people decide as they always have, and agreement is measured per class before anything runs.</p></div>
+    <div><h3>Related: <a href="../plan-checkpoint/">Plan Checkpoint (M13)</a></h3><p>A plan written as structured steps is the easiest thing to shadow. Compare v2's plan with v1's plan before either runs, step by step, instead of judging two long conversations.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a> and <a href="../sampled-approval/">Sampled Approval (M6)</a></h3><p>A fuse caps what the shadow can spend while it runs. After promotion, the sample keeps people looking at the class, so a regression the shadow missed still gets found.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/architecture/">Proven Autonomy</a></h3><p>This motif is level L0, Shadow: the agent proposes silently, the work is done as before, and its proposals are compared with what was actually done, by people or by the current version. It's also the cheapest way to follow the rule that trust belongs to a version: a new model or prompt doesn't inherit the old one's level, it earns it back class by class.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>A capsule regenerated by the Forge can run beside the current version on recorded inputs before it replaces it. When both are plain code, comparing them is exact: same input, same answer, or a diff to explain.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Mirror the traffic, stub the writes, compare in code</h2></div>
+  <div class="tools">
+    <div><h3>Mirror the traffic</h3><p>Istio traffic mirroring sends a copy of live requests to a second version and discards its responses. Amazon SageMaker AI shadow tests do the same for a model endpoint.</p></div>
+    <div><h3>Catch the actions</h3><p>The Claude Agent SDK's PreToolUse hooks can log and block a tool call before it runs. Amazon Bedrock Agents can return control to your application instead of calling an action. Or put a dry-run switch in your own tool layer, which works with any framework.</p></div>
+    <div><h3>Control and candidate</h3><p>GitHub's Scientist library, with ports in other languages, runs old and new code side by side, records mismatches and always returns the old result. The same shape works for two agent versions.</p></div>
+    <div><h3>Judge and score</h3><p>Evaluation tools such as promptfoo (open source), LangSmith or Braintrust can run your code checks and judge prompts over the logged pairs, per class.</p></div>
+    <div><h3>Your own code</h3><p>The router, the recorder, the per-class bar and the promotion log. Small, tested and owned by someone. This is the part no vendor can write for you.</p></div>
+    <div><h3>Any model on either side</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. A shadow is also how you compare two vendors on your own traffic.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from level L0 of <a href="https://muthu4all.github.io/proven-autonomy/architecture/">Proven Autonomy</a>, and it's the production half of Day 35 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day35-evals/">You Changed One Line in the Prompt. Would You Know If Your AI Agent Broke?</a> Day 5 of my Problem and Solution series, on <a href="https://muthu4all.github.io/writing/b-day05-pilot-to-production/">why AI agent pilots that work still don't reach production</a>, makes the case for weeks of shadow mode before go-live.</p></div>
+  <ol class="sources">
+    <li>J. Toth, GitHub, <a href="https://github.blog/developer-skills/application-development/scientist/" target="_blank" rel="noopener">Scientist: Measure Twice, Cut Once</a>, 2016.</li>
+    <li>Istio, <a href="https://istio.io/latest/docs/tasks/traffic-management/mirroring/" target="_blank" rel="noopener">Mirroring</a> (traffic management task).</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html" target="_blank" rel="noopener">Shadow tests (Amazon SageMaker AI)</a>.</li>
+    <li>L. Zheng et al., <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, 2023.</li>
+    <li>J. A. Hanley and A. Lippman-Hand, <a href="https://jamanetwork.com/journals/jama/article-abstract/389714" target="_blank" rel="noopener">If nothing goes wrong, is everything all right? Interpreting zero numerators</a>, JAMA 249(13), 1983.</li>
+    <li>Anthropic, <a href="https://code.claude.com/docs/en/agent-sdk/hooks" target="_blank" rel="noopener">Intercept and control agent behavior with hooks (Claude Agent SDK)</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html" target="_blank" rel="noopener">Return control to the agent developer (Amazon Bedrock Agents)</a>.</li>
+    <li>M. Subramanian, <a href="https://muthu4all.github.io/proven-autonomy/architecture/" target="_blank" rel="noopener">Proven Autonomy, definition v0.1</a>: the Autonomy Ladder and version-aware trust.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>When did your agent last change versions, and what told you it was fine?</h3><p>Send me the change you're about to make. I'll help you pick the classes to shadow, the bar for each, and when to stop paying for the shadow.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-shadow-run.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

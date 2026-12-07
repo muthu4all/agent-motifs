@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Replayable Receipt · Agent Motif M9</title>
+<meta name="description" content="Agent Motif M9, Replayable Receipt: every agent action writes one receipt at the moment it acts, so anyone can replay the decision weeks later, see exactly why, and test a fix against it. A seeded simulation of a month of claim decisions and the questions that arrive later.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/replayable-receipt/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Replayable Receipt · answer why, weeks later">
+<meta property="og:description" content="Agent Motif M9. Watch appeals arrive after the model and prompt have changed, then switch receipts on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/replayable-receipt/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/replayable-receipt.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Replayable Receipt · answer why, weeks later">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Replayable Receipt · answer why, weeks later">
+<meta name="twitter:description" content="Agent Motif M9. Watch appeals arrive after the model and prompt have changed, then switch receipts on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/replayable-receipt.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.seg button:disabled{cursor:not-allowed}
+#rr-causes .att{flex-direction:column;align-items:flex-start;gap:4px}
+#rr-causes .att b{min-width:0}
+#rr-log td{font-size:.98rem}
+#simulation .simgrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+.rr-sm{display:none}
+@media (max-width:720px){.rr-sm{display:inline}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M9 · Keep people in charge</div>
+    <h1>Replayable Receipt</h1>
+    <p class="def">Every agent action writes <strong>one receipt at the moment it acts</strong>: who asked, what it saw, which tools said what, which versions ran, what it decided and who owns it. Weeks later, anyone can replay the decision, see exactly why, and test a fix against it.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep people in charge</span>
+      <span><b>Answers</b> "the model said so"</span>
+      <span><b>From</b> Architecture of the Day, Day 10</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Replayable Receipt glyph"><defs><marker id="g9-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g9-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g9-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g9-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="24" cy="48" r="16" class="n-ai"/>
+<line x1="42" y1="48" x2="60" y2="48" class="e-ai flow" marker-end="url(#g9-a)"/>
+<rect x="74" y="12" width="50" height="62" rx="4" class="n-src"/>
+<rect x="68" y="18" width="50" height="62" rx="4" class="n-src"/>
+<path d="M64 24 h50 v58 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-2 2 z" class="n-sys"/>
+<line x1="72" y1="36" x2="106" y2="36" class="e"/><line x1="72" y1="48" x2="100" y2="48" class="e"/><line x1="72" y1="60" x2="104" y2="60" class="e"/><line x1="72" y1="72" x2="94" y2="72" class="e"/>
+<rect x="66" y="44" width="50" height="8" rx="2" class="f-g pulse" opacity=".55"/>
+<path d="M128 48 C 136 48, 138 48, 140 48" class="e-g flow" marker-end="url(#g9-g)"/>
+<circle cx="154" cy="48" r="12" class="n-guard blink"/><path d="M150 42 L159 48 L150 54 z" class="f-g"/></svg><span>M9 glyph: the agent writes a receipt as it acts, and a replay head reads it back later</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Week nine. An email from the ombudsman.</h2></div>
+  <div class="prose">
+    <p>An insurer sells travel and home cover in Canada, the UK and Australia, and an AI agent drafts the claim decisions. In March it declined claim C-2207: a traveler from Sydney whose flight home from Toronto landed seven hours late. In May the ombudsman writes. The customer says the delay was over eight hours. Why was the claim declined?</p>
+    <p>The team finds one line in the app log: <code>10:03:12 C-2207 DECLINED agent-v3</code>. That's all of it. Since March the prompt has changed twice, the provider has retired the model snapshot the agent ran on, and the policy wording has been edited. Someone re-runs the claim on today's system and it pays. So was March wrong, or is today wrong? Nobody can say, and the answer to the ombudsman takes two weeks to write. (Illustrative scene. The insurer and the customer are composites, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">If you can't replay a decision, you can't defend it. You can't fix it either.</p>
+  <div class="prose">
+    <p>"Just re-run it" doesn't work with models. Providers retire snapshots on a published schedule, and a call to a retired Claude model simply fails. Anthropic's docs say that even at temperature 0 the results won't be fully deterministic, and its October 2026 API version removed the temperature setting altogether. OpenAI's <code>seed</code> parameter, its best-effort route to repeatable output, is now marked deprecated. The documents the agent read change too. So the only record of what happened is the one you wrote when it happened.</p>
+    <p>The rules already assume you have that record. Under GDPR, a person subject to a decision based solely on automated processing has a right to meaningful information about the logic involved, and Article 22 asks for safeguards, including a way to contest it. In the US, Regulation B says a lender that declines credit must give the specific reasons; "internal standards" isn't enough. The EU AI Act asks high-risk systems to record events automatically over their lifetime, and asks providers and deployers to keep those logs for at least six months. None of these says "receipt". All of them assume you can say why.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The agent acts. Code writes the receipt in the same moment. Anyone can replay it later.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 40 1100 490" role="img" aria-labelledby="rrw-t"><title id="rrw-t">Replayable Receipt circuit: the AI agent decides and acts on the systems of record. At the same moment a receipt writer in code records inputs, tools, versions, the decision and the owner into an append-only store. Weeks later a question arrives; replay in code reads the receipt, uses the recorded outputs and re-runs every check, giving an answer, the root cause and a fix tested on every receipt. Receipts also feed the evidence ledger in Proven Autonomy.</title><defs><marker id="rrw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="rrw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="rrw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="rrw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="100" cy="140" r="72" class="n-ai"/><text x="100" y="130" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="100" y="157" text-anchor="middle" class="t2" font-size="15">decides</text><text x="100" y="176" text-anchor="middle" class="t2" font-size="15">a claim</text><line x1="174" y1="140" x2="866" y2="140" class="e-ai" marker-end="url(#rrw-a)"/><text x="700" y="126" text-anchor="middle" class="ta" font-size="16" font-weight="600">acts</text><rect x="870" y="80" width="220" height="120" rx="12" class="n-sys"/><text x="980.0" y="127" text-anchor="middle" class="t" font-size="20" font-weight="650">Systems of record</text><text x="980.0" y="149" text-anchor="middle" class="t2" font-size="16">claims, payments,</text><text x="980.0" y="171" text-anchor="middle" class="t2" font-size="16">customer records</text><line x1="490" y1="142" x2="490" y2="246" class="e-g" marker-end="url(#rrw-g)"/><text x="502" y="200" text-anchor="start" class="tt" font-size="16" font-weight="600">same moment</text><rect x="340" y="250" width="300" height="116" rx="12" class="n-guard"/><text x="490.0" y="295" text-anchor="middle" class="tt" font-size="20" font-weight="650">Receipt writer (code)</text><text x="490.0" y="317" text-anchor="middle" class="t2" font-size="16">inputs, tools, versions,</text><text x="490.0" y="339" text-anchor="middle" class="t2" font-size="16">decision, owner</text><line x1="642" y1="308" x2="696" y2="308" class="e" marker-end="url(#rrw-i)"/><rect x="700" y="250" width="220" height="116" rx="12" class="n-sys"/><text x="810.0" y="295" text-anchor="middle" class="t" font-size="20" font-weight="650">Receipt store</text><text x="810.0" y="317" text-anchor="middle" class="t2" font-size="16">append-only, hashed,</text><text x="810.0" y="339" text-anchor="middle" class="t2" font-size="16">never edited</text><text x="115" y="404" text-anchor="middle" class="t2" font-size="16" font-weight="500">weeks later</text><rect x="10" y="420" width="210" height="96" rx="12" class="n-src"/><text x="115.0" y="455" text-anchor="middle" class="t" font-size="20" font-weight="650">A question</text><text x="115.0" y="477" text-anchor="middle" class="t2" font-size="16">an appeal,</text><text x="115.0" y="499" text-anchor="middle" class="t2" font-size="16">an audit</text><line x1="222" y1="468" x2="276" y2="468" class="e" marker-end="url(#rrw-i)"/><rect x="280" y="420" width="250" height="96" rx="12" class="n-guard"/><text x="405.0" y="455" text-anchor="middle" class="tt" font-size="20" font-weight="650">Replay (code)</text><text x="405.0" y="477" text-anchor="middle" class="t2" font-size="16">recorded outputs,</text><text x="405.0" y="499" text-anchor="middle" class="t2" font-size="16">every check re-run</text><path d="M810,368 C 810,410 600,404 534,440" class="e" marker-end="url(#rrw-i)"/><line x1="532" y1="468" x2="586" y2="468" class="e-g" marker-end="url(#rrw-g)"/><rect x="590" y="420" width="250" height="96" rx="12" class="n-src"/><text x="715.0" y="455" text-anchor="middle" class="t" font-size="20" font-weight="650">Answer and cause</text><text x="715.0" y="477" text-anchor="middle" class="t2" font-size="16">a fix tested on</text><text x="715.0" y="499" text-anchor="middle" class="t2" font-size="16">every receipt</text><line x1="842" y1="468" x2="896" y2="468" class="e-g e-dash" marker-end="url(#rrw-g)"/><rect x="900" y="420" width="190" height="96" rx="12" class="n-sys"/><text x="995.0" y="465" text-anchor="middle" class="t" font-size="20" font-weight="650">Evidence ledger</text><text x="995.0" y="487" text-anchor="middle" class="t2" font-size="16">Proven Autonomy</text></svg><svg class="tall" viewBox="-6 0 412 1030" role="img" aria-labelledby="rrt-t"><title id="rrt-t">Replayable Receipt circuit, top to bottom: the AI agent, a receipt writer in code, then the systems of record where it acts and the append-only receipt store. Weeks later a question arrives, replay reads the store, and the answer with its root cause feeds the evidence ledger.</title><defs><marker id="rrt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="rrt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="rrt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="rrt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="80" r="72" class="n-ai"/><text x="200" y="70" text-anchor="middle" class="ta" font-size="24" font-weight="700">AI agent</text><text x="200" y="100" text-anchor="middle" class="t2" font-size="18">decides</text><text x="200" y="122" text-anchor="middle" class="t2" font-size="18">a claim</text><line x1="200" y1="154" x2="200" y2="182" class="e-ai" marker-end="url(#rrt-a)"/><rect x="30" y="186" width="340" height="110" rx="12" class="n-guard"/><text x="200.0" y="227" text-anchor="middle" class="tt" font-size="23" font-weight="650">Receipt writer (code)</text><text x="200.0" y="251" text-anchor="middle" class="t2" font-size="18">inputs, tools, versions,</text><text x="200.0" y="275" text-anchor="middle" class="t2" font-size="18">decision, owner</text><line x1="112" y1="298" x2="98" y2="344" class="e-ai" marker-end="url(#rrt-a)"/><line x1="290" y1="298" x2="304" y2="344" class="e-g" marker-end="url(#rrt-g)"/><text x="92" y="326" text-anchor="end" class="ta" font-size="18" font-weight="600">acts</text><text x="312" y="326" text-anchor="start" class="tt" font-size="18" font-weight="600">records</text><rect x="2" y="348" width="190" height="104" rx="12" class="n-sys"/><text x="97.0" y="397" text-anchor="middle" class="t" font-size="23" font-weight="650">Systems</text><text x="97.0" y="421" text-anchor="middle" class="t2" font-size="18">of record</text><rect x="210" y="348" width="190" height="104" rx="12" class="n-sys"/><text x="305.0" y="397" text-anchor="middle" class="t" font-size="23" font-weight="650">Receipt store</text><text x="305.0" y="421" text-anchor="middle" class="t2" font-size="18">append-only</text><line x1="10" y1="488" x2="390" y2="488" class="e e-dash"/><text x="100" y="478" text-anchor="middle" class="t2" font-size="18" font-weight="500">weeks later</text><rect x="2" y="512" width="190" height="96" rx="12" class="n-src"/><text x="97.0" y="557" text-anchor="middle" class="t" font-size="23" font-weight="650">A question</text><text x="97.0" y="581" text-anchor="middle" class="t2" font-size="18">appeal, audit</text><line x1="97" y1="610" x2="97" y2="642" class="e" marker-end="url(#rrt-i)"/><path d="M305,454 L305,642" class="e" marker-end="url(#rrt-i)"/><rect x="30" y="646" width="340" height="104" rx="12" class="n-guard"/><text x="200.0" y="684" text-anchor="middle" class="tt" font-size="23" font-weight="650">Replay (code)</text><text x="200.0" y="708" text-anchor="middle" class="t2" font-size="18">recorded outputs,</text><text x="200.0" y="732" text-anchor="middle" class="t2" font-size="18">every check re-run</text><line x1="200" y1="752" x2="200" y2="784" class="e-g" marker-end="url(#rrt-g)"/><rect x="30" y="788" width="340" height="104" rx="12" class="n-src"/><text x="200.0" y="826" text-anchor="middle" class="t" font-size="23" font-weight="650">Answer and cause</text><text x="200.0" y="850" text-anchor="middle" class="t2" font-size="18">a fix tested on</text><text x="200.0" y="874" text-anchor="middle" class="t2" font-size="18">every receipt</text><line x1="200" y1="894" x2="200" y2="926" class="e-g e-dash" marker-end="url(#rrt-g)"/><rect x="30" y="930" width="340" height="90" rx="12" class="n-sys"/><text x="200.0" y="972" text-anchor="middle" class="t" font-size="23" font-weight="650">Evidence ledger</text><text x="200.0" y="996" text-anchor="middle" class="t2" font-size="18">Proven Autonomy</text></svg>
+    <figcaption><b>Fig. 2</b>The receipt writer is plain code wrapped around the agent's tool calls, so there's no action without a receipt and the agent never writes its own. Documents go in as content hashes plus pointers, or as copies when the source overwrites itself. The store is append-only. When a question arrives, replay rebuilds what the agent saw, uses the recorded model output, and re-runs every check in code. A root cause found that way is tested against every receipt in the period, and the receipts become evidence in Proven Autonomy's ledger.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run one month of decisions, then the questions that come weeks later</h2><p>A claims agent decides 400 claims in a month. Three hidden faults hit about 30 of them. Weeks later the appeals, ombudsman complaints and an audit sample arrive, while the prompt, the model and the policy wording keep changing. Switch the motif on, try a partial receipt, and push the delay out to six months. Seeded, so you see the same month I do. All rates are illustrative.</p></div>
+  <div class="sim" id="sim-rr">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <div class="ctl"><span>Receipt</span><div class="seg" data-ctl="rcpt" role="group" aria-label="Full or partial receipt"><button type="button" data-v="full" aria-pressed="true">Full</button><button type="button" data-v="partial" aria-pressed="false">Partial</button></div></div>
+      <label class="ctl"><span>Weeks until the questions arrive: <output data-out="weeks">4 weeks</output></span><input type="range" data-ctl="weeks" min="1" max="26" step="1" value="4"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A drawer of 400 small slips, one per claim decision, filling in over the month, and a large receipt beside it for the latest question, with a replay head scanning its lines and a stamp with the answer. The counters, the question log and the root-cause list below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="q">0</div><div class="l">Questions arrived</div></div>
+      <div class="counter guard"><div class="v" data-c="ok">0</div><div class="l">Explained with evidence</div></div>
+      <div class="counter"><div class="v" data-c="part">0</div><div class="l">Partly explained</div></div>
+      <div class="counter bad"><div class="v" data-c="bad">0</div><div class="l">Couldn't be explained</div></div>
+      <div class="counter"><div class="v" data-c="med">–</div><div class="l">Median time to answer</div></div>
+      <div class="counter good"><div class="v" data-c="found">0</div><div class="l">Other customers found by testing the fix</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The insurer, claims and every rate are made up. With the motif off, a question is answered only if re-running today's system can reproduce the decision: nothing that mattered has changed since.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The question log, latest first</h3>
+      <p class="sub">Who asked, how long the answer took, and what it found. Teal rows were explained with evidence. Red rows weren't.</p>
+      <div class="scroll-x"><table class="t" id="rr-log"><thead><tr><th>When</th><th>Who asked</th><th class="hide-sm">Claim</th><th class="n">Took</th><th>Answer</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>The three hidden faults</h3>
+      <p class="sub">Each one hit several customers. Finding it from one question is good. Finding everyone else it hit is the point.</p>
+      <div id="rr-causes"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try four runs: motif off, on with full receipts, on with partial receipts, and off again with the questions 20 weeks out.</p>
+    <div class="scroll-x"><table class="t runs" id="rr-runs"><thead><tr><th>Motif</th><th class="n">Weeks</th><th class="n">Questions</th><th class="n">Explained</th><th class="n hide-sm">Partly</th><th class="n"><span class="hide-sm">Can't explain</span><span class="rr-sm">Can't</span></th><th class="n hide-sm">Median</th><th class="n hide-sm">Faults found</th><th class="n"><span class="hide-sm">Others found</span><span class="rr-sm">Others</span></th></tr></thead><tbody><tr class="empty"><td colspan="9">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, the first few questions get answered, slowly, because nothing has changed yet. Once the prompt moves and the model snapshot is retired, re-running can't reproduce anything, and the stamps turn red. Push the delay out and almost nothing is explainable. With full receipts, every question is answered in hours, all three faults are found, and testing each fix against the month's receipts finds the customers who were hit but never asked. Partial receipts sit in between: they name the versions, so the prompt fault is found, but without document hashes and tool results the other two stay hidden.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Decide which actions get a receipt.</b> Every action that changes something in a system of record or answers a customer: a decision, a payment, a reply, a record update. Not every token the model produces.</li>
+    <li><b>Write it at the moment of action, in code.</b> The writer wraps the tool call, so there's no action without a receipt. Put it in the same transaction as the action, or use an outbox, so a crash can't leave one without the other. The agent never writes its own receipt.</li>
+    <li><b>Put in what you'll need to answer "why".</b> The request and who asked, on whose behalf. The inputs and retrieved documents, as content hashes plus pointers. Every tool call and its result. The policy or rules version. The model and snapshot, the prompt version and settings. The model's output, the decision and the named owner.</li>
+    <li><b>Make it tamper-evident.</b> Append-only, each receipt carrying the hash of the one before, in storage that can't be rewritten, such as S3 Object Lock in compliance mode or Azure immutable blob storage. Corrections are new receipts, never edits.</li>
+    <li><b>Replay with the recorded outputs.</b> Rebuild what the agent saw from the hashes and pointers, take the model's output from the receipt, and re-run every check in code: rules, limits, calculations. You'll see exactly where the decision went wrong. Asking today's model the same question is a different test, and a useful one, but it isn't a replay.</li>
+    <li><b>Test every fix against the receipts.</b> When you change a prompt, a rule or the retrieval, replay the changed part against last month's receipts and list the decisions that would now come out differently. That list is your regression test, and your list of customers to contact.</li>
+    <li><b>Give the receipts an owner.</b> Who may read them, how long they're kept, how erasure works and who answers the questions. That's a named person, not a team mailbox.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it wherever someone can ask "why?" months later</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>The agent's decisions affect people: claims, credit, refunds, benefits, hiring, prices.</li>
+      <li>Questions arrive long after the decision: appeals, complaints, audits, disputes, lawsuits.</li>
+      <li>Your prompts, models and documents change faster than the questions arrive.</li>
+      <li>You're in a regulated business, or you sell to one, and someone will ask for evidence.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The agent only drafts and a person rewrites the result anyway. Record the person's decision instead.</li>
+      <li>The action is trivial and reversible, like a search suggestion. A normal log is enough.</li>
+      <li>You'd be storing personal data with no purpose you could defend. Keep a thin receipt with hashes, or none.</li>
+      <li>The step is already plain, versioned code with its own audit trail. The code version and its inputs are the receipt.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Receipts are full of personal data</h3><p>GDPR's storage-limitation principle says keep personal data no longer than you need it, and Article 17 gives people a right to erasure, with exceptions such as legal claims and legal obligations. One workable shape: keep personal fields in a separate store and only hashes in the receipt, so erasing the personal data leaves a receipt that proves something happened without saying to whom. Agree the retention with your data protection officer. I'm not a lawyer.</p></div>
+    <div><h3>You can't replay a model bit for bit</h3><p>Snapshots retire, sampling varies and settings disappear. So you replay with the recorded output and re-run everything around it. That tells you what happened. Whether today's model would decide the same way is an evaluation, and you run it separately.</p></div>
+    <div><h3>Hash or store?</h3><p>A hash proves a document is the one the agent saw, but only if you can still find that document. If the source overwrites itself, a hash just proves you lost it. Hash what's versioned. Copy what changes in place, like a customer record or a web page.</p></div>
+    <div><h3>Storage adds up</h3><p>Retrieved passages, tool results and outputs for every action make a lot of data. Tier it by stakes: full receipts for decisions about people and money, thin ones for the rest, and a retention period for each.</p></div>
+    <div><h3>Who may read them?</h3><p>A receipt store holds everything the agent ever saw. That's useful to an auditor, and just as useful to an attacker or a curious colleague. Give access by role, log every read, and treat it like the most sensitive system you run, because it may be.</p></div>
+    <div><h3>A receipt shows what happened, not that it was right</h3><p>Someone still has to read it, and a check before acting still beats a good explanation after. Some teams give the replay work to an AgentOps engineer, a role whose title is still settling. The receipt makes their job possible.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: the thin receipt</h3><p>Versions, hashes, decision and owner, without document copies or tool results. It's the "partial" setting in the simulation: cheaper, and it answers fewer questions. A good start if the full one is a hard sell.</p></div>
+    <div><h3>Variant: replay before release</h3><p>Before a new prompt, rule or model ships, replay it against last month's receipts and look at every decision that would change. The receipts become your test set.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a> and <a href="../read-back/">Read-Back (M4)</a></h3><p>The receipt carries the action's key, so a replay can never pay twice. And the read-back result goes on the receipt: what the agent meant, and what the record says now.</p></div>
+    <div><h3>Related: <a href="../sampled-approval/">Sampled Approval (M6)</a></h3><p>The card a reviewer sees should be the receipt, and the verdict and the seconds spent are added to it. A sampled review without one is a person guessing.</p></div>
+    <div><h3>Related: <a href="../two-key-action/">Two-Key Action (M10)</a></h3><p>Who held each key, and which channel the second one came through, belong on the receipt. When a transfer is questioned, that's the first thing anyone asks.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/architecture/#ledger">Proven Autonomy</a></h3><p>Receipts are what the Track Record Ledger is made of: the proposal, the verdict and the action, with versions and an inputs reference, chained by hash. Promotions there come with a replayable ledger query. In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a>, a capsule run is replayable by design, with the same input and the same answer. The receipt gives the model's part the same property.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Tracing gives you most of the parts. The receipt is a decision about what to keep.</h2></div>
+  <div class="tools">
+    <div><h3>Traces in a shared shape</h3><p>OpenTelemetry's generative AI conventions, still in Development status, so expect changes. Langfuse is open source and built on OpenTelemetry. Arize Phoenix is source-available. Microsoft Foundry traces agents into Application Insights.</p></div>
+    <div><h3>Provider-side logs</h3><p>Amazon Bedrock model invocation logging sends full requests and responses to CloudWatch Logs or S3. It's off by default. Vertex AI request-response logging writes Gemini and partner-model calls to BigQuery (in preview).</p></div>
+    <div><h3>Durable replay</h3><p>Temporal keeps an event history and replays workflow code against it deterministically. LangGraph's checkpointers let you replay or fork from an earlier step, though model calls made again may come back different.</p></div>
+    <div><h3>Storage that can't be rewritten</h3><p>S3 Object Lock in compliance mode, or Azure immutable blob storage with time-based retention and legal holds.</p></div>
+    <div><h3>Your own code</h3><p>The receipt schema, the writer around each tool call, the hash chain and a replay harness that re-runs your checks. Small, tested and the most important part.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. Record the exact model and snapshot, whichever it is.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from <a href="https://muthu4all.github.io/writing/a-day10-event-sourcing/">Day 10 of my Architecture of the Day series</a>, on event sourcing and the auditor who asks you to replay a decision.</p></div>
+  <ol class="sources">
+    <li>GDPR, <a href="https://gdpr-info.eu/art-22-gdpr/" target="_blank" rel="noopener">Article 22: Automated individual decision-making</a> and <a href="https://gdpr-info.eu/art-15-gdpr/" target="_blank" rel="noopener">Article 15(1)(h): Right of access</a>.</li>
+    <li>GDPR, <a href="https://gdpr-info.eu/art-5-gdpr/" target="_blank" rel="noopener">Article 5(1)(e): storage limitation</a> and <a href="https://gdpr-info.eu/art-17-gdpr/" target="_blank" rel="noopener">Article 17: Right to erasure</a>.</li>
+    <li>European Commission, AI Act Service Desk, <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12" target="_blank" rel="noopener">Article 12: Record-keeping</a>, <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-19" target="_blank" rel="noopener">Article 19</a> and <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26" target="_blank" rel="noopener">Article 26(6)</a>.</li>
+    <li>Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/rules-policy/regulations/1002/9/" target="_blank" rel="noopener">Regulation B, 12 CFR 1002.9: Notifications</a>.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Model deprecations</a>, <a href="https://platform.claude.com/docs/en/about-claude/glossary" target="_blank" rel="noopener">Glossary (temperature)</a> and <a href="https://platform.claude.com/docs/en/api/migration-2026-10-21" target="_blank" rel="noopener">API version 2026-10-21 migration</a>.</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create" target="_blank" rel="noopener">Chat Completions reference (seed)</a> and <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">Deprecations</a>.</li>
+    <li>OpenTelemetry, <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md" target="_blank" rel="noopener">Semantic conventions for generative AI agent spans</a>.</li>
+    <li><a href="https://github.com/langfuse/langfuse" target="_blank" rel="noopener">Langfuse</a> and <a href="https://github.com/Arize-ai/phoenix" target="_blank" rel="noopener">Arize Phoenix</a> on GitHub.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/azure/foundry/observability/concepts/trace-agent-concept" target="_blank" rel="noopener">Agent tracing in Microsoft Foundry</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html" target="_blank" rel="noopener">Monitor model invocation using CloudWatch Logs and Amazon S3 (Bedrock)</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html" target="_blank" rel="noopener">S3 Object Lock</a>.</li>
+    <li>Google Cloud, <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/request-response-logging" target="_blank" rel="noopener">Request-response logging (Vertex AI)</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview" target="_blank" rel="noopener">Immutable storage for Azure Blob Storage</a>.</li>
+    <li>Temporal, <a href="https://docs.temporal.io/encyclopedia/event-history" target="_blank" rel="noopener">Event History</a>; LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/use-time-travel" target="_blank" rel="noopener">Time travel (LangGraph)</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Pick one decision your agent made last month. Can you replay it?</h3><p>Send me one. I'll help you design the receipt, decide what to hash and what to keep, and check it against the questions you'll actually get.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-replayable-receipt.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

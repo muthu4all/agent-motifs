@@ -34,12 +34,8 @@
   <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
   <nav aria-label="Site"><ul>
     <li><a class="link" href="./" aria-current="page">Motifs</a></li>
-    <li><a class="link" href="count-in-code/">Count in Code</a></li>
-    <li><a class="link" href="once-only-key/">Once-Only Key</a></li>
-    <li><a class="link" href="budget-fuse/">Budget Fuse</a></li>
-    <li><a class="link" href="read-back/">Read-Back</a></li>
-    <li><a class="link" href="quarantined-reading/">Quarantined Reading</a></li>
-    <li><a class="link" href="sampled-approval/">Sampled Approval</a></li>
+    <li><a class="link" href="#catalog">Catalog</a></li>
+    <li><a class="link" href="#fam-h">Families</a></li>
     <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
     <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
   </ul></nav>
@@ -76,16 +72,17 @@
 </section>
 
 <section class="sec" aria-labelledby="fam-h">
-  <div class="head"><div class="mark">Three families</div><h2 id="fam-h">What each motif protects</h2></div>
+  <div class="head"><div class="mark">Four families</div><h2 id="fam-h">What each motif protects</h2></div>
   <div class="families">
-    <div class="family"><div class="k">Family 1</div><h3>Keep it correct</h3><p>The agent's output matches the world: the right number, one action per intent, a result that was confirmed after the fact.</p><div class="ms">M1 · M2 · M4</div></div>
-    <div class="family"><div class="k">Family 2</div><h3>Keep it contained</h3><p>When something goes wrong, the damage has a ceiling. Spend, loops and untrusted text stay inside a boundary the agent can't move.</p><div class="ms">M3 · M5</div></div>
-    <div class="family"><div class="k">Family 3</div><h3>Keep people in charge</h3><p>People stay answerable for what matters without spending their day clicking approve on things they no longer read.</p><div class="ms">M6</div></div>
+    <div class="family"><div class="k">Family 1</div><h3>Keep it correct</h3><p>The agent's output matches the world: the right number, one action per intent, fresh facts, one shared meaning, a result confirmed after the fact.</p><div class="ms">M1 · M2 · M4 · M11 · M12</div></div>
+    <div class="family"><div class="k">Family 2</div><h3>Keep it contained</h3><p>When something goes wrong, the damage has a ceiling. Spend, loops, untrusted text, new versions and plans stay inside a boundary the agent can't move.</p><div class="ms">M3 · M5 · M8 · M13</div></div>
+    <div class="family"><div class="k">Family 3</div><h3>Keep people in charge</h3><p>People stay answerable for what matters without spending their day clicking approve on things they no longer read, and every action can be explained later.</p><div class="ms">M6 · M9 · M10</div></div>
+    <div class="family"><div class="k">Family 4</div><h3>Keep it running</h3><p>The agent stays affordable and available when models, prices and providers change, and it degrades in steps you chose in advance.</p><div class="ms">M7 · M14</div></div>
   </div>
 </section>
 
 <section class="sec" id="catalog" aria-labelledby="cat-h">
-  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Six motifs to start</h2><p>All six are live, each with a simulation you can switch on and off. More are on the way.</p></div>
+  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Fourteen motifs</h2><p>Each one with a simulation you can switch on and off. More are on the way.</p></div>
   <div class="catalog">
     <a class="card" href="count-in-code/">
       <div class="top"><span class="num">M1</span><span class="fam">Keep it correct</span></div>
@@ -156,6 +153,116 @@
 <rect x="148" y="48" width="18" height="32" rx="4" class="n-sys"/></svg></div>
       <h3>Sampled Approval</h3>
       <p>People review a risk-weighted sample of actions, with a floor that never reaches zero, instead of approving everything.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="cheapest-capable-router/">
+      <div class="top"><span class="num">M7</span><span class="fam">Keep it running</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Cheapest-Capable Router glyph"><defs><marker id="g7-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g7-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g7-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="30" width="24" height="36" rx="5" class="n-guard"/>
+<line x1="30" y1="40" x2="56" y2="20" class="e"/><line x1="30" y1="48" x2="56" y2="48" class="e"/><line x1="30" y1="56" x2="56" y2="76" class="e"/>
+<line x1="60" y1="20" x2="132" y2="20" class="e-ai flow"/><line x1="60" y1="48" x2="132" y2="48" class="e-ai flow"/><line x1="60" y1="76" x2="132" y2="76" class="e-ai flow"/>
+<circle cx="150" cy="20" r="13" class="n-ai"/><circle cx="150" cy="48" r="10" class="n-ai"/><circle cx="150" cy="76" r="7" class="n-ai"/>
+<line x1="100" y1="74" x2="100" y2="54" class="e-ai" style="stroke-width:3" marker-end="url(#g7-a)"/></svg></div>
+      <h3>Cheapest-Capable Router</h3>
+      <p>Code sends each task to the cheapest model that passed the eval for that kind of task, and one tier up when an answer comes back unsure. Routes are earned again when a model or a price changes.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="shadow-run/">
+      <div class="top"><span class="num">M8</span><span class="fam">Keep it contained</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Shadow Run glyph"><defs><marker id="g8-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g8-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g8-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g8-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="8" y1="30" x2="158" y2="30" class="e" marker-end="url(#g8-i)"/>
+<line x1="8" y1="68" x2="110" y2="68" class="e-ai e-dash flow"/>
+<line x1="44" y1="38" x2="44" y2="60" class="e e-dash"/><line x1="80" y1="38" x2="80" y2="60" class="e e-dash"/>
+<circle cx="44" cy="30" r="8" class="f-gray"/><circle cx="80" cy="30" r="8" class="f-gray"/>
+<circle cx="44" cy="68" r="7.5" class="n-ai" style="fill:var(--sheet)"/><circle cx="80" cy="68" r="7.5" class="n-ai" style="fill:var(--sheet)"/>
+<rect x="112" y="14" width="28" height="68" rx="7" class="n-guard blink"/></svg></div>
+      <h3>Shadow Run</h3>
+      <p>A new version runs beside the current one on real traffic. What it would have done is recorded, never run, and it goes live one class at a time when the comparison says so.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="replayable-receipt/">
+      <div class="top"><span class="num">M9</span><span class="fam">Keep people in charge</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Replayable Receipt glyph"><defs><marker id="g9-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g9-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g9-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g9-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="24" cy="48" r="16" class="n-ai"/>
+<line x1="42" y1="48" x2="60" y2="48" class="e-ai flow" marker-end="url(#g9-a)"/>
+<rect x="74" y="12" width="50" height="62" rx="4" class="n-src"/>
+<rect x="68" y="18" width="50" height="62" rx="4" class="n-src"/>
+<path d="M64 24 h50 v58 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-2 2 z" class="n-sys"/>
+<line x1="72" y1="36" x2="106" y2="36" class="e"/><line x1="72" y1="48" x2="100" y2="48" class="e"/><line x1="72" y1="60" x2="104" y2="60" class="e"/><line x1="72" y1="72" x2="94" y2="72" class="e"/>
+<rect x="66" y="44" width="50" height="8" rx="2" class="f-g pulse" opacity=".55"/>
+<path d="M128 48 C 136 48, 138 48, 140 48" class="e-g flow" marker-end="url(#g9-g)"/>
+<circle cx="154" cy="48" r="12" class="n-guard blink"/><path d="M150 42 L159 48 L150 54 z" class="f-g"/></svg></div>
+      <h3>Replayable Receipt</h3>
+      <p>Every agent action writes one receipt at the moment it acts: inputs, tools, versions, decision, owner. Weeks later anyone can replay it, see why, and test a fix against it.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="two-key-action/">
+      <div class="top"><span class="num">M10</span><span class="fam">Keep people in charge</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Two-Key Action glyph"><defs><marker id="g10-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g10-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g10-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g10-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="4" y="38" width="20" height="20" rx="4" class="n-src"/>
+<line x1="26" y1="48" x2="40" y2="48" class="e flow" marker-end="url(#g10-i)"/>
+<circle cx="84" cy="50" r="40" class="n-sys"/>
+<circle cx="84" cy="66" r="11" class="e" fill="none"/>
+<rect x="64" y="26" width="11" height="22" rx="3" class="n-ai"/>
+<rect x="93" y="26" width="11" height="22" rx="3" class="n-guard blink"/>
+<path d="M160 6 C 140 8, 112 6, 102 22" class="e-g e-dash flow"/>
+<line x1="126" y1="50" x2="144" y2="50" class="e-g flow" marker-end="url(#g10-g)"/>
+<rect x="148" y="36" width="18" height="28" rx="4" class="n-sys"/></svg></div>
+      <h3>Two-Key Action</h3>
+      <p>A short list of high-stakes actions needs two independent keys: the agent and a different person, the second on its own channel. The system of record counts the keys.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="stale-data-guard/">
+      <div class="top"><span class="num">M11</span><span class="fam">Keep it correct</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Stale-Data Guard glyph"><defs><marker id="g11-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g11-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g11-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g11-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="8" y="26" width="66" height="52" rx="7" class="n-sys"/>
+<line x1="18" y1="46" x2="50" y2="46" class="e"/><line x1="18" y1="60" x2="42" y2="60" class="e"/>
+<circle cx="70" cy="28" r="16" class="n-guard"/>
+<path d="M70 28 L70 19 M70 28 L77 32" class="e-g"/>
+<path d="M70 12 A16 16 0 0 1 85.2 33" class="e-bad blink"/>
+<line x1="92" y1="52" x2="118" y2="52" class="e-g flow" marker-end="url(#g11-g)"/>
+<circle cx="142" cy="52" r="18" class="n-ai"/></svg></div>
+      <h3>Stale-Data Guard</h3>
+      <p>Every fact the agent acts on carries an as-of time and a source. Code checks its age against a maximum for that kind of fact, refreshes or holds, and every answer says "as of".</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="context-pack/">
+      <div class="top"><span class="num">M12</span><span class="fam">Keep it correct</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Context Pack glyph"><defs><marker id="g12-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g12-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g12-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g12-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="24" y1="48" x2="68" y2="48" class="e-g"/><line x1="146" y1="48" x2="102" y2="48" class="e-g"/>
+<line x1="48" y1="16" x2="72" y2="34" class="e-g"/><line x1="122" y1="16" x2="98" y2="34" class="e-g"/>
+<line x1="48" y1="80" x2="72" y2="62" class="e-g"/><line x1="122" y1="80" x2="98" y2="62" class="e-bad e-dash blink"/>
+<rect x="68" y="30" width="34" height="36" rx="5" class="n-guard"/>
+<line x1="75" y1="41" x2="95" y2="41" class="e-g"/><line x1="75" y1="49" x2="95" y2="49" class="e-g"/><line x1="75" y1="57" x2="89" y2="57" class="e-g"/>
+<circle cx="22" cy="48" r="9" class="n-ai"/><circle cx="148" cy="48" r="9" class="n-ai"/>
+<circle cx="46" cy="14" r="9" class="n-ai"/><circle cx="124" cy="14" r="9" class="n-ai"/>
+<circle cx="46" cy="82" r="9" class="n-ai"/><circle cx="124" cy="82" r="9" class="n-ai"/></svg></div>
+      <h3>Context Pack</h3>
+      <p>A team's assistants all load one shared, versioned pack: what words mean, what was decided and why, who owns what. Every output carries the pack version, and work made on an old version gets flagged.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="plan-checkpoint/">
+      <div class="top"><span class="num">M13</span><span class="fam">Keep it contained</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Plan Checkpoint glyph"><defs><marker id="g13-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g13-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g13-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g13-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><path d="M96 34 C 88 8, 34 8, 24 32" class="e-g e-dash flow" marker-end="url(#g13-g)"/>
+<line x1="14" y1="54" x2="158" y2="54" class="e"/>
+<circle cx="22" cy="54" r="10" class="n-ai"/>
+<line x1="44" y1="42" x2="44" y2="66" class="e-g" style="stroke-width:4"/>
+<circle cx="68" cy="54" r="10" class="n-ai"/>
+<line x1="94" y1="40" x2="94" y2="68" class="e-bad blink" style="stroke-width:4"/>
+<rect x="110" y="44" width="20" height="20" rx="4" class="n-src e-dash"/>
+<circle cx="152" cy="54" r="9" class="n-src e-dash"/>
+<text x="94" y="88" text-anchor="middle" class="tr" font-size="14" font-weight="700">halt</text></svg></div>
+      <h3>Plan Checkpoint</h3>
+      <p>The agent writes its plan as data. Code checks it once before it runs and checks every step's result after; a failed step halts and replans instead of carrying on.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="fallback-ladder/">
+      <div class="top"><span class="num">M14</span><span class="fam">Keep it running</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Fallback Ladder glyph"><defs><marker id="g14-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g14-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g14-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g14-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="8" width="56" height="15" rx="4" class="n-ai"/>
+<rect x="34" y="30" width="56" height="15" rx="4" class="n-ai"/>
+<rect x="62" y="52" width="56" height="15" rx="4" class="n-sys"/>
+<rect x="90" y="74" width="72" height="15" rx="4" class="n-src"/>
+<line x1="30" y1="25" x2="48" y2="29" class="e-ai flow"/>
+<line x1="58" y1="47" x2="76" y2="51" class="e-ai flow"/>
+<line x1="86" y1="69" x2="104" y2="73" class="e-ai flow"/>
+<g class="blink"><line x1="44" y1="11" x2="54" y2="20" class="e-bad"/><line x1="54" y1="11" x2="44" y2="20" class="e-bad"/></g>
+<circle cx="100" cy="59" r="4" class="f-g blink"/></svg></div>
+      <h3>Fallback Ladder</h3>
+      <p>When the model or its provider fails, the agent steps down a ladder declared in advance. Each rung may do less than the one above, and every answer says which rung gave it.</p>
       <span class="status live">Live simulation &#8594;</span>
     </a>
   </div>

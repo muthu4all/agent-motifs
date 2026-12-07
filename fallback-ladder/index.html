@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fallback Ladder · Agent Motif M14</title>
+<meta name="description" content="Agent Motif M14, Fallback Ladder: when the model or provider fails, the agent steps down a ladder declared in advance, from retry to a second provider, a self-hosted model, a template in code and a queue for a person. Each rung may do less, and every answer is labeled with its rung. A seeded simulation of a 40-minute provider outage at peak.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/fallback-ladder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Fallback Ladder · step down, do less, say so">
+<meta property="og:description" content="Agent Motif M14. Watch a provider outage fail every request, or a silent switch keep writing, then switch the ladder on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/fallback-ladder/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/fallback-ladder.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Fallback Ladder · step down, do less, say so">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fallback Ladder · step down, do less, say so">
+<meta name="twitter:description" content="Agent Motif M14. Watch a provider outage fail every request, or a silent switch keep writing, then switch the ladder on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/fallback-ladder.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+.fl-faint{color:var(--faint)}
+#fl-ladder tr.fl-ghost td{color:var(--faint)}
+#fl-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#fl-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#fl-story p{margin:0 0 6px}
+#fl-log td{font-size:.98rem}
+#sim-fl .ctl output{white-space:nowrap}
+#simulation .simgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-fl .seg{width:100%}#sim-fl .seg button{flex:1;padding:9px 8px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M14 · Keep it running</div>
+    <h1>Fallback Ladder</h1>
+    <p class="def">When the model or its provider fails, the agent steps down a <strong>ladder declared in advance</strong>. Each rung says what it may still do, and every answer carries the rung that produced it.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it running</span>
+      <span><b>Answers</b> the morning the provider went down</span>
+      <span><b>From</b> Architecture of the Day, Day 33</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Fallback Ladder glyph"><defs><marker id="g14-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g14-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g14-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g14-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="8" width="56" height="15" rx="4" class="n-ai"/>
+<rect x="34" y="30" width="56" height="15" rx="4" class="n-ai"/>
+<rect x="62" y="52" width="56" height="15" rx="4" class="n-sys"/>
+<rect x="90" y="74" width="72" height="15" rx="4" class="n-src"/>
+<line x1="30" y1="25" x2="48" y2="29" class="e-ai flow"/>
+<line x1="58" y1="47" x2="76" y2="51" class="e-ai flow"/>
+<line x1="86" y1="69" x2="104" y2="73" class="e-ai flow"/>
+<g class="blink"><line x1="44" y1="11" x2="54" y2="20" class="e-bad"/><line x1="54" y1="11" x2="44" y2="20" class="e-bad"/></g>
+<circle cx="100" cy="59" r="4" class="f-g blink"/></svg><span>M14 glyph: requests step down a staircase of rungs, each allowed to do less</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Tuesday, 9:10 AM. The busiest hour of the week.</h2></div>
+  <div class="prose">
+    <p>An online furniture retailer in Lisbon ships across Europe and beyond. Its AI agent answers customers in chat: where's my sofa, can I return this lamp, please change my delivery address, please refund the cracked table. At 9:10, in the middle of the morning peak, the agent's model provider starts timing out.</p>
+    <p>The first version of this story is the one most teams have. Every request waits thirty seconds and fails. By 9:30 the human team in Lisbon has hundreds of angry chats and no idea when it ends.</p>
+    <p>The second version is worse, because it looks fine. Someone added a fallback last year: if the main model fails, call a smaller one. Nobody wrote down what the smaller one may do. So for forty minutes it keeps changing addresses and issuing refunds, a little less accurately, and none of its answers say which model gave them. The dashboard is green. The mistakes surface a week later, one customer at a time. (Illustrative scene. The company is a composite, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">A fallback that keeps every right is not a fallback. It's a second, untested primary.</p>
+  <div class="prose">
+    <p>Outages happen to everyone, and none of the providers is the villain here. On December 11, 2024, OpenAI's API, ChatGPT and Sora were badly degraded or unavailable for hours, from 3:16 PM Pacific until the API recovered across all models at 7:38 PM. OpenAI's write-up traced it to a new telemetry service whose configuration overwhelmed the Kubernetes control plane in large clusters. Then there are the quiet failures: rate limits at peak, a slow region, a model retired on schedule.</p>
+    <p>The honest counterpoint comes from people who run very large systems. A well-known essay in the Amazon Builders' Library argues against fallback in distributed systems, because a path that only runs during failures is hard to test and tends to break when you need it. Its line: "Distributed fallback strategies often make the outage worse." I agree with the diagnosis. That's why this motif declares every rung, limits what each one may do, and drills the ladder until it's a path you exercise, not a path you hope for.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">A ladder in code, declared before the bad day. Each rung may do less. Every answer says where it came from.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 440" role="img" aria-labelledby="lw-t"><title id="lw-t">Fallback Ladder circuit: the AI agent sends each request through a ladder written in code that tracks health, opens a breaker and holds the rights of each rung. Provider A may read and write; Provider B may write up to a limit; a self-hosted model may only read; a rule or template in code reads; a queue for a person takes everything in turn. A request that a rung cannot or may not serve falls one rung. Every answer carries its rung, and the systems of record accept writes only from rungs allowed to write.</title><defs><marker id="lw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="lw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="lw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="lw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="84" cy="120" r="66" class="n-ai"/><text x="84" y="110" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="84" y="137" text-anchor="middle" class="t2" font-size="15">a customer</text><text x="84" y="156" text-anchor="middle" class="t2" font-size="15">request</text><line x1="152" y1="120" x2="196" y2="120" class="e-ai" marker-end="url(#lw-a)"/><rect x="200" y="64" width="170" height="112" rx="12" class="n-guard"/><text x="285.0" y="107" text-anchor="middle" class="tt" font-size="20" font-weight="650">Ladder (code)</text><text x="285.0" y="129" text-anchor="middle" class="t2" font-size="16">health, breaker,</text><text x="285.0" y="151" text-anchor="middle" class="t2" font-size="16">rights per rung</text><path d="M372,100 C 390,100 390,44 408,44" class="e" marker-end="url(#lw-i)"/><rect x="412" y="12" width="270" height="64" rx="12" class="n-ai"/><text x="547.0" y="41" text-anchor="middle" class="ta" font-size="18" font-weight="650">1–2 · Provider A, retry</text><text x="547.0" y="62" text-anchor="middle" class="t2" font-size="15">reads and writes</text><path d="M442,78 L442,108 L472,108" class="e-bad e-dash" marker-end="url(#lw-r)"/><rect x="474" y="92" width="270" height="64" rx="12" class="n-ai"/><text x="609.0" y="121" text-anchor="middle" class="ta" font-size="18" font-weight="650">3 · Provider B</text><text x="609.0" y="142" text-anchor="middle" class="t2" font-size="15">writes up to a limit</text><path d="M504,158 L504,188 L534,188" class="e-bad e-dash" marker-end="url(#lw-r)"/><rect x="536" y="172" width="270" height="64" rx="12" class="n-ai"/><text x="671.0" y="201" text-anchor="middle" class="ta" font-size="18" font-weight="650">4 · Self-hosted model</text><text x="671.0" y="222" text-anchor="middle" class="t2" font-size="15">read-only</text><path d="M566,238 L566,268 L596,268" class="e-bad e-dash" marker-end="url(#lw-r)"/><rect x="598" y="252" width="270" height="64" rx="12" class="n-sys"/><text x="733.0" y="281" text-anchor="middle" class="t" font-size="18" font-weight="650">5 · Rule or template</text><text x="733.0" y="302" text-anchor="middle" class="t2" font-size="15">code, read-only</text><path d="M628,318 L628,348 L658,348" class="e-bad e-dash" marker-end="url(#lw-r)"/><rect x="660" y="332" width="270" height="64" rx="12" class="n-src"/><text x="795.0" y="361" text-anchor="middle" class="t" font-size="18" font-weight="650">6 · Queue for a person</text><text x="795.0" y="382" text-anchor="middle" class="t2" font-size="15">everything, in turn</text><text x="392" y="382" text-anchor="end" class="tr" font-size="15" font-weight="600">fails, full or not allowed:</text><text x="392" y="402" text-anchor="end" class="tr" font-size="15" font-weight="600">the request falls one rung</text><line x1="682" y1="44" x2="958" y2="44" class="e-g"/><line x1="744" y1="124" x2="958" y2="124" class="e-g"/><line x1="806" y1="204" x2="958" y2="204" class="e-g"/><line x1="868" y1="284" x2="958" y2="284" class="e-g"/><line x1="930" y1="364" x2="958" y2="364" class="e-g"/><line x1="958" y1="44" x2="958" y2="364" class="e-g"/><line x1="958" y1="204" x2="978" y2="204" class="e-g" marker-end="url(#lw-g)"/><rect x="982" y="130" width="112" height="148" rx="12" class="n-sys"/><text x="1038.0" y="193" text-anchor="middle" class="t" font-size="19" font-weight="650">Systems</text><text x="1038.0" y="213" text-anchor="middle" class="t2" font-size="14">accept writes</text><text x="1038.0" y="233" text-anchor="middle" class="t2" font-size="14">by rung rights</text><text x="1094" y="428" text-anchor="end" class="tt" font-size="16" font-weight="600">every answer carries its rung</text></svg><svg class="tall" viewBox="-6 0 412 986" role="img" aria-labelledby="lt-t"><title id="lt-t">Fallback Ladder circuit, top to bottom: AI agent, the ladder in code, then five rungs that each may do less: Provider A, Provider B, a self-hosted model, a template in code and a person. Requests fall one rung at a time; every answer carries its rung.</title><defs><marker id="lt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="lt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="lt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="lt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="74" r="66" class="n-ai"/><text x="200" y="64" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agent</text><text x="200" y="93" text-anchor="middle" class="t2" font-size="17">a customer</text><text x="200" y="114" text-anchor="middle" class="t2" font-size="17">request</text><line x1="200" y1="142" x2="200" y2="170" class="e-ai" marker-end="url(#lt-a)"/><rect x="40" y="174" width="320" height="90" rx="12" class="n-guard"/><text x="200.0" y="216" text-anchor="middle" class="tt" font-size="22" font-weight="650">Ladder (code)</text><text x="200.0" y="239" text-anchor="middle" class="t2" font-size="17">health, breaker, rights</text><line x1="110" y1="266" x2="110" y2="292" class="e" marker-end="url(#lt-i)"/><rect x="4" y="296" width="300" height="72" rx="12" class="n-ai"/><text x="154.0" y="329" text-anchor="middle" class="ta" font-size="21" font-weight="650">1–2 · Provider A</text><text x="154.0" y="351" text-anchor="middle" class="t2" font-size="16">reads, writes; retry once</text><path d="M30,370 L30,392 L44,392" class="e-bad e-dash" marker-end="url(#lt-r)"/><line x1="304" y1="332" x2="392" y2="332" class="e-g"/><rect x="20" y="394" width="300" height="72" rx="12" class="n-ai"/><text x="170.0" y="427" text-anchor="middle" class="ta" font-size="21" font-weight="650">3 · Provider B</text><text x="170.0" y="449" text-anchor="middle" class="t2" font-size="16">writes up to a limit</text><path d="M46,468 L46,490 L60,490" class="e-bad e-dash" marker-end="url(#lt-r)"/><line x1="320" y1="430" x2="392" y2="430" class="e-g"/><rect x="36" y="492" width="300" height="72" rx="12" class="n-ai"/><text x="186.0" y="525" text-anchor="middle" class="ta" font-size="21" font-weight="650">4 · Self-hosted</text><text x="186.0" y="547" text-anchor="middle" class="t2" font-size="16">read-only</text><path d="M62,566 L62,588 L76,588" class="e-bad e-dash" marker-end="url(#lt-r)"/><line x1="336" y1="528" x2="392" y2="528" class="e-g"/><rect x="52" y="590" width="300" height="72" rx="12" class="n-sys"/><text x="202.0" y="623" text-anchor="middle" class="t" font-size="21" font-weight="650">5 · Template</text><text x="202.0" y="645" text-anchor="middle" class="t2" font-size="16">code, read-only</text><path d="M78,664 L78,686 L92,686" class="e-bad e-dash" marker-end="url(#lt-r)"/><line x1="352" y1="626" x2="392" y2="626" class="e-g"/><rect x="68" y="688" width="300" height="72" rx="12" class="n-src"/><text x="218.0" y="721" text-anchor="middle" class="t" font-size="21" font-weight="650">6 · A person</text><text x="218.0" y="743" text-anchor="middle" class="t2" font-size="16">everything, in turn</text><line x1="368" y1="724" x2="392" y2="724" class="e-g"/><line x1="392" y1="332" x2="392" y2="836" class="e-g"/><line x1="392" y1="836" x2="336" y2="836" class="e-g" marker-end="url(#lt-g)"/><rect x="60" y="792" width="272" height="88" rx="12" class="n-sys"/><text x="196.0" y="834" text-anchor="middle" class="t" font-size="21" font-weight="650">Systems of record</text><text x="196.0" y="855" text-anchor="middle" class="t2" font-size="15">accept writes by rung rights</text><text x="200" y="920" text-anchor="middle" class="tr" font-size="19" font-weight="600">Red: falls one rung.</text><text x="200" y="946" text-anchor="middle" class="tt" font-size="19" font-weight="600">Teal: every answer</text><text x="200" y="972" text-anchor="middle" class="tt" font-size="19" font-weight="600">carries its rung.</text></svg>
+    <figcaption><b>Fig. 2</b>The agent's requests go through a ladder written in code. It watches each rung's health, and a breaker stops calling a provider that's down. A request that a rung can't serve, or isn't allowed to serve, falls to the next: a second provider that may write within limits, a self-hosted small model that may only read, a rule or template in code, and finally a queue for a person. Rights are enforced at the tool layer, not in a prompt. Every answer carries its rung, and the systems of record accept writes only from rungs allowed to write.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run the peak with the provider down</h2><p>1,200 customer requests between 9:00 and 10:30 AM: order status, returns questions, address changes and refunds. At 9:10 Provider A goes down. Run it with no ladder, with a silent switch to a weaker model, or with the ladder. Change the outage length, how many rungs you declared and whether you ever drilled it. Seeded, so you see the same morning I do. Capacities and error rates are illustrative.</p></div>
+  <div class="sim" id="sim-fl">
+    <div class="bar">
+      <div class="ctl"><span>When the provider fails</span><div class="seg" data-ctl="mode" role="group" aria-label="What happens when the provider fails"><button type="button" class="off" data-v="fail" aria-pressed="true">No ladder</button><button type="button" class="off" data-v="silent" aria-pressed="false">Silent switch</button><button type="button" data-v="on" aria-pressed="false">Ladder</button></div></div>
+      <label class="ctl"><span>Outage: <output data-out="len">40 min</output></span><input type="range" data-ctl="len" min="10" max="70" step="5" value="40"></label>
+      <label class="ctl"><span>Rungs declared: <output data-out="depth">6 · + person</output></span><input type="range" data-ctl="depth" min="1" max="6" step="1" value="6"></label>
+      <div class="ctl"><span>Drilled this quarter</span><div class="seg" data-ctl="drill" role="group" aria-label="Whether the ladder was drilled"><button type="button" data-v="yes" aria-pressed="true">Yes</button><button type="button" class="off" data-v="no" aria-pressed="false">Never</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A staircase of six rungs, from Provider A at the top down to a queue for a person at the bottom, under a strip showing the outage on a 9:00 to 10:30 timeline. Requests arrive at the top rung; when a rung can't or may not serve one, it falls to the next. Each rung shows how many requests it served. A red row at the bottom counts failed requests, or wrong write actions in the silent switch. The counters, the ladder table and the request log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="req">0</div><div class="l">Requests</div></div>
+      <div class="counter"><div class="v" data-c="full">0</div><div class="l">Served in full</div></div>
+      <div class="counter guard"><div class="v" data-c="lim">0</div><div class="l">Served, limited (read-only or template)</div></div>
+      <div class="counter"><div class="v" data-c="person">0</div><div class="l">Handed to a person</div></div>
+      <div class="counter bad"><div class="v" data-c="fail">0</div><div class="l">Failed (timeout or error)</div></div>
+      <div class="counter bad"><div class="v" data-c="wrong">0</div><div class="l">Wrong write actions</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The retailer, the capacities and the error rates are made up to show the shape. Provider B has standby capacity for 12 requests a minute and the self-hosted model for 5; four people each handle a case in three minutes; the weaker model in the silent switch gets 10 to 20% of its writes wrong. Mistakes by a healthy primary model aren't counted here; other motifs cover those.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The ladder, as declared</h3>
+      <p class="sub">What each rung may do, and how many requests it has served so far. Grayed rungs weren't declared.</p>
+      <div class="scroll-x"><table class="t" id="fl-ladder"><thead><tr><th>Rung</th><th>What</th><th>May do</th><th>Now</th></tr></thead><tbody></tbody></table></div>
+      <div id="fl-story"></div>
+    </div>
+    <div class="panel">
+      <h3>The request log, latest first</h3>
+      <p class="sub">Every answer names the rung that gave it. Teal rows were served by a lower rung or a person; red rows failed or went wrong.</p>
+      <div class="scroll-x"><table class="t" id="fl-log"><thead><tr><th>Asked</th><th>Request</th><th>Answered by</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try the three choices first. Then set the ladder to "never drilled", cut it to three rungs, and stretch the outage to 70 minutes.</p>
+    <div class="scroll-x"><table class="t runs" id="fl-runs"><thead><tr><th>When it fails</th><th class="n hide-sm">Outage</th><th class="n">Full</th><th class="n">Limited</th><th class="n hide-sm">Person</th><th class="n">Failed</th><th class="n">Wrong writes</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with no ladder, almost every request in the outage fails, after a thirty-second wait. The silent switch has no failures at all, which is exactly why it's dangerous: the weaker model keeps writing, some of its refunds and address changes are wrong, and nothing says which model made them. The ladder fails nobody. Provider B serves what its capacity allows, questions it can't take drop to the self-hosted model and, when that's full, to a template that reads the order system, and refunds over $100 wait for a person. Some customers get less than they asked for, and they're told so. Set it to "never drilled" and a third of Provider B's answers fail the format check, so the queue for people grows. Cut the ladder to three rungs and the requests that fall off the bottom fail again.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Eight steps</h2></div>
+  <ol class="steps">
+    <li><b>Decide what a bad hour may look like, per kind of request.</b> Status from a template is fine. A small refund through a second provider is fine. A large refund waits for a person. This is a business decision, made on a calm day.</li>
+    <li><b>Declare the ladder in code, top to bottom.</b> Retry, a second provider, a smaller or self-hosted model, a rule or template, a queue for a person. Each rung lists what it may do, and the tool layer enforces it. A rung's rights never live in its prompt.</li>
+    <li><b>Detect fast and stop knocking.</b> Timeouts, error rates and latency per rung. A circuit breaker stops calling a provider that's down, so customers don't each wait thirty seconds to learn it.</li>
+    <li><b>Step down one rung at a time.</b> A request a rung can't serve, or may not serve, falls to the next. Retries are bounded, so a retry storm can't make the outage worse.</li>
+    <li><b>Label every answer with its rung.</b> The rung, the model and its version go into the log and into the systems of record. The customer gets an honest line too: "I can see your order, and a person will handle the refund by noon."</li>
+    <li><b>Give the bottom rung a real promise.</b> A queue for people with a time attached. Everything that falls to the bottom is served late, never dropped.</li>
+    <li><b>Drill it.</b> Switch Provider A off on purpose on a quiet morning. Better still, send a small slice of real traffic down the lower rungs every day, so the path is exercised all the time. A second provider only counts if it passed the same eval as the first.</li>
+    <li><b>Climb back deliberately.</b> When the provider returns, let a few requests through first, then move traffic back up. Writes that were queued are replayed once, with their keys.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when customers or operations wait on the agent in real time</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Customers, staff or machines wait on the agent's answer as it happens: chat, support, scheduling, dispatch.</li>
+      <li>The agent can write: refunds, bookings, address changes. That's when a silent switch does damage.</li>
+      <li>You depend on one provider, one region or one model for something that matters.</li>
+      <li>Some of the work can be served from code or templates when no model is available.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The work is batch and can wait. Queue it and retry after the outage; that's a one-rung ladder and it's enough.</li>
+      <li>It's a small internal tool where an honest error message costs nobody much.</li>
+      <li>You can't keep the lower rungs tested. A two-rung ladder you drill (fail politely, queue for a person) beats a five-rung one you never run.</li>
+      <li>A rule forbids the second provider for this data. Then that rung doesn't exist; declare the ones that can.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>A second provider behaves differently</h3><p>Prompts don't port cleanly. Tool-calling formats, output formats, context limits and tone all differ. Even the same model on another cloud can be on a different retirement schedule: Anthropic notes that partner platforms set their own. A gateway hides the plumbing, not the behavior. Run the same eval on every rung that answers customers.</p></div>
+    <div><h3>The fallback path rots</h3><p>A path that runs only on bad days is the one that breaks on bad days. That's the Builders' Library warning, and the "never drilled" switch in the simulation. Drill it, chaos-engineering style: vary real events, run the experiments continuously, keep the blast radius small.</p></div>
+    <div><h3>Standby capacity costs money in good months</h3><p>A warm second provider, reserved capacity, GPUs for a self-hosted model and people on call. Someone will ask why you're paying for it when nothing broke. Size it to the requests you'd refuse to drop, not to the whole peak.</p></div>
+    <div><h3>Data may not be allowed to move</h3><p>A second provider or region can mean personal data crossing a border. In the EU, GDPR's Chapter V governs transfers outside the EU, and sector rules can add more. Some clouds help: Amazon Bedrock's geographic cross-Region inference keeps requests within a geography such as the US or the EU. Check each rung against the rules for each kind of data.</p></div>
+    <div><h3>Lower rungs disappoint people</h3><p>"A person will handle your refund by noon" is less than a refund. Say it plainly, keep the promise, and count how many customers reached each rung. That count is the cost of the outage, made visible.</p></div>
+    <div><h3>In some sectors it's an obligation</h3><p>The EU's Digital Operational Resilience Act asks financial entities to keep exit strategies for ICT services that support critical or important functions, with plans that are documented and tested. If an agent sits in such a function, a ladder you've drilled is part of that story. Whether a model provider counts is a question for your risk team, not this page.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: failover you exercise daily</h3><p>Instead of a fallback that waits, run two providers active-active and send a share of traffic to each all the time. When one fails, the other already carries real load. It costs more, and it removes the rot.</p></div>
+    <div><h3>Related: <a href="../cheapest-capable-router/">Cheapest-Capable Router (M7)</a></h3><p>The same switch, used for cost. The router sends each task to the cheapest model that passed its eval; the ladder steps down when that model is gone. The router's eval set is what tells you a second provider is a real rung, not a hope.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>A refund that timed out on Provider A may have gone through. When the next rung, or the person, tries again, the key makes sure the customer is refunded once.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a></h3><p>Retries and fallbacks are calls, and calls cost money. Give each rung its own fuse so a retry storm during an outage can't run all night. The fuse's own variant, dropping to a cheaper model when tripped, is a two-rung ladder driven by budget.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>The template rung is a capsule: tested code with no model calls at run time. It keeps answering when every provider is down. The more routine work runs as capsules, the shorter the list of things an outage can stop.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Each rung is a lower level with a narrower envelope. Provider B acts within smaller limits, the self-hosted model only reads, and the person decides. A rung's grant belongs to its own model and version, so a second provider earns its level on its own record.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Fallback lists are easy to find. The rights per rung are yours.</h2><p>Features and names change often, and some are in preview. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>Gateways</h3><p>LiteLLM's proxy: ordered fallbacks per model group, retries, request timeouts and cooldowns for deployments that keep failing. OpenRouter: a list of models tried in order, with the response naming the one that answered.</p></div>
+    <div><h3>Inside the app</h3><p>LangChain's with_fallbacks, which can wrap a whole chain, prompt included, and end in a fixed response when every provider fails. Your own code works just as well.</p></div>
+    <div><h3>Cloud gateways</h3><p>Azure API Management backend pools with priority groups and circuit breakers: lower groups are used only when the higher ones have tripped. Microsoft Foundry's model router, which fails over to the next-best model on a retryable error.</p></div>
+    <div><h3>Regions</h3><p>Amazon Bedrock cross-Region inference, where geographic profiles keep requests within a geography. AWS's own guidance says to add bounded retries and multi-Region or multi-model fallback to meet an availability target.</p></div>
+    <div><h3>Self-hosted rungs</h3><p>vLLM or Ollama serving an open model behind an OpenAI-compatible endpoint, on your own servers or in your own cloud account. Any model behind it: Llama, Mistral, Gemma, gpt-oss.</p></div>
+    <div><h3>The bottom rung and the drills</h3><p>A queue for people in the helpdesk you already run, or a durable workflow such as Temporal that waits for a person's answer. Drills on a calendar, with the results written down.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 33 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day33-multi-model/">Monday, 9 AM. Your Model Provider Is Down. Where Do Your AI Agents Go?</a></p></div>
+  <ol class="sources">
+    <li>OpenAI, <a href="https://status.openai.com/incidents/ctrsv3lwd797/write-up" target="_blank" rel="noopener">API, ChatGPT &amp; Sora Facing Issues (write-up)</a> (December 11, 2024).</li>
+    <li>J. Gabrielson, <a href="https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems" target="_blank" rel="noopener">Avoiding fallback in distributed systems</a>, Amazon Builders' Library.</li>
+    <li>AWS Well-Architected, <a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html" target="_blank" rel="noopener">REL05-BP01 Implement graceful degradation to transform applicable hard dependencies into soft dependencies</a>.</li>
+    <li>Martin Fowler, <a href="https://martinfowler.com/bliki/CircuitBreaker.html" target="_blank" rel="noopener">CircuitBreaker</a>.</li>
+    <li><a href="https://principlesofchaos.org/" target="_blank" rel="noopener">Principles of Chaos Engineering</a>.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Model deprecations</a> (partner-operated platforms set their own retirement schedules).</li>
+    <li>Regulation (EU) 2022/2554, <a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj" target="_blank" rel="noopener">Digital Operational Resilience Act</a>, Article 28(8) on exit strategies.</li>
+    <li>Regulation (EU) 2016/679, <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">General Data Protection Regulation</a>, Chapter V on transfers to third countries.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html" target="_blank" rel="noopener">Cross-Region inference in Amazon Bedrock</a>.</li>
+    <li>LiteLLM, <a href="https://docs.litellm.ai/docs/proxy/reliability" target="_blank" rel="noopener">Fallbacks, retries and timeouts (proxy)</a>.</li>
+    <li>OpenRouter, <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks" target="_blank" rel="noopener">Model fallbacks</a>.</li>
+    <li>LangChain, <a href="https://reference.langchain.com/python/langchain-core/runnables/base/Runnable/with_fallbacks" target="_blank" rel="noopener">Runnable.with_fallbacks</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/api-management/backends" target="_blank" rel="noopener">Backends in API Management</a> (circuit breaker, load-balanced pools, priority groups) and <a href="https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-router" target="_blank" rel="noopener">Model router in Microsoft Foundry</a>.</li>
+    <li>vLLM, <a href="https://docs.vllm.ai/en/latest/serving/online_serving/" target="_blank" rel="noopener">Online serving (OpenAI-compatible server)</a>; Ollama, <a href="https://docs.ollama.com/api/openai-compatibility" target="_blank" rel="noopener">OpenAI compatibility</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>If your provider went down at 9 AM, where would your agents go?</h3><p>Send me how your agents reach their models today. I'll help you draft the ladder: which rungs, what each one may do, and the first drill.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-fallback-ladder.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

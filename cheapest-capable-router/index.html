@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheapest-Capable Router · Agent Motif M7</title>
+<meta name="description" content="Agent Motif M7, Cheapest-Capable Router: code routes each task to the cheapest model that passed the evaluation for that task class, and escalates one tier up on low confidence or a failed check. A seeded simulation of 1,000 tasks run all-large, all-small and routed, with a lunchtime model update.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/cheapest-capable-router/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Cheapest-Capable Router · route by evidence, not by brand">
+<meta property="og:description" content="Agent Motif M7. Watch one model do every job, expensively or badly, then switch the router on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/cheapest-capable-router/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/cheapest-capable-router.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Cheapest-Capable Router · route by evidence, not by brand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cheapest-Capable Router · route by evidence, not by brand">
+<meta name="twitter:description" content="Agent Motif M7. Watch one model do every job, expensively or badly, then switch the router on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/cheapest-capable-router.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#ccr-routes td.faint{color:var(--faint)}
+#ccr-routes td.guard{color:var(--teal)}
+#ccr-routes td.bad{color:var(--red)}
+#ccr-routes td.n b{font-weight:700}
+.ccr-sm{display:none}
+@media (max-width:720px){.ccr-sm{display:inline}}
+.ccr-drift{display:block;font:600 .85rem var(--f-mono);color:var(--red)}
+#ccr-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#ccr-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#ccr-story p{margin:0 0 6px}
+#ccr-log td{font-size:.98rem}
+#simulation .simgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-ccr .seg{width:100%}#sim-ccr .seg button{flex:1;padding:9px 8px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M7 · Keep it running</div>
+    <h1>Cheapest-Capable Router</h1>
+    <p class="def">Code, not the model, sends each task to the <strong>cheapest model that passed the evaluation</strong> for that kind of task, and sends it one tier up when the answer comes back unsure or fails a check.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it running</span>
+      <span><b>Answers</b> the top model doing every job, or the small one failing the hard ones</span>
+      <span><b>From</b> Architecture of the Day, Day 23</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Cheapest-Capable Router glyph"><defs><marker id="g7-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g7-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g7-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="30" width="24" height="36" rx="5" class="n-guard"/>
+<line x1="30" y1="40" x2="56" y2="20" class="e"/><line x1="30" y1="48" x2="56" y2="48" class="e"/><line x1="30" y1="56" x2="56" y2="76" class="e"/>
+<line x1="60" y1="20" x2="132" y2="20" class="e-ai flow"/><line x1="60" y1="48" x2="132" y2="48" class="e-ai flow"/><line x1="60" y1="76" x2="132" y2="76" class="e-ai flow"/>
+<circle cx="150" cy="20" r="13" class="n-ai"/><circle cx="150" cy="48" r="10" class="n-ai"/><circle cx="150" cy="76" r="7" class="n-ai"/>
+<line x1="100" y1="74" x2="100" y2="54" class="e-ai" style="stroke-width:3" marker-end="url(#g7-a)"/></svg><span>M7 glyph: a router in code sends work to three model lanes, and a doubtful answer climbs one lane</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Monday, 10 AM. Two fixes for one bill.</h2></div>
+  <div class="prose">
+    <p>A freight company runs its back office from Toronto, with suppliers from Rotterdam to Singapore. Its finance agent sorts the inbox, pulls fields off invoices, drafts replies to suppliers and, a few times an hour, reads a contract clause to answer a question about penalties or renewals. Every one of those calls goes to the largest model on the price list. One <code>model=</code> line, set on demo day and never touched again.</p>
+    <p>In October the AI bill came in at about what the team pays a junior analyst. The CFO asked for it halved. On Friday an engineer changed the line to the provider's smallest model. On Monday a credit note from Rotterdam was posted as an invoice, a reply to a supplier in Austin promised a refund the policy doesn't allow, and the contract answers had quietly turned into confident guesses.</p>
+    <p>Two fixes, and both made the same choice: one model for every job. (Illustrative scene. The company is a composite, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">Most AI bills aren't high because AI is expensive. They're high because every job gets the most expensive worker.</p>
+  <div class="prose">
+    <p>Research has pointed this way for a while. FrugalGPT, a 2023 paper, sent queries through a cascade of cheaper models first and reported matching the best single model at up to 98% lower cost on its benchmarks. RouteLLM, in 2024, trained routers to choose between a strong and a weak model and reported costs falling by more than half in some cases without losing quality. Those are lab numbers on public benchmarks. Yours depend on your work, which is the point of this motif: a route is earned on your own eval, not on someone else's leaderboard.</p>
+    <p>And routes go stale. A 2023 study compared the March and June versions of GPT-4 and found its accuracy at telling prime from composite numbers fell from 84% to 51% in three months. Providers retire models on a schedule too: Anthropic promises at least 60 days' notice for its public models, and OpenAI gave three months' notice before gpt-4.5-preview left its API in July 2025. A route earned in March is a claim about March.</p>
+  </div>
+  <p class="pull">Route by evidence, not by brand. Then check the evidence again when the model changes.</p>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The eval decides which lanes a task may use. Code picks the cheapest. A check sends doubtful answers up.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 430" role="img" aria-labelledby="rw-t"><title id="rw-t">Cheapest-Capable Router circuit: an eval set per task class fills a route table with the cheapest model tier that cleared the bar. A router written in code looks up the route for each task and sends it to the small, mid or large model. Every answer passes a check of confidence and code checks; a pass goes to the systems of record, a doubtful answer goes one tier up. When a model or price changes, the eval runs again.</title><defs><marker id="rw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="rw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="rw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="rw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="10" width="170" height="96" rx="12" class="n-src"/><text x="95.0" y="45" text-anchor="middle" class="t" font-size="20" font-weight="650">Eval set</text><text x="95.0" y="67" text-anchor="middle" class="t2" font-size="16">real cases per</text><text x="95.0" y="89" text-anchor="middle" class="t2" font-size="16">class, known answers</text><line x1="182" y1="58" x2="222" y2="58" class="e-g" marker-end="url(#rw-g)"/><rect x="226" y="10" width="200" height="96" rx="12" class="n-guard"/><text x="326.0" y="45" text-anchor="middle" class="tt" font-size="20" font-weight="650">Route table</text><text x="326.0" y="67" text-anchor="middle" class="t2" font-size="16">cheapest tier that</text><text x="326.0" y="89" text-anchor="middle" class="t2" font-size="16">cleared the bar</text><line x1="326" y1="108" x2="326" y2="146" class="e-g" marker-end="url(#rw-g)"/><rect x="10" y="150" width="170" height="100" rx="12" class="n-src"/><text x="95.0" y="187" text-anchor="middle" class="t" font-size="20" font-weight="650">Task</text><text x="95.0" y="209" text-anchor="middle" class="t2" font-size="16">class: email, invoice,</text><text x="95.0" y="231" text-anchor="middle" class="t2" font-size="16">reply, contract</text><line x1="182" y1="200" x2="222" y2="200" class="e" marker-end="url(#rw-i)"/><rect x="226" y="150" width="200" height="100" rx="12" class="n-guard"/><text x="326.0" y="187" text-anchor="middle" class="tt" font-size="20" font-weight="650">Router (code)</text><text x="326.0" y="209" text-anchor="middle" class="t2" font-size="16">looks up the route,</text><text x="326.0" y="231" text-anchor="middle" class="t2" font-size="16">never the model</text><path d="M428,180 C 452,180 452,58 476,58" class="e" marker-end="url(#rw-i)"/><line x1="428" y1="200" x2="476" y2="200" class="e" marker-end="url(#rw-i)"/><path d="M428,220 C 452,220 452,342 476,342" class="e" marker-end="url(#rw-i)"/><rect x="480" y="14" width="190" height="88" rx="12" class="n-ai"/><text x="575.0" y="55" text-anchor="middle" class="ta" font-size="20" font-weight="650">Large model</text><text x="575.0" y="77" text-anchor="middle" class="t2" font-size="16">price ×20</text><rect x="480" y="156" width="190" height="88" rx="12" class="n-ai"/><text x="575.0" y="197" text-anchor="middle" class="ta" font-size="20" font-weight="650">Mid model</text><text x="575.0" y="219" text-anchor="middle" class="t2" font-size="16">price ×4.5</text><rect x="480" y="298" width="190" height="88" rx="12" class="n-ai"/><text x="575.0" y="339" text-anchor="middle" class="ta" font-size="20" font-weight="650">Small model</text><text x="575.0" y="361" text-anchor="middle" class="t2" font-size="16">price ×1</text><path d="M672,58 C 696,58 696,180 716,180" class="e-ai" marker-end="url(#rw-a)"/><line x1="672" y1="200" x2="716" y2="200" class="e-ai" marker-end="url(#rw-a)"/><path d="M672,342 C 696,342 696,220 716,220" class="e-ai" marker-end="url(#rw-a)"/><rect x="720" y="150" width="170" height="100" rx="12" class="n-guard"/><text x="805.0" y="187" text-anchor="middle" class="tt" font-size="20" font-weight="650">Check</text><text x="805.0" y="209" text-anchor="middle" class="t2" font-size="16">confidence +</text><text x="805.0" y="231" text-anchor="middle" class="t2" font-size="16">code checks</text><line x1="892" y1="200" x2="926" y2="200" class="e-g" marker-end="url(#rw-g)"/><text x="909" y="186" text-anchor="middle" class="tt" font-size="15" font-weight="600">pass</text><rect x="930" y="150" width="160" height="100" rx="12" class="n-sys"/><text x="1010.0" y="187" text-anchor="middle" class="t" font-size="20" font-weight="650">Systems</text><text x="1010.0" y="209" text-anchor="middle" class="t2" font-size="16">ERP, inbox,</text><text x="1010.0" y="231" text-anchor="middle" class="t2" font-size="16">CRM</text><path d="M800,252 C 800,300 720,300 676,232" class="e-ai e-dash" marker-end="url(#rw-a)"/><text x="812" y="290" text-anchor="start" class="ta" font-size="15" font-weight="600">unsure or failed:</text><text x="812" y="310" text-anchor="start" class="ta" font-size="15" font-weight="600">one tier up</text><rect x="720" y="344" width="370" height="60" rx="12" class="n-src"/><text x="905.0" y="380" text-anchor="middle" class="t" font-size="18" font-weight="650">A model or price changes</text><path d="M720,418 L96,418 L96,110" class="e-g e-dash" marker-end="url(#rw-g)"/><text x="300" y="410" text-anchor="middle" class="tt" font-size="16" font-weight="600">re-run the eval, earn the routes again</text></svg><svg class="tall" viewBox="-14 0 424 796" role="img" aria-labelledby="rt-t"><title id="rt-t">Cheapest-Capable Router circuit, top to bottom: route table from the eval set, router in code, small, mid and large models, a check that sends doubtful answers one tier up, then systems of record.</title><defs><marker id="rt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="rt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="rt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="rt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="30" y="8" width="340" height="92" rx="12" class="n-guard"/><text x="200.0" y="41" text-anchor="middle" class="tt" font-size="22" font-weight="650">Route table</text><text x="200.0" y="64" text-anchor="middle" class="t2" font-size="17">cheapest tier that cleared</text><text x="200.0" y="87" text-anchor="middle" class="t2" font-size="17">the bar on the eval set</text><line x1="200" y1="102" x2="200" y2="130" class="e-g" marker-end="url(#rt-g)"/><rect x="30" y="134" width="340" height="92" rx="12" class="n-guard"/><text x="200.0" y="177" text-anchor="middle" class="tt" font-size="22" font-weight="650">Router (code)</text><text x="200.0" y="200" text-anchor="middle" class="t2" font-size="17">each task: class → route</text><line x1="110" y1="228" x2="70" y2="270" class="e" marker-end="url(#rt-i)"/><line x1="200" y1="228" x2="200" y2="270" class="e" marker-end="url(#rt-i)"/><line x1="290" y1="228" x2="330" y2="270" class="e" marker-end="url(#rt-i)"/><rect x="4" y="274" width="124" height="90" rx="12" class="n-ai"/><text x="66.0" y="316" text-anchor="middle" class="ta" font-size="21" font-weight="650">Small</text><text x="66.0" y="339" text-anchor="middle" class="t2" font-size="17">×1</text><rect x="138" y="274" width="124" height="90" rx="12" class="n-ai"/><text x="200.0" y="316" text-anchor="middle" class="ta" font-size="21" font-weight="650">Mid</text><text x="200.0" y="339" text-anchor="middle" class="t2" font-size="17">×4.5</text><rect x="272" y="274" width="124" height="90" rx="12" class="n-ai"/><text x="334.0" y="316" text-anchor="middle" class="ta" font-size="21" font-weight="650">Large</text><text x="334.0" y="339" text-anchor="middle" class="t2" font-size="17">×20</text><line x1="66" y1="366" x2="120" y2="420" class="e-ai" marker-end="url(#rt-a)"/><line x1="200" y1="366" x2="200" y2="420" class="e-ai" marker-end="url(#rt-a)"/><line x1="334" y1="366" x2="280" y2="420" class="e-ai" marker-end="url(#rt-a)"/><rect x="30" y="424" width="340" height="96" rx="12" class="n-guard"/><text x="200.0" y="469" text-anchor="middle" class="tt" font-size="22" font-weight="650">Check</text><text x="200.0" y="492" text-anchor="middle" class="t2" font-size="17">confidence + code checks</text><path d="M30,472 C -8,472 -8,380 4,350" class="e-ai e-dash" marker-end="url(#rt-a)"/><text x="10" y="556" text-anchor="start" class="ta" font-size="18" font-weight="600">unsure: one tier up</text><line x1="260" y1="522" x2="260" y2="596" class="e-g" marker-end="url(#rt-g)"/><text x="272" y="566" text-anchor="start" class="tt" font-size="18" font-weight="600">pass</text><rect x="130" y="600" width="260" height="88" rx="12" class="n-sys"/><text x="260.0" y="641" text-anchor="middle" class="t" font-size="22" font-weight="650">Systems of record</text><text x="260.0" y="664" text-anchor="middle" class="t2" font-size="17">ERP, inbox, CRM</text><text x="200" y="728" text-anchor="middle" class="tt" font-size="19" font-weight="600">A model or price change</text><text x="200" y="754" text-anchor="middle" class="tt" font-size="19" font-weight="600">re-runs the eval and earns</text><text x="200" y="780" text-anchor="middle" class="tt" font-size="19" font-weight="600">the routes again.</text></svg>
+    <figcaption><b>Fig. 2</b>Every task class has an eval set: real cases with known right answers. Each model runs it, and the route table records the cheapest tier that clears the bar for that class. The router is plain code that looks up the table; the model never chooses its own model. Every answer passes a check: a confidence signal plus code checks the model can't talk past. A doubtful answer goes one tier up and pays twice. When a provider changes a model or a price, the eval runs again and the routes are earned again.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run the same day three ways</h2><p>A finance agent gets 1,000 tasks between 9 AM and 5 PM: classify an email, extract an invoice, draft a reply, reason over a contract clause. Send them all to the large model, all to the small one, or switch the router on. At 1:00 PM the provider updates the small model behind the same name. Change the price gap, the eval bar and the drift check. Seeded, so you see the same day I do. Accuracy, prices and latency are illustrative.</p></div>
+  <div class="sim" id="sim-ccr">
+    <div class="bar">
+      <div class="ctl"><span>Routing</span><div class="seg" data-ctl="mode" role="group" aria-label="How tasks are routed"><button type="button" class="off" data-v="large" aria-pressed="true">All large</button><button type="button" class="off" data-v="small" aria-pressed="false">All small</button><button type="button" data-v="on" aria-pressed="false">Router</button></div></div>
+      <label class="ctl"><span>Price gap, large vs small: <output data-out="gap">×20</output></span><input type="range" data-ctl="gap" min="5" max="60" step="5" value="20"></label>
+      <label class="ctl"><span>Eval bar: <output data-out="thr">95.0%</output></span><input type="range" data-ctl="thr" min="900" max="995" step="5" value="950"></label>
+      <div class="ctl"><span>Drift check</span><div class="seg" data-ctl="recheck" role="group" aria-label="Re-run the eval when the model changes"><button type="button" data-v="on" aria-pressed="true">On</button><button type="button" class="off" data-v="off" aria-pressed="false">Off</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Three horizontal lanes, one per model size: small at the bottom, mid in the middle, large at the top. Tasks leave a queue, pass through a router and run along a lane. On the small and mid lanes a check sends doubtful answers one lane up. Each lane shows how many answers it gave, what they cost and how many wrong answers went out. The counters, the route table and the task log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="done">0</div><div class="l">Tasks answered</div></div>
+      <div class="counter"><div class="v" data-c="spend">$0.00</div><div class="l">Model spend</div></div>
+      <div class="counter bad"><div class="v" data-c="wrong">0</div><div class="l">Wrong answers that went out</div></div>
+      <div class="counter guard"><div class="v" data-c="esc">0</div><div class="l">Escalated one tier up</div></div>
+      <div class="counter"><div class="v" data-c="sec">–</div><div class="l">Average seconds per task</div></div>
+      <div class="counter"><div class="v" data-c="per">–</div><div class="l">Cost per task</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, the accuracy figures, the prices and the latencies are made up to show the shape. In the router, a check catches 70% of wrong answers from the small and mid models and flags 3% of right ones anyway; real confidence signals vary by model and task.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The route table</h3>
+      <p class="sub">Eval pass rate per task class and model. With the router on, the bold cell is the cheapest that clears the bar. A red line shows a model whose live accuracy has moved away from its eval.</p>
+      <div class="scroll-x"><table class="t" id="ccr-routes"><thead><tr><th>Task class</th><th class="n">Small</th><th class="n">Mid</th><th class="n">Large</th><th>Route</th></tr></thead><tbody></tbody></table></div>
+      <div id="ccr-story"></div>
+    </div>
+    <div class="panel">
+      <h3>The task log, latest first</h3>
+      <p class="sub">Which models each task went through, what it cost and how it ended. Teal rows were escalated, red rows went out wrong.</p>
+      <div class="scroll-x"><table class="t" id="ccr-log"><thead><tr><th>Arrived</th><th>Task</th><th>Path</th><th class="n hide-sm">Cost</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try the three routings first. Then turn the drift check off, raise the bar to 99%, and push the price gap to ×60.</p>
+    <div class="scroll-x"><table class="t runs" id="ccr-runs"><thead><tr><th>Routing</th><th class="n hide-sm">Gap</th><th class="n">Spend</th><th class="n">Wrong</th><th class="n">Escalated</th><th class="n hide-sm">Avg seconds</th></tr></thead><tbody><tr class="empty"><td colspan="6">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: the large model gets almost everything right and costs the most. The small model is cheap and fast, and the wrong answers pile up in contracts and replies, then in invoices after 1:00 PM. The router lands close to the large model on quality at a fraction of the bill, and it doesn't save as much as you'd hope: the contracts are 10% of the tasks, about half the bill when everything goes large, and most of it once the easy work moves down. Switch the drift check off and invoices stay on a small model that got worse at lunchtime: escalation catches most of the damage, not all. Raise the bar to 99% and nothing passes for contracts or replies, so they go to the large model with a red mark. That red mark is a finding, not a failure: the eval just told you no model is good enough there yet.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Name the task classes.</b> Look at a day of calls and group them: classify, extract, draft, reason. Most agents have four to ten classes, and one or two of them carry most of the volume.</li>
+    <li><b>Build an eval set per class.</b> A few hundred real cases with known right answers, including the ugly ones: the credit note that looks like an invoice, the scan with a coffee stain, the clause with an exception in a footnote. An eval made of easy cases will route hard ones to the wrong lane.</li>
+    <li><b>Run every candidate model on every class, and set a bar per class.</b> Record pass rate, cost and latency per task. The bar is a business decision: a class that moves money gets a higher bar than one that sorts mail.</li>
+    <li><b>Route in code.</b> A route table maps each class to the cheapest tier that cleared its bar, and the router just looks it up. The agent never picks its own model. If no tier clears the bar, the class goes to the strongest model and the gap goes on someone's desk.</li>
+    <li><b>Check every answer and escalate the doubtful ones.</b> Use a confidence signal (token probabilities where the API exposes them, or two cheap answers that disagree) plus code checks the model can't talk past: the totals add up, the label is in the allowed list, the date parses. A doubtful answer goes one tier up. Watch the escalation rate: escalated tasks pay twice.</li>
+    <li><b>Earn the routes again when anything changes.</b> A new model version, an alias that now points to a new snapshot, a retirement date, a price change, a new kind of document. Re-run the eval before a route moves, and run a sample of it on a schedule to catch changes nobody announced.</li>
+    <li><b>Log the route with every answer.</b> Which class, which model and version, which bar, whether it escalated and what it cost. That's how you answer both "why did this cost so much?" and "why was this wrong?"</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when the volume is high and most of it is easy</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>An agent makes thousands of calls a day and most of them are simple: sorting, extracting, short drafts.</li>
+      <li>You can name the task classes and check answers for at least some of them in code.</li>
+      <li>Someone will label an eval set, and keep it current.</li>
+      <li>Cost or latency matters enough that a weekly report on them would change a decision.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The volume is low. A router costs engineering time; a small bill isn't worth it.</li>
+      <li>Nearly every task is hard. A contract-review agent has little to route down.</li>
+      <li>You can't evaluate the answers, as with open-ended advice. Then the bar is a guess, and so is every route.</li>
+      <li>The answer follows rules from known data. Then the cheapest capable model is no model: write and test the program once.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>An eval per class is real work</h3><p>Everyone wants the saving and nobody wants to label 300 invoices. Without labels, routing is guessing. Vendor routers don't remove this: Amazon's own documentation says its prompt router can't adjust its decisions using your application's performance data. Your eval is the only thing that knows your work.</p></div>
+    <div><h3>Routes drift when providers change models</h3><p>Aliases move to new snapshots, models are updated and retired. The lunchtime update in the simulation is the everyday version of this. If nothing re-runs the eval, the route table describes a model you no longer have.</p></div>
+    <div><h3>Confidence signals are imperfect</h3><p>Models can be confidently wrong, and not every API exposes token probabilities. Checks miss some errors and flag some right answers, which then pay twice. Code checks are the sturdier half: a total either adds up or it doesn't.</p></div>
+    <div><h3>The router is one more hop</h3><p>It adds a little latency, and it's a component that can fail, so it needs its own fallback. A managed router can also carry its own charge: Microsoft's model router adds a routing fee per million input tokens on top of the model's price.</p></div>
+    <div><h3>The hard 10% is most of the bill</h3><p>In the simulation, contracts are a tenth of the tasks and the biggest share of the spend under every routing. A saving depends on your mix. Measure it on a week of real calls before you promise a number to anyone.</p></div>
+    <div><h3>Someone has to own the routes</h3><p>The classes, the bars, the eval sets and a weekly page of cost per task, accuracy and escalation rate by route. Some teams give it to an AgentOps engineer, someone who runs agents in production the way an SRE runs services. The title is still settling; the job isn't optional.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: a learned router</h3><p>A small model predicts, per request, which model will do well, as RouteLLM, Microsoft's model router and OpenRouter's Auto Router do. Handy for open-ended traffic. Keep your class-level eval as the gate anyway: the learned router was trained on someone else's traffic.</p></div>
+    <div><h3>Variant: the cascade</h3><p>Always try the smallest model first and climb on doubt, as FrugalGPT does. Simpler to build than a route table, and it pays twice more often on classes that were never going to pass at the bottom.</p></div>
+    <div><h3>Related: <a href="../fallback-ladder/">Fallback Ladder (M14)</a></h3><p>The same switch, used for survival. The router picks the cheapest model that passed; the ladder steps down when the chosen one is down. A second provider is only a real rung if it passed the same eval, and that eval comes from here.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a> and <a href="../count-in-code/">Count in Code (M1)</a></h3><p>The router lowers the cost of each task; the fuse caps the total when something loops, including an escalation storm. And the code checks that drive escalation are Count in Code's checks: the small model reads, code adds.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>Compile-Once asks of every request: a program, a search or a model? The cheapest capable answer is often no model at all. When a class follows rules from known data, the router's lowest lane should be a tested capsule with no model calls, and the models only get what's left.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Trust belongs to a version there, and routes should too. A route earned by one model version doesn't pass to its replacement: the new version re-runs the eval and starts with a canary. Escalation rates per route are evidence for the track record.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">The route table is yours. The plumbing can come from anywhere.</h2><p>Features and names change often, and some are in preview. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>Gateways</h3><p>LiteLLM, an open-source proxy with routing across deployments, retries, fallbacks and budgets. OpenRouter, where the response's model field names the model that answered and the Auto Router picks one per request.</p></div>
+    <div><h3>Cloud routers</h3><p>Amazon Bedrock Intelligent Prompt Routing: two models in one family, a fallback model and a response-quality threshold. Microsoft Foundry's model router, with Balanced, Quality and Cost modes across models from several providers.</p></div>
+    <div><h3>Evals</h3><p>promptfoo, an open-source CLI that runs the same test cases across models side by side and fits in CI. Inspect, the open-source evaluation framework from the UK AI Security Institute, with built-in support for many model providers.</p></div>
+    <div><h3>Routing inside the agent</h3><p>A LangGraph conditional edge that reads the task class and calls the right model node, or a plain function in front of any agent SDK. The route table can be a small versioned file.</p></div>
+    <div><h3>Model tiers from every vendor</h3><p>OpenAI, Anthropic Claude (Haiku, Sonnet, Opus), Google Gemini (Flash, Pro), models on AWS Bedrock or Azure, and open models you host with vLLM or Ollama. The router doesn't care whose model is in which lane.</p></div>
+    <div><h3>Your own code</h3><p>The class labels, the bars, the checks, the escalation rule and the log. Small, tested code beside the agent. The cheapest part to build and the one that decides whether the rest works.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from <a href="https://muthu4all.github.io/writing/a-day23-model-router/">Day 23 of my Architecture of the Day series</a>, on an agent that sent every job, easy or hard, to the most expensive model, and the router that fixes it.</p></div>
+  <ol class="sources">
+    <li>L. Chen, M. Zaharia and J. Zou, <a href="https://arxiv.org/abs/2305.05176" target="_blank" rel="noopener">FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance</a>, arXiv 2305.05176, 2023.</li>
+    <li>I. Ong et al., <a href="https://arxiv.org/abs/2406.18665" target="_blank" rel="noopener">RouteLLM: Learning to Route LLMs with Preference Data</a>, arXiv 2406.18665, 2024.</li>
+    <li>L. Chen, M. Zaharia and J. Zou, <a href="https://arxiv.org/abs/2307.09009" target="_blank" rel="noopener">How is ChatGPT's behavior changing over time?</a>, arXiv 2307.09009, 2023.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Model deprecations</a> (at least 60 days' notice before a public model retires).</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">Deprecations</a> (gpt-4.5-preview: announced April 14, 2025, shut down July 14, 2025).</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html" target="_blank" rel="noopener">Understanding intelligent prompt routing in Amazon Bedrock</a> (fallback model, response quality difference, considerations and limitations).</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/ai-foundry/openai/concepts/model-router" target="_blank" rel="noopener">What is model router in Microsoft Foundry?</a> (routing modes, the model field, routing fee).</li>
+    <li>OpenRouter, <a href="https://openrouter.ai/docs/guides/routing/auto-model-selection" target="_blank" rel="noopener">Auto Router</a> and <a href="https://openrouter.ai/docs/guides/routing/model-fallbacks" target="_blank" rel="noopener">Model fallbacks</a>.</li>
+    <li>LiteLLM, <a href="https://docs.litellm.ai/docs/proxy/reliability" target="_blank" rel="noopener">Fallbacks, retries and timeouts (proxy)</a>.</li>
+    <li>promptfoo, <a href="https://www.promptfoo.dev/docs/intro/" target="_blank" rel="noopener">Introduction</a>.</li>
+    <li>UK AI Security Institute, <a href="https://inspect.aisi.org.uk/" target="_blank" rel="noopener">Inspect</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Which model reads your agent's easiest task?</h3><p>Send me one day of your agent's calls. I'll help you sort them into task classes, sketch the first eval sets and see which lanes each class has earned.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-cheapest-capable-router.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>
