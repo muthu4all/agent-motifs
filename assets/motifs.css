@@ -318,3 +318,8 @@ footer.site b{color:var(--ink);font-weight:600}
 /* tinted rows keep ink text; the tint carries the meaning */
 table.t tr.bad,.att.bad,.verdict.bad,.verdict.good,.verdict.flag{color:var(--ink);font-weight:400}
 .verdict b{font-weight:650}
+
+/* Star on GitHub (nav) */
+.nav a.star{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--ink);border:1.5px solid var(--rule);border-radius:999px;padding:5px 12px;white-space:nowrap;line-height:1.2}
+.nav a.star svg{width:14px;height:14px;color:var(--amber);flex:none}
+.nav a.star:hover{border-color:var(--amber)}
