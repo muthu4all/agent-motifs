@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://muthu4all.github.io/agent-motifs/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/count-in-code/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/once-only-key/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/budget-fuse/</loc><lastmod>2026-12-07</lastmod></url>
@@ -15,4 +15,11 @@
   <url><loc>https://muthu4all.github.io/agent-motifs/context-pack/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/plan-checkpoint/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/fallback-ladder/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/pressure-valve/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/staggered-return/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/hedged-step/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/express-lane/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/fair-share/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/bounded-fan-out/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/system-words/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

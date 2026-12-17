@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fair Share · Agent Motif M19</title>
+<meta name="description" content="Agent Motif M19, Fair Share: every tenant, team or agent fleet gets its own share of the shared limits, with a small burst, and idle capacity is lent to whoever has work, so one tenant's surge is throttled at its own quota and never becomes everybody's outage. A seeded simulation of 300 customers on one model rate limit when one of them starts a huge job.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/fair-share/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Fair Share · a shared limit needs shares">
+<meta property="og:description" content="Agent Motif M19. Watch one customer's new agent take the whole shared rate limit, then switch on a share per customer. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/fair-share/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/fair-share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Fair Share · a shared limit needs shares">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fair Share · a shared limit needs shares">
+<meta name="twitter:description" content="Agent Motif M19. Watch one customer's new agent take the whole shared rate limit, then switch on a share per customer. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/fair-share.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+#fs-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#fs-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#fs-story p{margin:0 0 6px}
+#fs-log td,#fs-shares td{font-size:.98rem}
+#fs-log td b{font-weight:620}
+#sim-fs .ctl output{white-space:nowrap}
+.fs-amber{color:var(--amber-ink);font-weight:600}
+#simulation .simgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-fs .seg{width:100%}#sim-fs .seg button{flex:1;padding:9px 8px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M19 · Keep it flowing</div>
+    <h1>Fair Share</h1>
+    <p class="def">Every customer, team or agent fleet gets <strong>its own share of the shared limits</strong>, with a little burst. Idle capacity is lent to whoever has work, hot keys are spotted and spread, and one tenant's surge is throttled at its own quota instead of becoming everybody's outage.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it flowing</span>
+      <span><b>Answers</b> one customer's surge, everyone's errors</span>
+      <span><b>The word</b> hot partition</span>
+      <span><b>From</b> Architecture of the Day, Day 7</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Fair Share glyph"><defs><marker id="g19-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g19-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g19-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g19-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="8" width="34" height="14" rx="4" class="n-src"/>
+<rect x="6" y="28" width="34" height="14" rx="4" class="n-src"/>
+<rect x="6" y="50" width="48" height="36" rx="7" class="n-ai"/>
+<line x1="40" y1="15" x2="68" y2="30" class="e"/>
+<line x1="40" y1="35" x2="68" y2="42" class="e"/>
+<line x1="54" y1="66" x2="68" y2="60" class="e-ai flow"/>
+<rect x="70" y="12" width="50" height="72" rx="8" class="n-guard"/>
+<rect x="78" y="44" width="9" height="32" rx="2" class="f-g"/>
+<rect x="91" y="54" width="9" height="22" rx="2" class="f-g"/>
+<rect x="104" y="30" width="9" height="46" rx="2" class="f-ai blink"/>
+<line x1="120" y1="48" x2="136" y2="48" class="e-g flow" marker-end="url(#g19-g)"/>
+<rect x="140" y="28" width="24" height="40" rx="5" class="n-sys"/>
+<path d="M70 80 C 62 92, 40 92, 34 88" class="e-bad e-dash"/></svg><span>M19 glyph: many callers, one gateway with a bucket each, one shared system behind it</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Monday, 8:15 AM. One customer turns on a new agent. 299 others get errors.</h2></div>
+  <div class="prose">
+    <p>A software company in Austin sells an AI support product to 300 business customers: a freight forwarder in Rotterdam, a clinic chain in Sydney, an online bookshop in Nairobi, a bank's card desk in Toronto. Every customer's support agents run on the same model provider account, and they all read and write tickets through the same ticketing API. One rate limit for the model, one for the API, shared by everyone.</p>
+    <p>On Monday morning the largest customer switches on something new: an agent that re-triages its whole three-year ticket history, 120,000 tickets, so its reports finally make sense. It's a good idea. The agent is fast, and it does exactly what it was built to do. Within minutes it's sending twice as many calls as the whole company's limit allows.</p>
+    <p>The provider doesn't know or care which of the company's customers a call belongs to. It sees one account going over its limit, and it answers with 429: too many requests. Those errors land everywhere. The bookshop's agent can't answer "where's my order?". The clinic's agent times out on a rescheduling. Nearly three hundred support desks, on five continents, decide the product is broken. The big customer did nothing wrong. (Illustrative scene. The companies are composites, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">A shared limit with no shares is a race, and the biggest customer always wins it.</p>
+  <div class="prose">
+    <p>Systems people have two names for this. In a sharded database it's a <em>hot partition</em>: one key gets far more traffic than the rest and hits its limit while the others sit idle. In multi-tenant software it's the <em>noisy neighbor</em>, and Microsoft's guidance on it makes a point worth keeping: the tenant causing the trouble usually doesn't intend to, and often doesn't know.</p>
+    <p>AI agents make it more likely. A person can only click so fast. An agent with a backlog will use every call it's allowed, and the limits it draws on are set per account, not per your customer: Anthropic sets rate limits at the organization level, OpenAI at the organization and project level. If you run many customers through one account, dividing that limit fairly is your job. The Google SRE book states the goal plainly: in an overload, only the customers going over their share should see errors, while the rest stay unaffected.</p>
+    <p>This isn't the <a href="../budget-fuse/">Budget Fuse (M3)</a>. A fuse is a ceiling on spend that trips and stays tripped until a person resets it. Fair Share never trips. It divides a limit among many, minute by minute, and lends out whatever is idle.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">A bucket per customer in front of every shared limit. Spare capacity goes to whoever has work.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 440" role="img" aria-labelledby="fw-t"><title id="fw-t">Fair Share circuit: every customer's AI agents, and the big customer's new re-triage agent, call through a gateway written in code that keeps a bucket per customer, sized by plan, with a burst from saved tokens. Idle capacity is lent to whoever has work, and hot keys are spotted and split or cached. Behind it sit the shared limits: the model provider's single rate limit for the company and the ticketing API's own limit. When the big customer goes over its share and nothing is spare, it gets a 429 at its own quota and its job retries later.</title><defs><marker id="fw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="fw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="fw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="fw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="20" y="24" width="236" height="66" rx="12" class="n-ai"/><text x="138.0" y="54" text-anchor="middle" class="ta" font-size="18" font-weight="650">Customer A's agents</text><text x="138.0" y="75" text-anchor="middle" class="t2" font-size="15">Business plan</text><path d="M258,57 C 290,57 296,156 326,156" class="e-ai" marker-end="url(#fw-a)"/><rect x="20" y="112" width="236" height="66" rx="12" class="n-ai"/><text x="138.0" y="142" text-anchor="middle" class="ta" font-size="18" font-weight="650">Customer B's agents</text><text x="138.0" y="163" text-anchor="middle" class="t2" font-size="15">Starter plan</text><path d="M258,145 C 290,145 296,178 326,178" class="e-ai" marker-end="url(#fw-a)"/><rect x="20" y="200" width="236" height="66" rx="12" class="n-ai"/><text x="138.0" y="230" text-anchor="middle" class="ta" font-size="18" font-weight="650">…297 more customers</text><text x="138.0" y="251" text-anchor="middle" class="t2" font-size="15">each with a plan</text><path d="M258,233 C 290,233 296,200 326,200" class="e-ai" marker-end="url(#fw-a)"/><rect x="20" y="300" width="236" height="98" rx="12" class="n-ai"/><text x="138.0" y="337" text-anchor="middle" class="ta" font-size="19" font-weight="650">The big customer</text><text x="138.0" y="358" text-anchor="middle" class="t2" font-size="15">a new agent re-triaging</text><text x="138.0" y="379" text-anchor="middle" class="t2" font-size="15">three years of tickets</text><path d="M258,330 C 292,330 296,290 326,290" class="e-ai" marker-end="url(#fw-a)"/><rect x="330" y="96" width="300" height="250" rx="14" class="n-guard"/><text x="480" y="130" text-anchor="middle" class="tt" font-size="20" font-weight="650">Fair Share (gateway, code)</text><text x="480" y="156" text-anchor="middle" class="t2" font-size="15" font-weight="500">a bucket per customer, sized by plan</text><rect x="372" y="196" width="36" height="104" rx="5" class="n-src"/><rect x="376" y="240" width="28" height="56" rx="3" class="f-g"/><rect x="430" y="196" width="36" height="104" rx="5" class="n-src"/><rect x="434" y="258" width="28" height="38" rx="3" class="f-g"/><rect x="488" y="196" width="36" height="104" rx="5" class="n-src"/><rect x="492" y="232" width="28" height="64" rx="3" class="f-g"/><rect x="546" y="196" width="36" height="104" rx="5" class="n-src"/><rect x="550" y="204" width="28" height="92" rx="3" class="f-ai"/><text x="480" y="328" text-anchor="middle" class="t2" font-size="15" font-weight="500">burst from saved tokens</text><text x="480" y="82" text-anchor="middle" class="tt" font-size="16" font-weight="600">idle capacity lent to whoever has work</text><text x="480" y="372" text-anchor="middle" class="tt" font-size="16" font-weight="600">hot keys spotted: split or cached</text><path d="M328,336 C 300,346 292,372 262,374" class="e-bad e-dash" marker-end="url(#fw-r)"/><text x="300" y="426" text-anchor="middle" class="tr" font-size="15" font-weight="600">429 at its own quota; its job retries later</text><path d="M632,180 C 700,180 720,120 806,120" class="e-g" marker-end="url(#fw-g)"/><path d="M632,260 C 700,260 720,320 806,320" class="e-g" marker-end="url(#fw-g)"/><rect x="810" y="66" width="270" height="108" rx="12" class="n-sys"/><text x="945.0" y="108" text-anchor="middle" class="t" font-size="20" font-weight="650">Model provider</text><text x="945.0" y="129" text-anchor="middle" class="t2" font-size="15">one rate limit for</text><text x="945.0" y="150" text-anchor="middle" class="t2" font-size="15">the whole company</text><rect x="810" y="266" width="270" height="108" rx="12" class="n-sys"/><text x="945.0" y="308" text-anchor="middle" class="t" font-size="20" font-weight="650">Ticketing API</text><text x="945.0" y="329" text-anchor="middle" class="t2" font-size="15">an older system with</text><text x="945.0" y="350" text-anchor="middle" class="t2" font-size="15">its own limit</text><text x="945" y="412" text-anchor="middle" class="tt" font-size="16" font-weight="600">each customer's share of every limit</text></svg><svg class="tall" viewBox="0 0 410 736" role="img" aria-labelledby="ft-t"><title id="ft-t">Fair Share circuit, top to bottom: every customer's agents, including the big customer's re-triage agent, call through a gateway that keeps a bucket per customer, sized by plan, with burst, lends idle capacity and splits or caches hot keys, before the model provider's and the ticketing API's shared limits. The big customer's overflow gets a 429 at its own quota.</title><defs><marker id="ft-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ft-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ft-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ft-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="10" y="10" width="186" height="70" rx="12" class="n-ai"/><text x="103.0" y="42" text-anchor="middle" class="ta" font-size="19" font-weight="650">Customer A</text><text x="103.0" y="63" text-anchor="middle" class="t2" font-size="15">agents · Business</text><rect x="214" y="10" width="186" height="70" rx="12" class="n-ai"/><text x="307.0" y="42" text-anchor="middle" class="ta" font-size="19" font-weight="650">Customer B</text><text x="307.0" y="63" text-anchor="middle" class="t2" font-size="15">agents · Starter</text><rect x="10" y="96" width="186" height="70" rx="12" class="n-ai"/><text x="103.0" y="128" text-anchor="middle" class="ta" font-size="19" font-weight="650">…297 more</text><text x="103.0" y="149" text-anchor="middle" class="t2" font-size="15">each with a plan</text><rect x="214" y="96" width="186" height="70" rx="12" class="n-ai"/><text x="307.0" y="128" text-anchor="middle" class="ta" font-size="19" font-weight="650">Big customer</text><text x="307.0" y="149" text-anchor="middle" class="t2" font-size="15">re-triage agent</text><line x1="200" y1="168" x2="200" y2="206" class="e-ai" marker-end="url(#ft-a)"/><rect x="20" y="210" width="370" height="290" rx="14" class="n-guard"/><text x="205" y="246" text-anchor="middle" class="tt" font-size="22" font-weight="650">Fair Share (gateway)</text><text x="205" y="274" text-anchor="middle" class="t2" font-size="17" font-weight="500">a bucket per customer,</text><text x="205" y="296" text-anchor="middle" class="t2" font-size="17" font-weight="500">sized by plan, with burst</text><rect x="86" y="320" width="40" height="104" rx="5" class="n-src"/><rect x="90" y="364" width="32" height="56" rx="3" class="f-g"/><rect x="150" y="320" width="40" height="104" rx="5" class="n-src"/><rect x="154" y="382" width="32" height="38" rx="3" class="f-g"/><rect x="214" y="320" width="40" height="104" rx="5" class="n-src"/><rect x="218" y="356" width="32" height="64" rx="3" class="f-g"/><rect x="278" y="320" width="40" height="104" rx="5" class="n-src"/><rect x="282" y="328" width="32" height="92" rx="3" class="f-ai"/><text x="205" y="452" text-anchor="middle" class="tt" font-size="17" font-weight="600">idle capacity lent out</text><text x="205" y="476" text-anchor="middle" class="tt" font-size="17" font-weight="600">hot keys split or cached</text><path d="M392,262 C 408,240 408,196 384,172" class="e-bad e-dash" marker-end="url(#ft-r)"/><line x1="200" y1="502" x2="200" y2="540" class="e-g" marker-end="url(#ft-g)"/><rect x="10" y="544" width="186" height="96" rx="12" class="n-sys"/><text x="103.0" y="589" text-anchor="middle" class="t" font-size="20" font-weight="650">Model</text><text x="103.0" y="611" text-anchor="middle" class="t2" font-size="16">provider limit</text><rect x="214" y="544" width="186" height="96" rx="12" class="n-sys"/><text x="307.0" y="589" text-anchor="middle" class="t" font-size="20" font-weight="650">Ticketing</text><text x="307.0" y="611" text-anchor="middle" class="t2" font-size="16">API limit</text><text x="205" y="674" text-anchor="middle" class="tr" font-size="18" font-weight="600">Red: the big customer's</text><text x="205" y="698" text-anchor="middle" class="tr" font-size="18" font-weight="600">overflow gets 429 at</text><text x="205" y="722" text-anchor="middle" class="tr" font-size="18" font-weight="600">its own quota.</text></svg>
+    <figcaption><b>Fig. 2</b>Every call from every customer's agents carries the customer's key and goes through a gateway written in code. The gateway keeps a token bucket per customer, filled at a rate set by its plan and deep enough for a short burst. When others are quiet, a customer with more work borrows their idle capacity and gives it back the moment they need it. When nothing is spare, the customer over its share gets a 429 at its own quota, and its job retries later. Hot keys, one customer or one record taking most of the traffic, get their own bucket, a cache or a split. The same shares sit in front of the model provider's limit and the older ticketing API's limit.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run the Monday morning</h2><p>300 customers on one shared limit of 3,000 model calls a minute, 8:00 to 11:00 AM. Each customer's agents call in proportion to its plan, with a morning curve and the odd rush of its own. At 8:15 the big customer's new agent starts on 120,000 old tickets, one call each. Run it first come, first served, then with Fair Share. Change how hard the job pushes, and whether idle capacity is lent. Seeded, so you see the same morning I do. All numbers are illustrative.</p></div>
+  <div class="sim" id="sim-fs">
+    <div class="bar">
+      <div class="ctl"><span>The shared limit</span><div class="seg" data-ctl="mode" role="group" aria-label="How the shared limit is divided"><button type="button" class="off" data-v="off" aria-pressed="true">First come, first served</button><button type="button" data-v="on" aria-pressed="false">Fair Share</button></div></div>
+      <label class="ctl"><span>The big job pushes: <output data-out="push">2× · 6,000/min</output></span><input type="range" data-ctl="push" min="1" max="4" step="0.5" value="2"></label>
+      <div class="ctl"><span>Lend idle capacity</span><div class="seg" data-ctl="lend" role="group" aria-label="Whether idle capacity is lent"><button type="button" data-v="yes" aria-pressed="true">Yes</button><button type="button" class="off" data-v="no" aria-pressed="false">No, strict</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A grid of 299 customer tiles that turn red when their agents get 429 errors, a box showing the big customer's re-triage job and its progress, and a chart of calls per minute from 8:00 to 11:00 against the shared limit of 3,000, split between the other customers and the big customer, with demand over the limit and idle capacity marked. The counters, the shares table and the gateway log below give the same information."></canvas></div>
+    <div class="counters" style="--n:5" aria-live="polite">
+      <div class="counter bad"><div class="v" data-c="hit">0</div><div class="l">Other customers hit by 429s (of 299)</div></div>
+      <div class="counter bad"><div class="v" data-c="rej">0</div><div class="l">Their calls rejected</div></div>
+      <div class="counter"><div class="v" data-c="big">0%</div><div class="l">The big customer's peak share of the limit</div></div>
+      <div class="counter"><div class="v" data-c="idle">0</div><div class="l">Capacity left idle while work waited (calls)</div></div>
+      <div class="counter guard"><div class="v" data-c="fin">not started</div><div class="l">The big job finished</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, the customers, the plans and the limit are made up to show the shape. Shares are weighted by plan (Starter 1, Business 3, Enterprise 8) and each bucket holds four minutes of share. A rejected call from another customer's agent is retried once a minute later; rejected again, that action fails. The ticketing API behind the agents has the same shape and isn't drawn separately.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The shares, as declared</h3>
+      <p class="sub">Each customer's guaranteed calls a minute and its burst. First come, first served has no shares at all.</p>
+      <div class="scroll-x"><table class="t" id="fs-shares"><thead><tr><th>Plan</th><th class="n hide-sm">Customers</th><th class="n">Share each</th><th class="n hide-sm">Burst</th><th>This run</th></tr></thead><tbody></tbody></table></div>
+      <div id="fs-story"></div>
+    </div>
+    <div class="panel">
+      <h3>The gateway log, latest first</h3>
+      <p class="sub">Red rows are customers who got errors. Teal rows are the gateway doing its job.</p>
+      <div class="scroll-x"><table class="t" id="fs-log"><thead><tr><th>Time</th><th>Who, and what happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try both settings first. Then switch lending off, and push the big job to 4× the limit.</p>
+    <div class="scroll-x"><table class="t runs" id="fs-runs"><thead><tr><th>The shared limit</th><th class="n hide-sm">Push</th><th class="n">Customers hit</th><th class="n">Their calls rejected</th><th class="n hide-sm">Idle while waiting</th><th class="n">Big job done</th></tr></thead><tbody><tr class="empty"><td colspan="6" class="note">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: first come, first served, the grid goes red within a minute of 8:15. Every customer loses the same fraction of its calls, because the limit goes to whoever asks fastest, and the big job asks fastest. By 11:00 all 299 other customers have had calls rejected, 128,639 calls in all, and 50,641 of their actions failed even after a retry. At its peak the big customer took 78% of the limit. With Fair Share and lending, nobody else notices. The big customer still gets every call the others aren't using, and its job finishes at 10:09 instead of 9:19. That's the honest cost: the big job is slower, because it no longer takes what others need. Switch lending off and you see the opposite mistake. Nobody's hurt by the big job, but capacity sits idle while it waits, 190,122 calls of capacity go unused, 69 customers whose own morning ran over their share hit their strict caps, and the job would run until Thursday.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Eight steps</h2></div>
+  <ol class="steps">
+    <li><b>List every shared limit the agents draw on.</b> The model provider's requests and tokens per minute, the ticketing API, the old database behind it, a partner's API. Write down who shares each one. Usually it's everyone.</li>
+    <li><b>Pick the key.</b> A customer, a team, an agent fleet, or one long-running job. Every call carries it, usually as a virtual key per customer at the gateway, so the gateway can count per key instead of per account.</li>
+    <li><b>Give each key a share, weighted.</b> By plan, by contract, or by how much the work matters. This is a business decision, made on a calm day, and it's the part people argue about.</li>
+    <li><b>Put a token bucket on each key.</b> It fills at the key's share and holds a few minutes of it, so a customer's own short rush is served from what it saved. Count tokens, not only requests: one agent call can be a hundred times another.</li>
+    <li><b>Lend what's idle.</b> When some customers are quiet, give their unused capacity to whoever still has work, weighted by share, and take it back the moment the owner needs it. That keeps the limit busy without letting a borrower crowd out an owner.</li>
+    <li><b>Throttle at the key's own quota.</b> When nothing is spare, only the key over its share gets the 429, with a retry-after. Interactive agents fail fast and say so. Batch jobs back off, queue and carry on.</li>
+    <li><b>Watch for hot keys.</b> One customer or one record taking most of the traffic gets its own bucket, a cache for repeated reads, or a split, such as a separate lane for its backfill. Send big backfills to a provider's batch lane where one exists.</li>
+    <li><b>Show every customer its own meter.</b> Its share, its burst, what it borrowed and what it was refused. A customer who can see its meter can plan a big job for Saturday, or buy more capacity, instead of filing a ticket.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when many callers share one limit you don't control</h2>
+  </div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Many customers, teams or agents share one model account, one API key or one older system with a fixed limit.</li>
+      <li>Some callers are people waiting in real time, and others are agents with a backlog that will take every call you allow.</li>
+      <li>One caller can be far bigger than the rest, or can start a big job without telling anyone.</li>
+      <li>You sell plans, and the plan should mean something on a busy Monday.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>There's one caller, or every caller has its own dedicated limit already. Then it's a <a href="../budget-fuse/">Budget Fuse</a> or a plain rate limit.</li>
+      <li>The limit is never close. Watch the meter instead, and add shares when the first customer's peak crosses half the limit.</li>
+      <li>The real problem is one slow kind of work blocking quick ones. That's <a href="../express-lane/">Express Lane (M18)</a>.</li>
+      <li>The shared system is already overloaded for everyone. Shares divide a limit fairly; they don't make it bigger. Slow the intake first with <a href="../pressure-valve/">Pressure Valve (M15)</a>.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>The big job gets slower</h3><p>That's the point, and it's still a cost. In the simulation the re-triage finishes 50 minutes later than when it took whatever it wanted. Tell the big customer before Monday, give the job a batch lane or a weekend window, or sell it more capacity. A share is a promise to everyone else, not a punishment.</p></div>
+    <div><h3>Strict shares waste capacity</h3><p>Quotas with no lending protect everyone and leave the limit half idle while work waits. Lending fixes that, but borrowed capacity has to come back fast. If an owner's rush meets a borrower's half-finished calls, someone waits a moment. Amazon's write-up on fairness in multi-tenant systems describes the same trade: let a busy client use unused capacity, and let other clients take it back when they need it.</p></div>
+    <div><h3>An agent's call has no fixed size</h3><p>A request limit treats a 200-token call and a 200,000-token call the same. Count tokens too. Since you only know the true size after the call, admit on an estimate and settle on the actual afterward, which is the approach a 2026 AWS article on agent fairness argues for.</p></div>
+    <div><h3>Counting across many gateways is hard</h3><p>A gateway in three regions keeps three counters unless they share state. Azure API Management, for example, enforces its rate-limit counters separately in each regional gateway. A central rate-limit service fixes that and adds a hop. Many teams run both: a local bucket that absorbs bursts and a global one that keeps the totals honest.</p></div>
+    <div><h3>Some limits aren't yours to divide</h3><p>Providers enforce their own rules on top of yours. Anthropic adds ramp limits, so a sharp jump in usage can get 429s even under the rate limit. On Google's Vertex AI, pay-as-you-go traffic runs on a shared pool whose availability can change quickly. Start big jobs slowly, and keep a margin under the published numbers.</p></div>
+    <div><h3>Weights are politics</h3><p>Who gets more: the customer who pays most, the one with patients waiting, or your own internal agents? Write the weights down, show customers their share, and review them when the plans change. A share nobody can see feels like a bug.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>The word: hot partition</h3><p>In a sharded store, a hot partition is one partition, or one key, that gets far more traffic than the rest and hits its own limit while the others idle. DynamoDB's adaptive capacity moves throughput toward hot partitions and can isolate a single hot item. Fair Share is the same idea one level up: the hot key is a customer. See all twelve words on <a href="../system-words/">System words for AI agents</a>.</p></div>
+    <div><h3>Variant: a lane per kind of work</h3><p>Give interactive agents and backfill jobs separate shares even inside one customer, so a customer's own re-triage can't starve its own support desk. It's the same motif with a finer key.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a></h3><p>The fuse caps what one agent may spend and stays tripped until a person looks. Fair Share divides a shared limit, live, among many. Use both: a share for the minute, a fuse for the night.</p></div>
+    <div><h3>Related: <a href="../pressure-valve/">Pressure Valve (M15)</a> and <a href="../express-lane/">Express Lane (M18)</a></h3><p>The valve slows intake when the system behind is full; Fair Share decides whose calls get through when it is. Express Lane keeps short work from waiting behind long work; Fair Share keeps one caller from waiting behind another.</p></div>
+    <div><h3>Related: <a href="../cheapest-capable-router/">Cheapest-Capable Router (M7)</a></h3><p>Every model has its own limit. Routing a backfill to a smaller model that passed its eval moves it off the shared limit the support desks need.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Capsules make no model calls at run time, so routine work never draws on the shared limit, and only the new work needs shares. In Proven Autonomy, an agent's envelope includes its share: a new agent like the re-triage one starts small and earns more capacity on its record.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Per-key limits are easy to find. The shares and the lending are yours.</h2><p>Features and names change often, and some are in preview or need a paid tier. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>AI gateways</h3><p>LiteLLM's proxy: virtual keys and teams, each with its own tokens-per-minute and requests-per-minute limits. Kong's AI Rate Limiting Advanced plugin: limits per consumer on tokens or on cost.</p></div>
+    <div><h3>Cloud API gateways</h3><p>Azure API Management's llm-token-limit policy, a tokens-per-minute limit per counter key such as a subscription. Apigee's Quota and SpikeArrest policies per developer app. Amazon API Gateway usage plans, a token bucket per API key (best-effort, and not meant as a cost control).</p></div>
+    <div><h3>Proxies</h3><p>Envoy's local rate limit, a token bucket in each proxy, plus its global rate limiting through an external service, such as the open-source reference service backed by Redis.</p></div>
+    <div><h3>On the provider side</h3><p>Anthropic workspaces with their own rate limits, below the organization's. OpenAI projects. Azure OpenAI deployments, each assigned its own tokens per minute. Vertex AI Provisioned Throughput for capacity reserved to a project.</p></div>
+    <div><h3>Batch lanes</h3><p>Anthropic's Message Batches API and OpenAI's Batch API have their own limits, separate from live traffic. A three-year backfill belongs there, not in the lane the support desks use.</p></div>
+    <div><h3>Your own</h3><p>A token bucket per key in Redis, a few lines of code, with the weights in a table someone owns. Plus a per-customer meter on the dashboard you already have.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 7 of my Architecture of the Day series, on the AI gateway, which is where per-customer shares live: <a href="https://muthu4all.github.io/writing/a-day07-ai-gateway/">One AI Agent. One Bad Loop.</a></p></div>
+  <ol class="sources">
+    <li>D. Yanacek, <a href="https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems" target="_blank" rel="noopener">Fairness in multi-tenant systems</a>, Amazon Builders' Library (2020).</li>
+    <li>D. Roberts, <a href="https://builder.aws.com/content/3HB21wIwHVIVH3c9BkcRGVC3sXR/fairness-with-agents-admit-on-a-forecast-reconcile-on-actual" target="_blank" rel="noopener">SAS02 Fairness: Admit on a forecast, reconcile on actuals</a>, AWS Builder Center (July 2026).</li>
+    <li>Google, <a href="https://sre.google/sre-book/handling-overload/" target="_blank" rel="noopener">Handling Overload</a>, in <i>Site Reliability Engineering</i>.</li>
+    <li>Microsoft, <a href="https://learn.microsoft.com/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor" target="_blank" rel="noopener">Noisy Neighbor antipattern</a>, Azure Architecture Center.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html" target="_blank" rel="noopener">DynamoDB burst and adaptive capacity</a>.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/api/rate-limits" target="_blank" rel="noopener">Rate limits</a> (organization limits, workspace limits, token bucket, ramp limits, Message Batches).</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/rate-limits" target="_blank" rel="noopener">Rate limits</a> (organization and project).</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/foundry/openai/quotas-limits" target="_blank" rel="noopener">Azure OpenAI quotas and limits</a> and <a href="https://learn.microsoft.com/azure/ai-foundry/openai/how-to/quota" target="_blank" rel="noopener">Manage Azure OpenAI quota</a>.</li>
+    <li>Google Cloud, <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/dynamic-shared-quota" target="_blank" rel="noopener">Dynamic shared quota</a> and <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/resources/provisioned-throughput" target="_blank" rel="noopener">Provisioned Throughput</a>, Vertex AI.</li>
+    <li>LiteLLM, <a href="https://docs.litellm.ai/docs/proxy/users" target="_blank" rel="noopener">Budgets and rate limits</a> and <a href="https://docs.litellm.ai/docs/proxy/virtual_keys" target="_blank" rel="noopener">Virtual keys</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/api-management/llm-token-limit-policy" target="_blank" rel="noopener">Limit large language model API token usage (llm-token-limit)</a>.</li>
+    <li>Kong, <a href="https://developer.konghq.com/plugins/ai-rate-limiting-advanced/" target="_blank" rel="noopener">AI Rate Limiting Advanced</a>.</li>
+    <li>Envoy, <a href="https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/local_rate_limit_filter" target="_blank" rel="noopener">Local rate limit</a> and <a href="https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting" target="_blank" rel="noopener">Global rate limiting</a>.</li>
+    <li>Google Cloud, <a href="https://docs.cloud.google.com/apigee/docs/api-platform/develop/comparing-quota-and-spike-arrest-policies" target="_blank" rel="noopener">Comparing rate-limiting policies</a>, Apigee; AWS, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html" target="_blank" rel="noopener">Throttle requests to your REST APIs</a>, Amazon API Gateway.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>If your biggest customer started a backfill on Monday, who would get the errors?</h3><p>Send me how your agents share their model and API limits today. I'll help you draft the shares: the key, the weights, the burst, and what gets lent.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-fair-share.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

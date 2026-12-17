@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hedged Step · Agent Motif M17</title>
+<meta name="description" content="Agent Motif M17, Hedged Step: in a chain of model and tool calls, every step gets a deadline from one time budget, independent steps run in parallel, a read-only step that runs past its usual p95 gets a second copy and the first answer wins, and when the budget is nearly spent the agent answers with what it has and says so. A seeded simulation of 500 bank callers.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/hedged-step/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Hedged Step · the slowest call sets the time">
+<meta property="og:description" content="Agent Motif M17. Watch eight calls in a row push callers past a 10-second promise while the average looks fine, then switch on deadlines and hedging. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/hedged-step/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/hedged-step.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Hedged Step · the slowest call sets the time">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hedged Step · the slowest call sets the time">
+<meta name="twitter:description" content="Agent Motif M17. Watch eight calls in a row push callers past a 10-second promise while the average looks fine, then switch on deadlines and hedging. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/hedged-step.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.hs-faint{color:var(--faint)}
+.hs-t{color:var(--teal);font-weight:620}
+.hs-kind{display:inline-block;font:600 .78rem/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px;border-radius:6px;margin-left:4px;vertical-align:1px}
+td.hs-ai{color:var(--amber-ink);font-weight:600}
+.hs-kind.w{background:var(--red-soft);color:var(--red)}
+#hs-chain tr.hs-write td{border-top:1px dashed var(--rule-2)}
+#hs-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#hs-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#hs-story .verdict + .verdict{margin-top:8px}
+#hs-log td,#hs-chain td{font-size:.98rem}
+#sim-hs .counter .l{font-size:.9rem}
+#simulation .simgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-hs .seg{width:100%}#sim-hs .seg button{flex:1;padding:9px 6px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M17 · Keep it flowing</div>
+    <h1>Hedged Step</h1>
+    <p class="def">In a chain of model and tool calls, every step gets a <strong>deadline from one time budget</strong>. Independent steps run at once, a read that runs past its usual time gets a second copy and the first answer wins, and when the budget is nearly spent the agent answers with what it has and says so.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it flowing</span>
+      <span><b>Answers</b> tail latency</span>
+      <span><b>From</b> Architecture of the Day, Day 36</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Hedged Step glyph"><defs><marker id="g17-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g17-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g17-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g17-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="8" y="16" width="30" height="16" rx="4" class="n-ai"/>
+<rect x="44" y="16" width="30" height="16" rx="4" class="n-sys"/>
+<rect x="80" y="16" width="82" height="16" rx="4" style="fill:var(--red-soft);stroke:var(--red)" class="blink"/>
+<line x1="96" y1="33" x2="96" y2="44" class="e-g"/>
+<rect x="96" y="44" width="32" height="12" rx="4" class="n-guard"/>
+<line x1="130" y1="50" x2="142" y2="62" class="e-g flow" marker-end="url(#g17-g)"/>
+<line x1="8" y1="76" x2="162" y2="76" class="e"/>
+<line x1="150" y1="64" x2="150" y2="88" class="e-g e-dash"/>
+<circle cx="140" cy="76" r="5" class="f-g pulse"/></svg><span>M17 glyph: one slow step in a chain gets a second copy, and the answer lands before the deadline</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Monday, 9:40 AM. The dashboard says 6.8 seconds. The caller on line 4 has heard nothing for 17.</h2></div>
+  <div class="prose">
+    <p>A mid-size bank in Toronto puts an AI assistant on its phone line. A customer calls from Calgary: why was my card declined? Behind the friendly voice, one answer is a chain of about eight calls. Understand the question. Look up the account. Read the recent transactions. Check the fraud flag. Find the policy. Draft the answer. Check the draft. Start speaking.</p>
+    <p>Most of those calls take a fraction of a second. Now and then one of them takes ten times longer: a busy replica, a queue at the model provider, a slow page in the core banking system. Nothing fails. It's just slow, once in a while, for one step.</p>
+    <p>The weekly report shows an average answer of 6.8 seconds against a 10-second promise, so the tile is green. Meanwhile about one caller in seven sits in silence past 10 seconds, and one in twenty past 15. On a phone, fifteen seconds of silence is a long time. Some of them hang up and call again, which adds load to the very systems that were slow. Put the same assistant in a bank in Johannesburg, Singapore or Frankfurt and you'd see the same curve. (Illustrative scene. The bank is a composite, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">Your average is a lie your slowest step tells politely.</p>
+  <div class="prose">
+    <p>None of this is new. In 2013 Jeffrey Dean and Luiz André Barroso of Google laid out the arithmetic in "The Tail at Scale". If one server answers in 10 ms but takes a full second one time in a hundred, a request that needs 100 such servers in parallel will take more than a second 63% of the time. The rare slow call stops being rare once enough calls stand behind one answer. Google's SRE book makes the same point from the other side: an average can look steady while a long tail of requests is much, much slower, and people prefer a slightly slower system to one that varies a lot.</p>
+    <p>Agents make this worse in three ways. They put more calls behind each answer than a web page ever did. Model calls vary more than database reads, because output length and provider queues vary. And the tools at the end of the chain are often old systems that were never built to answer in a quarter of a second, every time.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">One budget for the whole answer. A deadline for every step. A second try for slow reads.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 460" role="img" aria-labelledby="hw-t"><title id="hw-t">Hedged Step circuit: the AI agent takes a caller's question through a budget in code that sets an 8.5-second answer-by time and a deadline for each step. Understanding the question and looking up the account start at once; the policy search follows the first, and the transactions and fraud flag follow the second, in parallel. All of them feed the draft, then the check, then the voice. Each read-only step has a dashed copy: if it runs past its usual 95th percentile, a second copy goes to another replica and the first answer wins. The answer reaches the caller in full; saving the call note is a write that runs after, with a once-only key, and is never hedged. If any step passes its deadline, the agent gives a holding answer and texts the rest.</title><defs><marker id="hw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="hw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="hw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="hw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="72" cy="200" r="60" class="n-ai"/><text x="72" y="190" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="72" y="217" text-anchor="middle" class="t2" font-size="15">a caller's</text><text x="72" y="236" text-anchor="middle" class="t2" font-size="15">question</text><line x1="134" y1="200" x2="156" y2="200" class="e-ai" marker-end="url(#hw-a)"/><rect x="160" y="140" width="150" height="120" rx="12" class="n-guard"/><text x="235.0" y="189" text-anchor="middle" class="tt" font-size="19" font-weight="650">Budget (code)</text><text x="235.0" y="209" text-anchor="middle" class="t2" font-size="14">answer-by 8.5 s,</text><text x="235.0" y="229" text-anchor="middle" class="t2" font-size="14">a deadline per step</text><path d="M312,178 C 332,178 332,62 350,62" class="e" marker-end="url(#hw-i)"/><path d="M312,222 C 332,222 332,282 350,282" class="e" marker-end="url(#hw-i)"/><rect x="363" y="43" width="160" height="52" rx="12" class="n-guard e-dash"/><rect x="356" y="36" width="160" height="52" rx="12" class="n-ai"/><text x="436.0" y="59" text-anchor="middle" class="ta" font-size="17" font-weight="650">1 · Understand</text><text x="436.0" y="79" text-anchor="middle" class="t2" font-size="14">model</text><rect x="363" y="263" width="160" height="52" rx="12" class="n-guard e-dash"/><rect x="356" y="256" width="160" height="52" rx="12" class="n-sys"/><text x="436.0" y="279" text-anchor="middle" class="t" font-size="17" font-weight="650">2 · Account</text><text x="436.0" y="299" text-anchor="middle" class="t2" font-size="14">core banking</text><rect x="573" y="43" width="160" height="52" rx="12" class="n-guard e-dash"/><rect x="566" y="36" width="160" height="52" rx="12" class="n-sys"/><text x="646.0" y="59" text-anchor="middle" class="t" font-size="17" font-weight="650">5 · Policy</text><text x="646.0" y="79" text-anchor="middle" class="t2" font-size="14">search</text><rect x="573" y="203" width="160" height="52" rx="12" class="n-guard e-dash"/><rect x="566" y="196" width="160" height="52" rx="12" class="n-sys"/><text x="646.0" y="219" text-anchor="middle" class="t" font-size="17" font-weight="650">3 · Transactions</text><text x="646.0" y="239" text-anchor="middle" class="t2" font-size="14">core banking</text><rect x="573" y="313" width="160" height="52" rx="12" class="n-guard e-dash"/><rect x="566" y="306" width="160" height="52" rx="12" class="n-sys"/><text x="646.0" y="329" text-anchor="middle" class="t" font-size="17" font-weight="650">4 · Fraud flag</text><text x="646.0" y="349" text-anchor="middle" class="t2" font-size="14">fraud service</text><line x1="518" y1="62" x2="560" y2="62" class="e" marker-end="url(#hw-i)"/><path d="M518,272 C 540,272 540,222 560,222" class="e" marker-end="url(#hw-i)"/><path d="M518,292 C 540,292 540,332 560,332" class="e" marker-end="url(#hw-i)"/><rect x="777" y="43" width="150" height="52" rx="12" class="n-guard e-dash"/><rect x="770" y="36" width="150" height="52" rx="12" class="n-ai"/><text x="845.0" y="59" text-anchor="middle" class="ta" font-size="17" font-weight="650">6 · Draft</text><text x="845.0" y="79" text-anchor="middle" class="t2" font-size="14">model</text><rect x="777" y="143" width="150" height="52" rx="12" class="n-guard e-dash"/><rect x="770" y="136" width="150" height="52" rx="12" class="n-ai"/><text x="845.0" y="159" text-anchor="middle" class="ta" font-size="17" font-weight="650">7 · Check</text><text x="845.0" y="179" text-anchor="middle" class="t2" font-size="14">model + rules</text><rect x="777" y="243" width="150" height="52" rx="12" class="n-guard e-dash"/><rect x="770" y="236" width="150" height="52" rx="12" class="n-sys"/><text x="845.0" y="259" text-anchor="middle" class="t" font-size="17" font-weight="650">8 · Speak</text><text x="845.0" y="279" text-anchor="middle" class="t2" font-size="14">voice</text><line x1="728" y1="62" x2="764" y2="62" class="e" marker-end="url(#hw-i)"/><path d="M728,216 C 748,216 748,80 764,80" class="e" marker-end="url(#hw-i)"/><path d="M728,326 C 754,326 754,84 764,84" class="e" marker-end="url(#hw-i)"/><path d="M436,36 C 436,10 845,10 845,30" class="e" marker-end="url(#hw-i)"/><line x1="845" y1="90" x2="845" y2="130" class="e" marker-end="url(#hw-i)"/><line x1="845" y1="190" x2="845" y2="230" class="e" marker-end="url(#hw-i)"/><rect x="950" y="36" width="144" height="104" rx="12" class="n-guard"/><text x="1022.0" y="76" text-anchor="middle" class="tt" font-size="18" font-weight="650">Hedge (code)</text><text x="1022.0" y="96" text-anchor="middle" class="t2" font-size="14">copy after p95,</text><text x="1022.0" y="116" text-anchor="middle" class="t2" font-size="14">first one wins</text><rect x="950" y="236" width="144" height="52" rx="12" class="n-src"/><text x="1022.0" y="259" text-anchor="middle" class="t" font-size="17" font-weight="650">Answer</text><text x="1022.0" y="279" text-anchor="middle" class="t2" font-size="14">in full</text><line x1="922" y1="262" x2="944" y2="262" class="e-g" marker-end="url(#hw-g)"/><rect x="950" y="316" width="144" height="52" rx="12" class="n-sys"/><text x="1022.0" y="339" text-anchor="middle" class="t" font-size="17" font-weight="650">9 · Save note</text><text x="1022.0" y="359" text-anchor="middle" class="t2" font-size="14">write, once-only</text><line x1="1022" y1="290" x2="1022" y2="310" class="e" marker-end="url(#hw-i)"/><text x="1022" y="388" text-anchor="middle" class="tr" font-size="15" font-weight="600">never hedged</text><rect x="950" y="400" width="144" height="52" rx="12" class="n-guard"/><text x="1022.0" y="423" text-anchor="middle" class="tt" font-size="16" font-weight="650">Holding answer</text><text x="1022.0" y="443" text-anchor="middle" class="t2" font-size="14">and a text</text><path d="M235,262 L235,426 L944,426" class="e-g e-dash" marker-end="url(#hw-g)"/><text x="590" y="448" text-anchor="middle" class="tt" font-size="15" font-weight="600">a step passes its deadline: say what you have, text the rest</text><text x="604" y="136" text-anchor="middle" class="tt" font-size="14" font-weight="600">dashed copy: a read past</text><text x="604" y="154" text-anchor="middle" class="tt" font-size="14" font-weight="600">its usual p95 gets a</text><text x="604" y="172" text-anchor="middle" class="tt" font-size="14" font-weight="600">second try</text></svg><svg class="tall" viewBox="0 0 412 1186" role="img" aria-labelledby="ht-t"><title id="ht-t">Hedged Step circuit, top to bottom: the AI agent, a budget in code with an answer-by time and a deadline per step, then the eight steps with the independent ones side by side, each read-only step with a dashed copy for hedging, then the answer, the call note written once and never hedged, and a holding answer when a step passes its deadline.</title><defs><marker id="ht-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ht-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ht-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ht-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="206" cy="70" r="62" class="n-ai"/><text x="206" y="60" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agent</text><text x="206" y="89" text-anchor="middle" class="t2" font-size="17">a caller's</text><text x="206" y="110" text-anchor="middle" class="t2" font-size="17">question</text><line x1="206" y1="134" x2="206" y2="156" class="e-ai" marker-end="url(#ht-a)"/><rect x="46" y="160" width="320" height="80" rx="12" class="n-guard"/><text x="206.0" y="198" text-anchor="middle" class="tt" font-size="22" font-weight="650">Budget (code)</text><text x="206.0" y="220" text-anchor="middle" class="t2" font-size="16">answer-by 8.5 s, deadline per step</text><line x1="126" y1="242" x2="126" y2="270" class="e" marker-end="url(#ht-i)"/><line x1="290" y1="242" x2="290" y2="270" class="e" marker-end="url(#ht-i)"/><rect x="36" y="280" width="176" height="56" rx="12" class="n-guard e-dash"/><rect x="30" y="274" width="176" height="56" rx="12" class="n-ai"/><text x="118.0" y="300" text-anchor="middle" class="ta" font-size="20" font-weight="650">1 · Understand</text><text x="118.0" y="320" text-anchor="middle" class="t2" font-size="15">model</text><rect x="218" y="280" width="176" height="56" rx="12" class="n-guard e-dash"/><rect x="212" y="274" width="176" height="56" rx="12" class="n-sys"/><text x="300.0" y="300" text-anchor="middle" class="t" font-size="20" font-weight="650">2 · Account</text><text x="300.0" y="320" text-anchor="middle" class="t2" font-size="15">core banking</text><line x1="118" y1="338" x2="118" y2="362" class="e" marker-end="url(#ht-i)"/><line x1="300" y1="338" x2="300" y2="362" class="e" marker-end="url(#ht-i)"/><rect x="36" y="372" width="176" height="56" rx="12" class="n-guard e-dash"/><rect x="30" y="366" width="176" height="56" rx="12" class="n-sys"/><text x="118.0" y="392" text-anchor="middle" class="t" font-size="20" font-weight="650">5 · Policy</text><text x="118.0" y="412" text-anchor="middle" class="t2" font-size="15">search</text><rect x="218" y="372" width="176" height="56" rx="12" class="n-guard e-dash"/><rect x="212" y="366" width="176" height="56" rx="12" class="n-sys"/><text x="300.0" y="401" text-anchor="middle" class="t" font-size="20" font-weight="650">3 · Transactions</text><rect x="218" y="452" width="176" height="56" rx="12" class="n-guard e-dash"/><rect x="212" y="446" width="176" height="56" rx="12" class="n-sys"/><text x="300.0" y="481" text-anchor="middle" class="t" font-size="20" font-weight="650">4 · Fraud flag</text><path d="M390,302 L404,302 L404,476 L398,476" class="e" marker-end="url(#ht-i)"/><path d="M118,430 L118,540 L150,540 L150,552" class="e" marker-end="url(#ht-i)"/><path d="M300,510 L300,540 L262,540 L262,552" class="e" marker-end="url(#ht-i)"/><rect x="106" y="562" width="210" height="56" rx="12" class="n-guard e-dash"/><rect x="100" y="556" width="210" height="56" rx="12" class="n-ai"/><text x="205.0" y="582" text-anchor="middle" class="ta" font-size="20" font-weight="650">6 · Draft</text><text x="205.0" y="602" text-anchor="middle" class="t2" font-size="15">model</text><line x1="205" y1="620" x2="205" y2="640" class="e" marker-end="url(#ht-i)"/><rect x="106" y="650" width="210" height="56" rx="12" class="n-guard e-dash"/><rect x="100" y="644" width="210" height="56" rx="12" class="n-ai"/><text x="205.0" y="670" text-anchor="middle" class="ta" font-size="20" font-weight="650">7 · Check</text><text x="205.0" y="690" text-anchor="middle" class="t2" font-size="15">model + rules</text><line x1="205" y1="708" x2="205" y2="728" class="e" marker-end="url(#ht-i)"/><rect x="106" y="738" width="210" height="56" rx="12" class="n-guard e-dash"/><rect x="100" y="732" width="210" height="56" rx="12" class="n-sys"/><text x="205.0" y="758" text-anchor="middle" class="t" font-size="20" font-weight="650">8 · Speak</text><text x="205.0" y="778" text-anchor="middle" class="t2" font-size="15">voice</text><line x1="205" y1="796" x2="205" y2="816" class="e-g" marker-end="url(#ht-g)"/><rect x="100" y="820" width="210" height="56" rx="12" class="n-src"/><text x="205.0" y="846" text-anchor="middle" class="t" font-size="20" font-weight="650">Answer</text><text x="205.0" y="866" text-anchor="middle" class="t2" font-size="15">in full</text><line x1="205" y1="878" x2="205" y2="900" class="e" marker-end="url(#ht-i)"/><rect x="100" y="904" width="210" height="56" rx="12" class="n-sys"/><text x="205.0" y="930" text-anchor="middle" class="t" font-size="20" font-weight="650">9 · Save note</text><text x="205.0" y="950" text-anchor="middle" class="t2" font-size="15">write, never hedged</text><rect x="100" y="1000" width="210" height="56" rx="12" class="n-guard"/><text x="205.0" y="1026" text-anchor="middle" class="tt" font-size="20" font-weight="650">Holding answer</text><text x="205.0" y="1046" text-anchor="middle" class="t2" font-size="15">and a text</text><path d="M46,200 L10,200 L10,1028 L94,1028" class="e-g e-dash" marker-end="url(#ht-g)"/><text x="206" y="1092" text-anchor="middle" class="tt" font-size="18" font-weight="600">Dashed copies: a slow read gets</text><text x="206" y="1116" text-anchor="middle" class="tt" font-size="18" font-weight="600">a second try; the first answer wins.</text><text x="206" y="1146" text-anchor="middle" class="tt" font-size="18" font-weight="600">Teal path: past a deadline, say</text><text x="206" y="1170" text-anchor="middle" class="tt" font-size="18" font-weight="600">what you have and text the rest.</text></svg>
+    <figcaption><b>Fig. 2</b>A budget written in code sets when the caller must hear something (here 8.5 seconds, inside a 10-second promise) and gives each step a deadline: the time left, minus what the steps after it usually need. Steps that don't depend on each other start together. Each read-only step has a dashed copy: if it's still running past its usual 95th percentile, a second request goes to another replica or region, the first answer wins and the other is canceled. If a step passes its deadline anyway, the agent says what it has, says what's still running and sends the rest by text. Saving the call note is a write: it runs after the answer, with a once-only key, and it is never hedged.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Put 500 callers through eight calls each</h2><p>A Monday morning on the bank's phone line, 9:00 to noon. Every answer runs the same eight steps, and every step's time comes from a long-tailed distribution: most calls are quick, a few are many times slower. Run it one call after another, in parallel only, or with the motif. Then change when a hedge fires and how bad the day is. Seeded, so the same callers hit the same slow calls in every run. All times are illustrative.</p></div>
+  <div class="sim" id="sim-hs">
+    <div class="bar">
+      <div class="ctl"><span>How the steps run</span><div class="seg" data-ctl="mode" role="group" aria-label="How the steps run"><button type="button" class="off" data-v="seq" aria-pressed="true">One after another</button><button type="button" class="off" data-v="par" aria-pressed="false">Parallel only</button><button type="button" data-v="on" aria-pressed="false">Hedged Step</button></div></div>
+      <div class="ctl"><span>Hedge after</span><div class="seg" data-ctl="trig" role="group" aria-label="When a hedge copy is sent"><button type="button" data-v="p90" aria-pressed="false">p90</button><button type="button" data-v="p95" aria-pressed="true">p95</button><button type="button" data-v="p99" aria-pressed="false">p99</button></div></div>
+      <div class="ctl"><span>The day</span><div class="seg" data-ctl="tail" role="group" aria-label="How often a step is slow"><button type="button" data-v="light" aria-pressed="false">Quiet</button><button type="button" data-v="usual" aria-pressed="true">Usual</button><button type="button" class="off" data-v="heavy" aria-pressed="false">Bad</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Two views of the same morning. On the left, a trace of the slowest caller so far: eight rows, one per step, with bars for when each step ran. Amber bars are model steps, gray bars are tool steps, red marks the part of a step slower than its usual 95th percentile, and teal bars are hedge copies. Dashed lines mark the 10-second promise and, with the motif on, the 8.5-second answer-by time. On the right, a histogram of how long every caller waited, with markers for the average, p50, p95 and p99. The counters, the chain table and the call log below give the same information."></canvas></div>
+    <div class="counters" style="--n:7" aria-live="polite">
+      <div class="counter"><div class="v" data-c="n">0</div><div class="l">Callers answered</div></div>
+      <div class="counter"><div class="v" data-c="p50">–</div><div class="l">Median wait (p50)</div></div>
+      <div class="counter"><div class="v" data-c="p95">–</div><div class="l">p95 wait</div></div>
+      <div class="counter"><div class="v" data-c="p99">–</div><div class="l">p99 wait</div></div>
+      <div class="counter bad"><div class="v" data-c="over">0</div><div class="l">Waited past the 10 s promise</div></div>
+      <div class="counter guard"><div class="v" data-c="extra">+0%</div><div class="l">Extra calls from hedging</div></div>
+      <div class="counter guard"><div class="v" data-c="part">0</div><div class="l">Partial or holding answers</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The bank, the callers and the step times are made up to show the shape. On a usual day each step is slow 5% of the time, and a slow call takes 4 to 22 times its usual time. Hedge thresholds and deadlines come from a usual week's measurements. Hedges are capped at 10% of calls, the copy is a fresh draw from the same distribution, and the holding line takes 0.6 seconds to say. Wrong answers aren't counted here; other motifs cover those.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The chain, as declared</h3>
+      <p class="sub">Each step's usual time, when a hedge fires and its deadline from the 8.5-second budget. Amber steps are model calls. The last column counts this run's slow calls (past the usual p95) and, with the motif on, the hedges sent.</p>
+      <div class="scroll-x"><table class="t" id="hs-chain"><thead><tr><th>#</th><th>Step</th><th class="n">Usual</th><th class="n">Hedge at</th><th class="n hide-sm">Deadline</th><th class="n">Slow / hedged</th></tr></thead><tbody></tbody></table></div>
+      <div id="hs-story"></div>
+    </div>
+    <div class="panel">
+      <h3>The call log, latest first</h3>
+      <p class="sub">What each caller heard and why. Red rows waited past the promise in silence; teal rows were saved by a hedge or heard a holding answer.</p>
+      <div class="scroll-x"><table class="t" id="hs-log"><thead><tr><th>Caller</th><th class="hide-sm">Asked</th><th class="n">Waited</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try the three designs on a usual day first. Then hedge at p99 instead of p95, and run a bad day with the hedge at p90.</p>
+    <div class="scroll-x"><table class="t runs" id="hs-runs"><thead><tr><th>Design</th><th class="hide-sm">Day</th><th class="n">p50 s</th><th class="n hide-sm">p95 s</th><th class="n">p99 s</th><th class="n">Past 10 s</th><th class="n">Extra calls</th><th class="n hide-sm">Partial</th></tr></thead><tbody><tr class="empty"><td colspan="8">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: one call after another, the median is 5 seconds and the average 6.8, but 77 callers wait past the promise and p99 is close to 28 seconds. Parallel only cuts the median to under 4 seconds and still leaves 57 callers past the promise, because the slowest call on the path still sets the time. With the motif on, nobody waits past 10 seconds. The cost is visible: 224 extra calls (5.6%), all on read-only steps, and 22 callers who get part of the answer, or a holding line, and the rest by text. Hedge at p99 and you send only 52 copies, but 75 callers get a partial answer. On a bad day with the hedge at p90, the cap stops 143 copies, which is the point of a cap.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Eight steps</h2></div>
+  <ol class="steps">
+    <li><b>Write the promise from the caller's side.</b> "Something useful within 10 seconds" for a phone call, maybe 3 for a chat reply. Then set the answer-by time a little earlier, so there's room to say a holding line.</li>
+    <li><b>Draw the chain as a graph, not a list.</b> Mark what each step really needs. The account lookup doesn't need the question understood first; the draft needs everything. Steps that don't depend on each other start together.</li>
+    <li><b>Measure every step's tail, not the answer's average.</b> One trace per answer and one span per step, so you can see p50, p95 and p99 for each step and know which one sets the tail. Recompute them every week and after every model or prompt change.</li>
+    <li><b>Give every step a deadline from the budget.</b> The time left, minus what the steps after it usually need. Pass it down as the call's timeout. Most SDKs wait minutes by default, and a minute is not a phone call.</li>
+    <li><b>Hedge reads, never writes.</b> When a read-only step is still running past its usual p95, send a copy to another replica or region. Take the first answer and cancel the other. A write gets a once-only key and goes after the answer.</li>
+    <li><b>Cap the hedges.</b> A hedge is an extra call. Limit copies to a share of calls (10% in the simulation), and stop hedging when the slowness is everywhere, because then a copy only adds load to a system that's already struggling.</li>
+    <li><b>When a deadline passes, say what you have.</b> "I can see the card was declined at 9:31 in a store in Calgary. The fraud check is still running; I'll text you the result in two minutes." Finish in the background, keep the promise, and never fill the gap with a guess.</li>
+    <li><b>Alert on the tail and on the cost.</b> p95 and p99 against the promise, the hedge rate and the holding-answer rate. If the hedge rate climbs, a step got slower for everyone. That's a problem to fix, not to hedge.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when someone is waiting on the line</h2>
+  </div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>A person waits as it happens: a phone call, a voice assistant, a chat, a checkout.</li>
+      <li>One answer needs several calls in a row, or fans out to many.</li>
+      <li>The slow steps are reads that have replicas, regions or a second model you trust.</li>
+      <li>You've made a promise in seconds, and it's the slow few who complain.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The work is batch. Nobody feels a p99 overnight; queue it and let it finish.</li>
+      <li>The slow step is a write with no once-only key. Fix that first, and even then don't hedge it.</li>
+      <li>There's only one copy of the thing that's slow. A second request to the same overloaded server adds load and gains nothing.</li>
+      <li>Every call is slow at once, say during a provider incident. Hedging helps with uncorrelated slowness; for the rest you need a fallback ladder.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Copies cost money and load</h3><p>In the simulation, hedging at p95 added about 5.6% more calls. For a database read that's cheap; for a model step it's real tokens. Cancel the loser as soon as the winner answers, check whether your provider bills a canceled request, and cap the rate. gRPC's own hedging support stops sending hedges when too many calls are failing, for the same reason.</p></div>
+    <div><h3>It only helps when slowness is random</h3><p>Dean and Barroso say plainly that these techniques work only when whatever causes the slowness doesn't hit the copies at the same time. A replica that's busy with someone else's job: yes. A provider that's slow everywhere: no. Then the hedge rate climbs, and that's the signal to step down a ladder instead.</p></div>
+    <div><h3>Never hedge a write</h3><p>Two copies of "issue the refund" can mean two refunds. Marc Brooker's rule for retries applies twice over here: APIs with side effects aren't safe to repeat unless they're idempotent. Keep writes after the answer, with a once-only key, and with no copy at all.</p></div>
+    <div><h3>Two copies of a model step can disagree</h3><p>A hedged draft may come from the copy, and the copy may phrase things differently. That's fine if the check step runs on whatever wins, and if the trace records which copy answered. If you hedge to a smaller model, it has to pass the same eval as the big one.</p></div>
+    <div><h3>Holding answers disappoint people</h3><p>"I'll text you the rest" is less than an answer. It's still better than silence, and it's honest. Keep the follow-up promise, count holding answers per step, and fix the step that causes most of them.</p></div>
+    <div><h3>Parallel puts more load on old systems</h3><p>Running the reads at once means the core banking system sees them all in the same second. At peak that can be the thing that makes it slow. Measure it, keep the fan-out bounded, and talk to the team that runs it before you go live.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>The word: tail latency</h3><p>In classic system design, tail latency is the time taken by the slowest few percent of requests, usually read as p95, p99 or p99.9, and in a chain or fan-out the slowest piece sets the time for the whole. It's one of twelve words on <a href="../system-words/">System words for AI agents</a>, each tied to the motif that answers it.</p></div>
+    <div><h3>Variant: tied requests</h3><p>From the same paper: send the request to two servers at once, each tagged with the other, and whichever starts first tells the other to drop it. It wastes less than hedging, and it needs the servers to cooperate, so it fits your own services better than a third-party API.</p></div>
+    <div><h3>Variant: good enough</h3><p>Google's search systems sometimes answer once enough of the index has replied, and skip optional parts such as ads when they're late. For an agent: decide in advance which steps are optional, like a "you may also like" offer, and drop them when time is short.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a> and <a href="../fallback-ladder/">Fallback Ladder (M14)</a></h3><p>The key is what makes writes safe to retry after the answer, and it's why a hedge never touches them. The ladder takes over when slowness becomes an outage, which hedging can't fix.</p></div>
+    <div><h3>Related: <a href="../bounded-fan-out/">Bounded Fan-Out (M20)</a> and <a href="../cheapest-capable-router/">Cheapest-Capable Router (M7)</a></h3><p>When one question spawns forty sub-agents, the slowest one sets the time, so fan-out needs the same deadlines. And the router's eval set tells you which smaller model is good enough to take a hedge copy of a model step.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>A compiled capsule is tested code with no model call at run time, and its timing barely varies. Every step you compile is one less long tail in the chain. In Proven Autonomy, a grant for live calls can carry a latency promise: an agent whose p99 misses it hasn't earned the phone line for that kind of question yet.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Timeouts and parallel steps are everywhere. The budget is yours.</h2><p>Features and names change often, and some are in preview. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>Seeing the tail</h3><p>OpenTelemetry's semantic conventions for generative AI, still marked as in development, define spans for model calls, agents and tool runs. Any tracing backend that keeps spans can then give you p95 and p99 per step, not just per answer.</p></div>
+    <div><h3>Running steps at once</h3><p>LangGraph runs the nodes of a super-step in parallel and lets you cap concurrency. Google's Agent Development Kit has a ParallelAgent for independent sub-agents. OpenAI's API can return several tool calls in one turn (parallel_tool_calls), and your code can run them together.</p></div>
+    <div><h3>Deadlines per call</h3><p>The OpenAI and Anthropic Python SDKs both wait up to 10 minutes per request by default and retry twice; both let you set a timeout per request. Temporal's activity timeouts, Start-To-Close and Schedule-To-Close, put a deadline on each step of a durable workflow, retries included.</p></div>
+    <div><h3>Hedging in the network</h3><p>gRPC has a hedging policy with a delay, a maximum number of attempts and throttling; its guide lists Java support, with Go and C++ not yet. Envoy has a hedge policy that sends a new request on a per-try timeout without canceling the first, and returns the first good response.</p></div>
+    <div><h3>Hedging in your own code</h3><p>For calls to a model provider, it's a short function: start the call, start a timer at the step's p95, send a copy when the timer fires, take whichever answers first, cancel the other, write both to the trace. Add the cap and a list of steps that may never be hedged.</p></div>
+    <div><h3>Saying something sooner</h3><p>Stream the answer and start speaking at the first sentence. It doesn't shorten the chain, but it shortens the silence, which is what a caller actually feels. Keep the holding line pre-recorded, so it never waits on a model.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 36 of my Architecture of the Day series, where the dashboard was green and the customers weren't fine: <a href="https://muthu4all.github.io/writing/a-day36-observability/">Your AI Agent Failed at 3 AM. The Logs Say Everything Was Fine.</a> That article is about the traces; this page is about the time they show.</p></div>
+  <ol class="sources">
+    <li>Jeffrey Dean and Luiz André Barroso, <a href="https://research.google/pubs/pub40801/" target="_blank" rel="noopener">The Tail at Scale</a>, Communications of the ACM 56(2), February 2013, pp. 74–80 (hedged requests, tied requests, good-enough results).</li>
+    <li>Google, <a href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener">Site Reliability Engineering, chapter 4: Service Level Objectives</a> (percentiles rather than averages).</li>
+    <li>Marc Brooker, <a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" target="_blank" rel="noopener">Timeouts, retries, and backoff with jitter</a>, Amazon Builders' Library.</li>
+    <li>gRPC, <a href="https://grpc.io/docs/guides/request-hedging/" target="_blank" rel="noopener">Request Hedging</a>.</li>
+    <li>Envoy, <a href="https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/http/http_routing" target="_blank" rel="noopener">HTTP routing: request hedging</a>.</li>
+    <li>OpenTelemetry, <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener">Semantic conventions for generative AI</a>.</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/graph-api" target="_blank" rel="noopener">LangGraph Graph API</a> (super-steps and parallel nodes); Google, <a href="https://adk.dev/agents/workflow-agents/parallel-agents/" target="_blank" rel="noopener">ADK parallel agents</a>.</li>
+    <li>OpenAI, <a href="https://github.com/openai/openai-python" target="_blank" rel="noopener">openai-python</a> (timeouts and retries); Anthropic, <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python" target="_blank" rel="noopener">Python SDK</a> (timeouts and retries).</li>
+    <li>Temporal, <a href="https://docs.temporal.io/encyclopedia/detecting-activity-failures" target="_blank" rel="noopener">Detecting Activity failures</a> (activity timeouts).</li>
+  </ol>
+  <div class="cta">
+    <div><h3>How long does your agent's slowest caller wait?</h3><p>Send me the steps behind one of your agent's answers. I'll help you draw the chain, find the step that sets the tail and decide which steps are safe to hedge.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-hedged-step.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

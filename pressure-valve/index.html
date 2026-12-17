@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pressure Valve · Agent Motif M15</title>
+<meta name="description" content="Agent Motif M15, Pressure Valve: a slow system of record says how much it can take, and a valve in code in front of it, a bounded queue and a rate limit under its capacity, makes AI agents wait or defers low-priority work instead of flooding it. The word it answers is backpressure. A simulation of 12,000 month-end invoices and a 15-year-old ERP.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/pressure-valve/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Pressure Valve · wait on a signal, not an outage">
+<meta property="og:description" content="Agent Motif M15. Watch fast agents stall an old ERP at month-end, then switch the valve on. Live simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/pressure-valve/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/pressure-valve.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Pressure Valve · wait on a signal, not an outage">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pressure Valve · wait on a signal, not an outage">
+<meta name="twitter:description" content="Agent Motif M15. Watch fast agents stall an old ERP at month-end, then switch the valve on. Live simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/pressure-valve.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#pv-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#pv-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#pv-story p{margin:0 0 6px}
+#pv-log td{font-size:.98rem}
+#sim-pv .ctl output{white-space:nowrap}
+#simulation .simgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.pv-word{border:1px solid var(--rule-2);border-radius:14px;background:var(--sheet);padding:16px 20px;margin-top:22px;max-width:760px}
+.pv-word .mark{margin-bottom:6px}
+.pv-word p{margin:0 0 8px}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-pv .seg{width:100%}#sim-pv .seg button{flex:1;padding:9px 8px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M15 · Keep it flowing</div>
+    <h1>Pressure Valve</h1>
+    <p class="def">The slow system of record says how much it can take. A <strong>valve in code</strong> in front of it, a bounded queue and a rate limit, makes agents wait or sets low-priority work aside instead of flooding it. Nothing is lost.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it flowing</span>
+      <span><b>The word</b> backpressure</span>
+      <span><b>From</b> Architecture of the Day, Day 6</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Pressure Valve glyph"><defs><marker id="g15-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g15-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g15-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g15-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><path d="M112 26 C 92 4, 40 4, 24 28" class="e-g e-dash" marker-end="url(#g15-g)"/>
+<circle cx="22" cy="50" r="16" class="n-ai"/>
+<line x1="40" y1="50" x2="56" y2="50" class="e-ai flow" marker-end="url(#g15-a)"/>
+<rect x="60" y="38" width="9" height="24" rx="2" class="n-src"/>
+<rect x="72" y="38" width="9" height="24" rx="2" class="n-src"/>
+<rect x="84" y="38" width="9" height="24" rx="2" class="n-src"/>
+<path d="M98 30 L120 42 L120 58 L98 70 Z" class="n-guard"/>
+<line x1="122" y1="50" x2="136" y2="50" class="e-g flow" marker-end="url(#g15-g)"/>
+<rect x="139" y="28" width="26" height="44" rx="5" class="n-sys"/></svg><span>M15 glyph: an agent's work waits in a short queue, passes a narrow valve and reaches the system of record at a pace it can take</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Month-end, 4:00 PM. The backlog lands all at once.</h2></div>
+  <div class="prose">
+    <p>A food and household-goods distributor in Rotterdam closes its month. This year, for the first time, AI agents read and code the supplier invoices. They're good at it, and they're fast. At 4:00 PM the scanning backlog arrives in one drop: 12,000 invoices, 1,500 of them payments that have to be in the 5:00 PM payment run.</p>
+    <p>The agents post straight into the ERP, which is fifteen years old. Its posting service manages a few hundred postings a minute on a good day, and month-end isn't a good day: twelve people in finance are keying their own entries into it at the same time. Within a minute, response time climbs from under a second to half a minute. The connection pool fills. Requests time out, and the agents retry. The ERP keeps working on postings the agents have already given up on, and each retry of those is a duplicate it has to refuse. By 4:05 the screens in the finance office have frozen, and nobody on that floor can post anything. (Illustrative scene. The company is a composite, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">Your agents can only go as fast as the slowest system they write to. The question is whether they find out from a signal or from an outage.</p>
+  <div class="prose">
+    <p>None of this is new. People who run large systems have written it down for years. Amazon's Builders' Library describes how response time grows slowly under load, then sharply past a tipping point, and once it reaches the client's timeout, a latency problem becomes an availability problem. Google's SRE book describes servers spending their effort on work the client has already abandoned, while retries push the load higher still.</p>
+    <p>What's new is who's sending. People get tired, wait for the screen and phone a colleague. Agents don't. They'll fire as fast as they can read, and they'll retry as fast as they're told to. Day 6 of my series was about the opposite problem, the model going down and the work needing somewhere to wait. This motif is the other half: the agent is fine, and the old system can't keep up.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">A queue with a limit, a pace under capacity, and a signal the agents obey</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1060 444" role="img" aria-labelledby="pw-t"><title id="pw-t">Pressure Valve circuit: AI agents read and code invoices and hand them to a valve written in code. The valve holds a bounded queue, with payments due today first, and a rate limit set under the ERP posting service's capacity. The ERP publishes what it can take; the valve publishes queue depth and Retry-After back to the agents, which wait instead of retrying. Low-priority work is set aside for tonight. The finance team keeps posting by hand into the same ERP.</title><defs><marker id="pw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="pw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="pw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="pw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="96" cy="176" r="70" class="n-ai"/><text x="96" y="166" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agents</text><text x="96" y="193" text-anchor="middle" class="t2" font-size="15">read and code</text><text x="96" y="212" text-anchor="middle" class="t2" font-size="15">invoices</text><line x1="168" y1="176" x2="206" y2="176" class="e-ai" marker-end="url(#pw-a)"/><rect x="210" y="96" width="452" height="196" rx="16" class="n-guard" style="fill-opacity:.35"/><text x="436" y="122" text-anchor="middle" class="tt" font-size="19" font-weight="600">Valve (code)</text><rect x="226" y="138" width="214" height="136" rx="12" class="n-guard"/><text x="333.0" y="193" text-anchor="middle" class="tt" font-size="18" font-weight="650">Bounded queue</text><text x="333.0" y="214" text-anchor="middle" class="t2" font-size="15">due today first,</text><text x="333.0" y="235" text-anchor="middle" class="t2" font-size="15">then month-end</text><line x1="442" y1="206" x2="470" y2="206" class="e-g" marker-end="url(#pw-g)"/><rect x="474" y="138" width="172" height="136" rx="12" class="n-guard"/><text x="560.0" y="193" text-anchor="middle" class="tt" font-size="18" font-weight="650">Rate limit</text><text x="560.0" y="214" text-anchor="middle" class="t2" font-size="15">under the ERP's</text><text x="560.0" y="235" text-anchor="middle" class="t2" font-size="15">capacity</text><line x1="664" y1="206" x2="736" y2="206" class="e-g" marker-end="url(#pw-g)"/><rect x="740" y="132" width="300" height="148" rx="12" class="n-sys"/><text x="890.0" y="193" text-anchor="middle" class="t" font-size="20" font-weight="650">ERP posting service</text><text x="890.0" y="215" text-anchor="middle" class="t2" font-size="16">15 years old,</text><text x="890.0" y="237" text-anchor="middle" class="t2" font-size="16">a few hundred a minute</text><rect x="740" y="338" width="300" height="70" rx="12" class="n-src"/><text x="890.0" y="370" text-anchor="middle" class="t" font-size="18" font-weight="650">Finance team</text><text x="890.0" y="391" text-anchor="middle" class="t2" font-size="15">keying by hand</text><line x1="890" y1="336" x2="890" y2="284" class="e" marker-end="url(#pw-i)"/><path d="M890,130 C 890,52 560,52 560,134" class="e e-dash" marker-end="url(#pw-i)"/><text x="725" y="46" text-anchor="middle" class="t2" font-size="15" font-weight="600">publishes what it can take</text><path d="M333,94 C 333,40 96,40 96,102" class="e-g e-dash" marker-end="url(#pw-g)"/><text x="214" y="32" text-anchor="middle" class="tt" font-size="15" font-weight="600">queue depth, Retry-After</text><path d="M300,276 L300,352 L330,352" class="e-g e-dash" marker-end="url(#pw-g)"/><rect x="334" y="318" width="250" height="70" rx="12" class="n-src"/><text x="459.0" y="350" text-anchor="middle" class="t" font-size="18" font-weight="650">Tonight, 7 PM</text><text x="459.0" y="371" text-anchor="middle" class="t2" font-size="15">low priority, set aside</text><text x="24" y="404" text-anchor="start" class="tt" font-size="16" font-weight="600">Agents wait on the signal.</text><text x="24" y="428" text-anchor="start" class="tt" font-size="16" font-weight="600">Nothing is lost.</text><text x="1040" y="430" text-anchor="end" class="t2" font-size="15" font-weight="600">amber: AI · teal: the valve · gray: the system you already run</text></svg><svg class="tall" viewBox="-6 0 412 926" role="img" aria-labelledby="pt-t"><title id="pt-t">Pressure Valve circuit, top to bottom: AI agents, a bounded queue with payments due today first, a rate limit under the ERP's capacity, the ERP posting service, and the finance team keying by hand. The ERP publishes its capacity to the rate limit; the queue publishes Retry-After to the agents. Low-priority work is set aside for tonight.</title><defs><marker id="pt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="pt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="pt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="pt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="80" r="68" class="n-ai"/><text x="200" y="70" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agents</text><text x="200" y="99" text-anchor="middle" class="t2" font-size="17">read and code</text><text x="200" y="120" text-anchor="middle" class="t2" font-size="17">invoices</text><line x1="200" y1="150" x2="200" y2="186" class="e-ai" marker-end="url(#pt-a)"/><rect x="30" y="190" width="320" height="120" rx="12" class="n-guard"/><text x="190.0" y="237" text-anchor="middle" class="tt" font-size="22" font-weight="650">Bounded queue</text><text x="190.0" y="260" text-anchor="middle" class="t2" font-size="17">due today first,</text><text x="190.0" y="283" text-anchor="middle" class="t2" font-size="17">then month-end</text><line x1="190" y1="312" x2="190" y2="346" class="e-g" marker-end="url(#pt-g)"/><rect x="30" y="350" width="320" height="100" rx="12" class="n-guard"/><text x="190.0" y="397" text-anchor="middle" class="tt" font-size="22" font-weight="650">Rate limit</text><text x="190.0" y="420" text-anchor="middle" class="t2" font-size="17">under the ERP's capacity</text><line x1="190" y1="452" x2="190" y2="490" class="e-g" marker-end="url(#pt-g)"/><rect x="30" y="494" width="320" height="120" rx="12" class="n-sys"/><text x="190.0" y="541" text-anchor="middle" class="t" font-size="22" font-weight="650">ERP posting service</text><text x="190.0" y="564" text-anchor="middle" class="t2" font-size="17">15 years old,</text><text x="190.0" y="587" text-anchor="middle" class="t2" font-size="17">a few hundred a minute</text><rect x="30" y="660" width="320" height="76" rx="12" class="n-src"/><text x="190.0" y="695" text-anchor="middle" class="t" font-size="21" font-weight="650">Finance team</text><text x="190.0" y="718" text-anchor="middle" class="t2" font-size="17">keying by hand</text><line x1="190" y1="658" x2="190" y2="618" class="e" marker-end="url(#pt-i)"/><path d="M352,554 L386,554 L386,400 L356,400" class="e e-dash" marker-end="url(#pt-i)"/><path d="M352,250 L386,250 L386,80 L272,80" class="e-g e-dash" marker-end="url(#pt-g)"/><text x="376" y="170" text-anchor="end" class="tt" font-size="17" font-weight="600">Retry-After</text><text x="376" y="478" text-anchor="end" class="t2" font-size="17" font-weight="600">capacity</text><path d="M28,280 L10,280 L10,800 L28,800" class="e-g e-dash" marker-end="url(#pt-g)"/><rect x="30" y="766" width="320" height="70" rx="12" class="n-src"/><text x="190.0" y="798" text-anchor="middle" class="t" font-size="21" font-weight="650">Tonight, 7 PM</text><text x="190.0" y="821" text-anchor="middle" class="t2" font-size="17">low priority, set aside</text><text x="200" y="880" text-anchor="middle" class="tt" font-size="19" font-weight="600">Agents wait on the signal.</text><text x="200" y="906" text-anchor="middle" class="tt" font-size="19" font-weight="600">Nothing is lost.</text></svg>
+    <figcaption><b>Fig. 2</b>The agents hand their postings to a valve written in code. It holds a bounded queue, with payments due today at the front, and releases work at a rate set under what the ERP says it can take, leaving room for the people who use it too. When the queue fills, the valve tells the agents so, with its depth and a Retry-After time, and they wait. Low-priority work gets a later window rather than a place in the crush. The ERP never sees more than it can carry.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run month-end with and without the valve</h2><p>12,000 invoices released to the agents at 4:00 PM. The ERP posts at most 400 a minute and holds 240 connections, and the finance team and the warehouse system use some of that. Run it with no valve, then with the valve. Change how many agents run and where the valve's limit sits. The model is deterministic, so you see the same afternoon I do. Capacities and rates are illustrative.</p></div>
+  <div class="sim" id="sim-pv">
+    <div class="bar">
+      <div class="ctl"><span>In front of the ERP</span><div class="seg" data-ctl="mode" role="group" aria-label="Whether the valve is on"><button type="button" class="off" data-v="off" aria-pressed="true">No valve</button><button type="button" data-v="on" aria-pressed="false">Valve</button></div></div>
+      <label class="ctl"><span>Agents: <output data-out="agents">24</output></span><input type="range" data-ctl="agents" min="2" max="40" step="1" value="24"></label>
+      <label class="ctl"><span>Valve limit, share of ERP capacity: <output data-out="pct">75%</output></span><input type="range" data-ctl="pct" min="50" max="100" step="5" value="75"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="The agents on the left send invoices toward the ERP posting service on the right, through the valve in the middle when it is on. The valve shows its queue, one bar per kind of work, its limit and its Retry-After signal. The ERP shows its connections in use, its response time, how many postings a minute it manages, and whether the finance team can still work. A dashed red path carries timeouts back to the agents as retries. Below, a chart from 4:00 to 6:00 PM shows what was sent into the ERP and what it posted each minute, against its capacity, with stalled minutes shaded and the 5:00 PM payment-run cut-off marked. The counters and tables below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="posted">0</div><div class="l">Invoices posted</div></div>
+      <div class="counter guard"><div class="v" data-c="wait">0</div><div class="l">Waiting their turn</div></div>
+      <div class="counter bad"><div class="v" data-c="tos">0</div><div class="l">Timeouts and connection errors</div></div>
+      <div class="counter bad"><div class="v" data-c="retries">0</div><div class="l">Retries</div></div>
+      <div class="counter bad"><div class="v" data-c="stall">0</div><div class="l">Minutes the ERP was stalled</div></div>
+      <div class="counter bad"><div class="v" data-c="clerk">0</div><div class="l">Finance team postings that failed</div></div>
+    </div>
+    <div class="foot">Illustrative simulation, a flow model in five-second steps. Each agent reads and codes about 60 invoices a minute and keeps up to eight postings open at once. The ERP's response time rises steeply as it nears capacity and, once its connection pool is more than half full, it gets slower at posting, down to about a third of its capacity. Agents wait 20 seconds, then retry up to three times with backoff; a sweeper puts failed items back every 15 minutes. The valve's queue holds 2,000, and archive re-coding is deferred to 7:00 PM while the queue is more than half full. A request that timed out may still be posted: the ERP's duplicate check refuses the retry.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The three kinds of work</h3>
+      <p class="sub">Payments due today have to be posted before the 5:00 PM payment run. With the valve, they go first.</p>
+      <div class="scroll-x"><table class="t" id="pv-lanes"><thead><tr><th>Work</th><th class="n">Total</th><th class="n">Posted</th><th class="n hide-sm">Waiting</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+      <div id="pv-story"></div>
+    </div>
+    <div class="panel">
+      <h3>A sample of the posting log, latest first</h3>
+      <p class="sub">A few lines a minute, drawn in proportion to what happened in that minute. Red rows failed or did work twice; teal rows are the valve asking an agent to wait.</p>
+      <div class="scroll-x"><table class="t" id="pv-log"><thead><tr><th>Time</th><th>Invoice</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try no valve, then the valve. Then push the limit to 90%, and try no valve with only five agents.</p>
+    <div class="scroll-x"><table class="t runs" id="pv-runs"><thead><tr><th>In front</th><th class="n">Agents</th><th class="n">Payments missed</th><th class="n hide-sm">Timeouts</th><th class="n">Stalled min</th><th class="n hide-sm">Team failed</th><th class="n">Deferred</th><th>All done</th></tr></thead><tbody><tr class="empty"><td colspan="8">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with no valve, the ERP stalls in the first minute and doesn't recover before 6:00 PM: 120 stalled minutes, 762 of the 1,500 payments due today miss the 5:00 PM run, and 2,068 of the finance team's own postings fail. Of the 9,150 invoices it does post, 7,630 went in after the agent had given up on them, so every retry of those is a duplicate the ERP has to refuse. With the valve at 75%, response time stays under 4 seconds, every payment due today makes the run, and the last month-end invoice is posted at 4:32 PM, with 49 timeouts all afternoon. Push the limit to 85% and timeouts jump to 5,320. At 90% the ERP stalls again, valve or not. With five agents and no valve the ERP copes; the trouble starts when someone adds a sixth. And with the valve on, 40 agents give the same afternoon as 24.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Eight steps</h2></div>
+  <ol class="steps">
+    <li><b>Find out what the old system can really take.</b> Postings a minute, connections, at month-end, with people on it. Ask the team that runs it, and load-test a copy if you can. Then subtract what the people and the other systems need. That's your budget, not the number on the vendor's datasheet.</li>
+    <li><b>Put a bounded queue in front of it.</b> Bounded means it has a maximum, and when it's full it says so. An unbounded queue just moves the flood somewhere quieter.</li>
+    <li><b>Meter the flow under capacity.</b> A token bucket or a concurrency limit, set below the budget from step 1. It's plain code or a gateway setting. It never lives in a prompt, and the agent can't talk its way past it.</li>
+    <li><b>Publish the signal, and make the agents obey it.</b> Queue depth, plus a clear "not now": HTTP 429 or 503 with a Retry-After time, or the same thing returned by the agent's posting tool as a normal result. An agent that's told to wait 40 seconds waits 40 seconds. It doesn't retry in five.</li>
+    <li><b>Give the work lanes.</b> What must happen today goes first. Low-priority work gets a later window, with a time attached, so it's deferred and never quietly dropped. Write the lanes down with the people who own the work.</li>
+    <li><b>Send retries through the valve.</b> Retries count against the same limit, with backoff, jitter and a budget, so they can't become a second flood. Every posting carries a key, because a timeout doesn't mean it failed: the ERP may have posted it anyway.</li>
+    <li><b>Watch the system, not just the queue.</b> Response time and errors at the ERP, and the age of the oldest item in the queue. If response time climbs, turn the limit down. If the oldest item gets too old, tell a person.</li>
+    <li><b>Raise the limit only with evidence.</b> A load test, a quiet week, the owner's agreement. Then raise it a step and watch. The cliff in the simulation is a few percent above a comfortable limit.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it whenever fast agents write into something slower than they are</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Agents write into a system that's older, slower or shared with people: an ERP, a core banking system, a claims platform, a mainframe screen.</li>
+      <li>Work arrives in bursts: month-end, a backlog release, a migration, a morning batch.</li>
+      <li>You don't own the system and can't scale it, or scaling it takes a project and a budget.</li>
+      <li>Some of the work has a deadline and some doesn't, and you'd rather choose which waits than let the crush choose.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The volume is low and one at a time: a single agent answering questions won't flood anything. A plain timeout and one retry are enough.</li>
+      <li>A person is waiting on the answer as it happens. A queue makes them wait in silence. Shed with an honest message instead, or step down a <a href="../fallback-ladder/">Fallback Ladder</a>.</li>
+      <li>The real fix sits in the system: a bulk import or batch API that takes 12,000 postings as one job. Use it, and keep a valve only for what's left.</li>
+      <li>The target scales on demand, and you've tested it at your peak. Keep a limit for cost, but you don't need to build a queue for capacity.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Work waits, and people see it</h3><p>The agents could read all 12,000 invoices in under ten minutes. With the valve at 75%, the last month-end invoice is posted at 4:32 PM, and 2,400 archive re-coding jobs are told to come back at 7:00 PM. Someone has to agree to that before month-end, not during it.</p></div>
+    <div><h3>The real limit is hard to find</h3><p>It changes with the hour, the people on the system and the batch jobs running beside it, and vendors rarely publish it. Little's law helps you reason about it: the number of requests inside a system equals the arrival rate times the time each one spends there. At 400 a minute and 30 seconds each, that's 200 requests in the ERP at once, which is how a 240-connection pool fills.</p></div>
+    <div><h3>A queue can hide trouble</h3><p>Nothing fails, so nothing alarms. A queue that grows all afternoon looks calm until the payment run. Bound it, alert on the age of the oldest item, and show the depth to the people who own the work.</p></div>
+    <div><h3>Limits go stale</h3><p>A limit that was right in March is wrong after an upgrade, or when another team's agents start posting too. Adaptive limits, borrowed from TCP congestion control, follow response time instead of a fixed number. They adjust themselves, and they're harder to explain when something goes wrong.</p></div>
+    <div><h3>One system, many valves</h3><p>If every team puts its own limiter in front of the same ERP, each one looks polite and the sum still floods it. One valve per system of record, owned by whoever owns that system, with each team getting a share.</p></div>
+    <div><h3>Everyone's work is urgent</h3><p>Lanes get political fast. Agree on what goes first with finance and operations, write it down, and review it after each close. If everything's in the priority lane, there's no priority lane.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: let the old system pull</h3><p>Instead of pushing at a limit, put the work on a queue and let a worker beside the ERP take the next item when it's ready. Its pace becomes the limit. Pull-based consumers, queue-triggered functions with a concurrency cap and subscriber flow control all work this way.</p></div>
+    <div><h3>Variant: an adaptive valve</h3><p>The limit follows the ERP's response time: up a little while it stays fast, down sharply when it slows. It finds the cliff's edge without you guessing it, at the cost of being harder to reason about.</p></div>
+    <div><h3>Related: <a href="../staggered-return/">Staggered Return (M16)</a></h3><p>The valve stops a flood while the system is up. When a system comes back after an outage, every waiting agent wants in at once. Staggered Return spreads them out so the recovery doesn't knock it over again.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>A timeout doesn't mean the posting failed. In the no-valve run, thousands were posted after the agent had given up on them. Only a key keeps the retry from paying a supplier twice.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a> and <a href="../fallback-ladder/">Fallback Ladder (M14)</a></h3><p>The fuse caps spend and loops; the valve caps pace. When the ERP is down rather than slow, the valve's queue simply holds, and the ladder decides what the agent can still do for people in the meantime.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>The valve is plain code: written once, tested and run without a model call, so it behaves the same on the busiest day of the year. Raising its limit is earned the Proven Autonomy way: with evidence from a load test and a calm close, agreed with the system's owner, one step at a time.</p></div>
+  </div>
+  <div class="pv-word">
+    <div class="mark">The word: backpressure</div>
+    <p><b>The classic meaning:</b> when a downstream part of a system can't keep up, it signals upstream to slow down, rather than buffering without limit or silently dropping work.</p>
+    <p><b>For AI agents:</b> agents are the fastest senders most old systems have ever met. Backpressure is how the slow system's limits reach them as a signal they obey. The Pressure Valve is one way to build it. See all twelve words in <a href="../system-words/">System words for AI agents</a>.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Queues and limiters are everywhere. The limit you pick is yours.</h2><p>Features and names change often, and some are in preview. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>Queues on AWS</h3><p>Amazon SQS in front of the posting worker, with Lambda's maximum concurrency on the SQS event source: once it's reached, Lambda stops reading more messages from the queue.</p></div>
+    <div><h3>Queues on Azure and Google Cloud</h3><p>Azure Service Bus queues with a worker that takes what it can handle. Google Cloud Pub/Sub with subscriber flow control, which stops pulling once a set number of messages are outstanding.</p></div>
+    <div><h3>Open-source brokers</h3><p>RabbitMQ with a queue length limit (reject-publish tells the publisher no) and consumer prefetch. Apache Kafka, where consumers pull at their own pace and consumer lag is your queue depth.</p></div>
+    <div><h3>Gateways</h3><p>Azure API Management's rate-limit-by-key policy, which answers 429 with a Retry-After header. Kong's rate-limiting plugins. Envoy's local rate limit, a token bucket, and its adaptive concurrency filter, which adjusts the limit from measured latency.</p></div>
+    <div><h3>Durable workflows and libraries</h3><p>Temporal task queues with a rate limit on activities across all workers, so adding workers doesn't raise the pace. Netflix's open-source concurrency-limits library for adaptive limits in your own services.</p></div>
+    <div><h3>The signal</h3><p>HTTP 429 Too Many Requests (RFC 6585) and 503 Service Unavailable, each with Retry-After (RFC 9110). Inside an agent, return the same "wait this long" from the posting tool as an ordinary result, so the agent plans around it instead of treating it as an error.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 6 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day06-queues/">The Model API Went Down at Month-End. Where Did 12,000 Invoices Go?</a></p></div>
+  <ol class="sources">
+    <li>Google, Site Reliability Engineering, <a href="https://sre.google/sre-book/handling-overload/" target="_blank" rel="noopener">Chapter 21, Handling Overload</a> (criticality, client-side throttling, retry budgets).</li>
+    <li>Google, Site Reliability Engineering, <a href="https://sre.google/sre-book/addressing-cascading-failures/" target="_blank" rel="noopener">Chapter 22, Addressing Cascading Failures</a> (queue management, load shedding, work done for clients who gave up).</li>
+    <li>D. Yanacek, <a href="https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload" target="_blank" rel="noopener">Using load shedding to avoid overload</a>, Amazon Builders' Library.</li>
+    <li>M. Brooker, <a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" target="_blank" rel="noopener">Timeouts, retries, and backoff with jitter</a>, Amazon Builders' Library.</li>
+    <li>J. D. C. Little, <a href="https://doi.org/10.1287/opre.9.3.383" target="_blank" rel="noopener">A Proof for the Queuing Formula: L = λW</a>, Operations Research 9(3), 1961.</li>
+    <li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc6585.html#section-4" target="_blank" rel="noopener">RFC 6585, section 4: 429 Too Many Requests</a>; <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after" target="_blank" rel="noopener">RFC 9110, section 10.2.3: Retry-After</a> and <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-503-service-unavailable" target="_blank" rel="noopener">section 15.6.4: 503 Service Unavailable</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html" target="_blank" rel="noopener">Configuring scaling behavior for SQS event source mappings</a> (maximum concurrency).</li>
+    <li>Google Cloud, <a href="https://docs.cloud.google.com/pubsub/docs/flow-control" target="_blank" rel="noopener">Handle transient spikes with flow control</a> (Pub/Sub).</li>
+    <li>RabbitMQ, <a href="https://www.rabbitmq.com/docs/maxlength" target="_blank" rel="noopener">Queue Length Limit</a> (overflow behavior, reject-publish).</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/api-management/rate-limit-by-key-policy" target="_blank" rel="noopener">Limit call rate by key</a> (Azure API Management).</li>
+    <li>Kong, <a href="https://developer.konghq.com/plugins/rate-limiting-advanced/" target="_blank" rel="noopener">Rate Limiting Advanced</a>.</li>
+    <li>Envoy, <a href="https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/local_rate_limit_filter" target="_blank" rel="noopener">Local rate limit</a> and <a href="https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter" target="_blank" rel="noopener">Adaptive concurrency</a>.</li>
+    <li>Temporal, <a href="https://docs.temporal.io/design-patterns/downstream-rate-limiting" target="_blank" rel="noopener">Downstream rate limiting</a>.</li>
+    <li>Netflix, <a href="https://github.com/Netflix/concurrency-limits" target="_blank" rel="noopener">concurrency-limits</a> (GitHub).</li>
+  </ol>
+  <div class="cta">
+    <div><h3>What's the slowest system your agents write to?</h3><p>Tell me what it is and what month-end looks like for it. I'll help you find its real limit, draw the lanes and set the first valve.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-pressure-valve.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -100,7 +100,10 @@ section.sec > .head p{color:var(--ink-2);font-size:1.12rem;margin:4px 0 0}
 .pull{font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.4;font-weight:560;border-left:3px solid var(--amber);padding:4px 0 4px 20px;margin:26px 0;max-width:760px}
 
 /* families */
-.families{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.families{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+a.family.words-tile{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--teal-soft);border-color:var(--teal-2)}
+a.family.words-tile:hover{border-color:var(--teal)}
+a.family.words-tile .go{margin-top:auto;font-weight:620;color:var(--teal)}
 .family{border:1px solid var(--rule);border-radius:14px;background:var(--sheet);padding:22px}
 .family .k{font:600 .92rem var(--f-mono);color:var(--teal);letter-spacing:.04em}
 .family h3{margin:8px 0 10px;font-size:1.35rem}

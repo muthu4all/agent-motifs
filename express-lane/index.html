@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Express Lane · Agent Motif M18</title>
+<meta name="description" content="Agent Motif M18, Express Lane: work for AI agents is sorted by size before it queues. Quick questions get a lane with reserved capacity; long documents and batch runs get a capped lane and are cut into chunks. The answer to head-of-line blocking. A seeded simulation of a law firm's morning on shared model capacity.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/express-lane/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Express Lane · the one-item shopper never waits behind the full cart">
+<meta property="og:description" content="Agent Motif M18. Watch a 900-page review and a batch of 300 summaries hold up every quick question, then switch the express lane on. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/express-lane/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/express-lane.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Express Lane · the one-item shopper never waits behind the full cart">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Express Lane · the one-item shopper never waits behind the full cart">
+<meta name="twitter:description" content="Agent Motif M18. Watch a 900-page review and a batch of 300 summaries hold up every quick question, then switch the express lane on. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/express-lane.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+.el-faint{color:var(--faint)}
+#el-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#el-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#el-story p{margin:0 0 6px}
+#el-log td{font-size:.98rem}
+#sim-el .ctl output{white-space:nowrap}
+#simulation .simgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-el .seg{width:100%}#sim-el .seg button{flex:1;padding:9px 8px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M18 · Keep it flowing</div>
+    <h1>Express Lane</h1>
+    <p class="def">Work for AI agents is <strong>sorted by size before it queues</strong>. Quick questions get their own lane with reserved capacity. Long jobs get a capped lane and are cut into chunks, so they can't stand in front of everyone.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it flowing</span>
+      <span><b>The word</b> <a href="../system-words/#head-of-line-blocking">head-of-line blocking</a></span>
+      <span><b>From</b> Architecture of the Day, Day 37</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Express Lane glyph"><defs><marker id="g18-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g18-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g18-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g18-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="4" y="16" width="20" height="64" rx="5" class="n-guard"/>
+<line x1="26" y1="28" x2="126" y2="28" class="e-g flow" marker-end="url(#g18-g)"/>
+<rect x="44" y="22" width="10" height="12" rx="2" class="f-ink"/>
+<rect x="68" y="22" width="10" height="12" rx="2" class="f-ink"/>
+<rect x="92" y="22" width="10" height="12" rx="2" class="f-ink blink"/>
+<rect x="30" y="57" width="58" height="20" rx="3" class="n-sys"/>
+<rect x="92" y="57" width="26" height="20" rx="3" class="n-ai"/>
+<path d="M44 57 v20 M59 57 v20 M74 57 v20 M105 57 v20" class="e" style="stroke:var(--sheet);stroke-width:2.5"/>
+<rect x="130" y="10" width="36" height="76" rx="6" class="n-ai"/>
+<rect x="136" y="20" width="24" height="9" rx="2" class="f-g"/>
+<rect x="136" y="34" width="24" height="9" rx="2" class="f-gray"/>
+<rect x="136" y="48" width="24" height="9" rx="2" class="f-gray"/>
+<rect x="136" y="62" width="24" height="9" rx="2" class="f-gray"/></svg><span>M18 glyph: small requests take their own lane past a long, chunked job into shared capacity</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Wednesday, 10 AM. "The AI is down."</h2></div>
+  <div class="prose">
+    <p>A law firm in London, with offices from Dublin to Dubai, runs its AI assistants on one shared pool of model capacity. It's a provisioned deployment with a fixed number of slots and one worker queue in front of it. Most days it's plenty. Lawyers ask quick things in the middle of meetings: what's the notice period in this lease, is there a change-of-control clause, who signed the 2019 amendment. Each answer takes a few seconds.</p>
+    <p>At 10:00 a partner sends a 900-page due-diligence review. The review tool splits it into ninety sections and sends them all at once. At 10:02 a paralegal starts a batch of 300 contract summaries. Both are perfectly reasonable jobs. Both go into the same queue as everything else.</p>
+    <p>For the next half hour, every quick question lands behind about 390 long calls. At 10:34, 136 lawyers are waiting at the same moment. Some wait half an hour. Most give up long before that, and the word goes round the floor: the AI is down. Nothing is down. Every slot is busy, mostly with work nobody is sitting and waiting for. (Illustrative scene. The firm is a composite, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">Nobody minds the big job taking an hour. They mind their ten-second question taking twenty minutes.</p>
+  <div class="prose">
+    <p>This is one of the oldest failures in computing, and it has a name: head-of-line blocking. The first item in a queue holds up everything behind it. HTTP/1.1 pipelining had it, and the HTTP/2 specification says plainly that pipelining "still suffers from application-layer head-of-line blocking". HTTP/2 fixed that layer, and notes that TCP's own head-of-line blocking "is not addressed by this protocol". QUIC, the transport under HTTP/3, gives every stream its own ordering for that reason. In 1987, Karol, Hluchyj and Morgan showed that a packet switch with one first-in, first-out queue per input tops out at about 58.6% throughput under uniform random traffic, because packets wait behind a blocked head.</p>
+    <p>LLM serving engines met it too. Orca (OSDI 2022) scheduled one model iteration at a time instead of one whole request, so a long generation no longer held a batch hostage. vLLM chunks long prompts so they don't stall everyone else's tokens. What's new with agents is one level up, in our own queues: the big jobs are now one click away. A partner can send 900 pages as easily as one question, and an agent in a loop can launch 300 calls before anyone notices.</p>
+    <p>Little's law says why the room fills up so fast. The number of people waiting equals the arrival rate times the wait. At four questions a minute and a fifteen-minute wait, that's about sixty people staring at a spinner at once.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Sort first, then queue. Quick work gets a lane it can't lose.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 440" role="img" aria-labelledby="elw-t"><title id="elw-t">Express Lane circuit: the AI agents send every request through a sorter written in code, which looks at size and urgency before anything queues. Quick questions go to an express lane with reserved slots and go first on any free slot. Long jobs go to a bulk lane that may use at most the unreserved slots, cut into ten-second chunks. Work that can wait hours goes to a provider batch API. The model capacity is eight shared slots, two of them reserved for quick questions.</title><defs><marker id="elw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="elw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="elw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="elw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="84" cy="200" r="66" class="n-ai"/><text x="84" y="190" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agents</text><text x="84" y="217" text-anchor="middle" class="t2" font-size="15">questions, files</text><text x="84" y="236" text-anchor="middle" class="t2" font-size="15">and batches</text><line x1="152" y1="200" x2="196" y2="200" class="e-ai" marker-end="url(#elw-a)"/><rect x="200" y="140" width="170" height="120" rx="12" class="n-guard"/><text x="285.0" y="187" text-anchor="middle" class="tt" font-size="20" font-weight="650">Sorter (code)</text><text x="285.0" y="209" text-anchor="middle" class="t2" font-size="16">size and urgency,</text><text x="285.0" y="231" text-anchor="middle" class="t2" font-size="16">before the queue</text><rect x="430" y="40" width="320" height="84" rx="12" class="n-guard"/><text x="590.0" y="79" text-anchor="middle" class="tt" font-size="19" font-weight="650">Express lane</text><text x="590.0" y="100" text-anchor="middle" class="t2" font-size="15">quick questions: reserved slots, first</text><rect x="430" y="158" width="320" height="84" rx="12" class="n-src"/><text x="590.0" y="197" text-anchor="middle" class="t" font-size="19" font-weight="650">Bulk lane</text><text x="590.0" y="218" text-anchor="middle" class="t2" font-size="15">long jobs: capped, 10-second chunks</text><rect x="430" y="300" width="320" height="84" rx="12" class="n-src"/><text x="590.0" y="339" text-anchor="middle" class="t" font-size="19" font-weight="650">Can wait hours</text><text x="590.0" y="360" text-anchor="middle" class="t2" font-size="15">overnight work: a provider batch API</text><path d="M372,180 C 400,180 400,82 426,82" class="e-g" marker-end="url(#elw-g)"/><line x1="372" y1="200" x2="426" y2="200" class="e" marker-end="url(#elw-i)"/><path d="M372,220 C 400,220 400,342 426,342" class="e" marker-end="url(#elw-i)"/><text x="590" y="145" text-anchor="middle" class="tt" font-size="15" font-weight="600">never queues behind a big job</text><rect x="800" y="30" width="200" height="240" rx="12" class="n-ai"/><text x="900" y="56" text-anchor="middle" class="ta" font-size="19" font-weight="650">Model capacity</text><text x="900" y="76" text-anchor="middle" class="t2" font-size="15" font-weight="500">8 slots, shared</text><rect x="820" y="88" width="160" height="16" rx="4" class="n-guard"/><text x="900" y="101" text-anchor="middle" class="tt" font-size="13" font-weight="650">reserved</text><rect x="820" y="110" width="160" height="16" rx="4" class="n-guard"/><text x="900" y="123" text-anchor="middle" class="tt" font-size="13" font-weight="650">reserved</text><rect x="820" y="132" width="160" height="16" rx="4" class="n-sys"/><rect x="820" y="154" width="160" height="16" rx="4" class="n-sys"/><rect x="820" y="176" width="160" height="16" rx="4" class="n-sys"/><rect x="820" y="198" width="160" height="16" rx="4" class="n-sys"/><rect x="820" y="220" width="160" height="16" rx="4" class="n-sys"/><rect x="820" y="242" width="160" height="16" rx="4" class="n-sys"/><path d="M752,82 C 776,82 776,100 796,100" class="e-g" marker-end="url(#elw-g)"/><line x1="752" y1="200" x2="796" y2="200" class="e" marker-end="url(#elw-i)"/><line x1="1002" y1="150" x2="1032" y2="150" class="e" marker-end="url(#elw-i)"/><text x="1038" y="155" text-anchor="start" class="t2" font-size="15" font-weight="600">answers</text><line x1="752" y1="342" x2="796" y2="342" class="e" marker-end="url(#elw-i)"/><rect x="800" y="300" width="200" height="84" rx="12" class="n-ai"/><text x="900.0" y="339" text-anchor="middle" class="ta" font-size="19" font-weight="650">Batch API</text><text x="900.0" y="360" text-anchor="middle" class="t2" font-size="15">results within 24 h</text><text x="590" y="424" text-anchor="middle" class="tt" font-size="16" font-weight="600">Teal: the sort and the reserve, written in code</text></svg><svg class="tall" viewBox="0 0 406 1004" role="img" aria-labelledby="elt-t"><title id="elt-t">Express Lane circuit, top to bottom: AI agents, a sorter in code, then an express lane for quick questions with reserved slots, a bulk lane for long jobs in chunks, the shared model capacity of eight slots with two reserved, and a batch API for work that can wait hours.</title><defs><marker id="elt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="elt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="elt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="elt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="74" r="66" class="n-ai"/><text x="200" y="64" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agents</text><text x="200" y="93" text-anchor="middle" class="t2" font-size="17">questions, files</text><line x1="200" y1="142" x2="200" y2="170" class="e-ai" marker-end="url(#elt-a)"/><rect x="40" y="174" width="320" height="90" rx="12" class="n-guard"/><text x="200.0" y="216" text-anchor="middle" class="tt" font-size="22" font-weight="650">Sorter (code)</text><text x="200.0" y="239" text-anchor="middle" class="t2" font-size="17">size and urgency, first</text><line x1="200" y1="266" x2="200" y2="286" class="e-g" marker-end="url(#elt-g)"/><rect x="50" y="290" width="330" height="78" rx="12" class="n-guard"/><text x="215.0" y="326" text-anchor="middle" class="tt" font-size="21" font-weight="650">Express lane</text><text x="215.0" y="348" text-anchor="middle" class="t2" font-size="16">quick questions, reserved, first</text><path d="M40,240 L18,240 L18,866 L46,866" class="e" marker-end="url(#elt-i)"/><path d="M18,439 L46,439" class="e" marker-end="url(#elt-i)"/><rect x="50" y="400" width="330" height="78" rx="12" class="n-src"/><text x="215.0" y="436" text-anchor="middle" class="t" font-size="21" font-weight="650">Bulk lane</text><text x="215.0" y="458" text-anchor="middle" class="t2" font-size="16">long jobs, capped, chunked</text><rect x="50" y="520" width="330" height="250" rx="12" class="n-ai"/><text x="215" y="552" text-anchor="middle" class="ta" font-size="21" font-weight="650">Model capacity</text><text x="215" y="576" text-anchor="middle" class="t2" font-size="16" font-weight="500">8 slots, shared</text><rect x="80" y="594" width="270" height="16" rx="4" class="n-guard"/><text x="215" y="607" text-anchor="middle" class="tt" font-size="14" font-weight="650">reserved</text><rect x="80" y="615" width="270" height="16" rx="4" class="n-guard"/><text x="215" y="628" text-anchor="middle" class="tt" font-size="14" font-weight="650">reserved</text><rect x="80" y="636" width="270" height="16" rx="4" class="n-sys"/><rect x="80" y="657" width="270" height="16" rx="4" class="n-sys"/><rect x="80" y="678" width="270" height="16" rx="4" class="n-sys"/><rect x="80" y="699" width="270" height="16" rx="4" class="n-sys"/><rect x="80" y="720" width="270" height="16" rx="4" class="n-sys"/><rect x="80" y="741" width="270" height="16" rx="4" class="n-sys"/><path d="M380,329 L394,329 L394,640 L384,640" class="e-g" marker-end="url(#elt-g)"/><line x1="215" y1="480" x2="215" y2="516" class="e" marker-end="url(#elt-i)"/><rect x="50" y="826" width="330" height="78" rx="12" class="n-src"/><text x="215.0" y="862" text-anchor="middle" class="t" font-size="21" font-weight="650">Can wait hours</text><text x="215.0" y="884" text-anchor="middle" class="t2" font-size="16">overnight: a batch API</text><line x1="215" y1="906" x2="215" y2="926" class="e" marker-end="url(#elt-i)"/><rect x="50" y="930" width="330" height="64" rx="12" class="n-ai"/><text x="215.0" y="959" text-anchor="middle" class="ta" font-size="21" font-weight="650">Batch API</text><text x="215.0" y="981" text-anchor="middle" class="t2" font-size="16">results within 24 h</text></svg>
+    <figcaption><b>Fig. 2</b>Every request goes through a sorter written in code before it queues. It looks at size (input tokens and the kind of task) and urgency (is someone waiting?). Quick questions go to the express lane: a small reserved share of the slots, and first claim on any slot that frees up. Long jobs go to a bulk lane that may use only the unreserved slots, cut into chunks of about ten seconds, so a slot frees up often. Work that can wait hours leaves the pool for a provider's batch API. The simulation below runs the first two lanes.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run the morning with one queue, then with an express lane</h2><p>9:30 to 11:00 AM on 8 shared slots: 300 quick questions, a 900-page review at 10:00 and a batch of 300 contract summaries at 10:02. Run it with one queue, then with the express lane. Change how many slots are reserved and how big the review is. Seeded, so you see the same morning I do. Sizes, speeds and patience are illustrative.</p></div>
+  <div class="sim" id="sim-el">
+    <div class="bar">
+      <div class="ctl"><span>The queue</span><div class="seg" data-ctl="mode" role="group" aria-label="How work queues for the model"><button type="button" class="off" data-v="off" aria-pressed="true">One queue</button><button type="button" data-v="on" aria-pressed="false">Express lane</button></div></div>
+      <label class="ctl"><span>Reserved for quick questions: <output data-out="reserve">2 of 8 slots</output></span><input type="range" data-ctl="reserve" min="0" max="6" step="1" value="2"></label>
+      <label class="ctl"><span>The review: <output data-out="pages">900 pages</output></span><input type="range" data-ctl="pages" min="300" max="1800" step="300" value="900"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Top: the queue, drawn as blocks sized by how much work each request needs, flowing right into eight model slots. With one queue, everything waits in a single line. With the express lane, quick questions have their own lane and reserved slots, and long jobs wait in a bulk lane in ten-second chunks. Bottom: a chart of how long each quick question waited, by the time it was asked, on a log scale with a line at 30 seconds. The counters, the lanes table and the question log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="q">0</div><div class="l">Quick questions</div></div>
+      <div class="counter guard"><div class="v" data-c="p95">–</div><div class="l">95% waited at most (p95)</div></div>
+      <div class="counter bad"><div class="v" data-c="slow">0</div><div class="l">Waited over 30 seconds</div></div>
+      <div class="counter bad"><div class="v" data-c="gave">0</div><div class="l">Gave up: "the AI is down"</div></div>
+      <div class="counter"><div class="v" data-c="long">–</div><div class="l">Batch of 300 done at</div></div>
+      <div class="counter"><div class="v" data-c="cap">–</div><div class="l">Capacity used, 10:00 to 10:40</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The firm, the sizes and the speeds are made up to show the shape. A quick question needs 4 to 16 seconds of a slot; a ten-page review section about 50 seconds; a contract summary 28 to 55 seconds. Each person waits between 25 seconds and 4 minutes before giving up, and a question someone gave up on still runs when its turn comes. In the express lane, chunking adds 10% extra work for overlap and a merge step.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The lanes, as declared</h3>
+      <p class="sub">What goes where, how much capacity each lane may use, and how much work is waiting in it right now.</p>
+      <div class="scroll-x"><table class="t" id="el-lanes"><thead><tr><th>Lane</th><th>What goes there</th><th>Capacity</th><th class="n">Waiting</th><th class="n">Work ahead</th></tr></thead><tbody></tbody></table></div>
+      <div id="el-story"></div>
+    </div>
+    <div class="panel">
+      <h3>Quick questions, latest first</h3>
+      <p class="sub">What the lawyers saw. Red rows waited over 30 seconds or gave up; teal rows went through the express lane.</p>
+      <div class="scroll-x"><table class="t" id="el-log"><thead><tr><th>Asked</th><th>Question, office</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try both queues first. Then set the reserve to 0, then to 6, and double the review to 1,800 pages.</p>
+    <div class="scroll-x"><table class="t runs" id="el-runs"><thead><tr><th>Queue</th><th class="n hide-sm">Reserve</th><th class="n hide-sm">Pages</th><th class="n">p95 wait</th><th class="n">Over 30 s</th><th class="n">Gave up</th><th class="n hide-sm">Review done</th><th class="n">Batch done</th><th class="n hide-sm">Capacity used</th></tr></thead><tbody><tr class="empty"><td colspan="9">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with one queue, the morning is fine until 10:00. Then every quick question joins the back of a line with about half an hour of work in it. In my run, 151 of the 300 waited over 30 seconds, 148 people gave up, and the slowest question waited 32 minutes. Switch on the express lane and none of them wait over 30 seconds; 95% start in under a second. The price is real: the review finishes at 10:13 instead of 10:09, the batch at 10:51 instead of 10:35, and capacity used from 10:00 to 10:40 drops from 94% to 82%, because two slots sit free while the batch waits. Now set the reserve to zero. On this morning it does almost as well: quick questions still go first and wait a few seconds for a chunk to finish, and the batch is done by 10:41. Sorting, going first and chunking do most of the work. The reserve is insurance for what this morning doesn't have: a call that can't be split, a provider call that hangs. Set it to 6 and you've starved the bulk lane instead: the batch runs until 12:31 PM.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Eight steps</h2></div>
+  <ol class="steps">
+    <li><b>Estimate the size before anything queues.</b> Input tokens are known before the call. The kind of task tells you a lot about the output: a summary of 900 pages is big, "what's the notice period" is small. The caller says whether a person is waiting.</li>
+    <li><b>Name the lanes: two, or three.</b> Express, where someone is waiting right now. Bulk, where someone will look later today. Overnight, where nobody will look until tomorrow. Write the rules for each in code, with the size limit for the express lane.</li>
+    <li><b>Give quick work the first claim on capacity.</b> When a slot frees up, the express lane goes first. A separate line isn't enough if it shares the same door.</li>
+    <li><b>Cut long jobs into chunks.</b> Sections, pages, contracts. Each chunk is short, so slots free up often and the next quick question never waits long. The serving engine does the same thing one level down when it chunks long prompts.</li>
+    <li><b>Cap the bulk lane.</b> It may use what the express lane doesn't reserve, and no single job may take the whole pool. Big jobs from different people share the bulk lane instead of queuing behind each other.</li>
+    <li><b>Reserve a small share for the express lane.</b> Size it to the peak of quick work, not the average, and keep it small. It's insurance for the calls you can't chunk.</li>
+    <li><b>Send what can wait hours off the pool.</b> Overnight summaries and back-office checks go to a provider's batch API, at about half price, and never touch the slots people are waiting on.</li>
+    <li><b>Watch the wait per lane, not the average.</b> The express lane's p95 wait is what the lawyers feel. The bulk lane's finish time is what the partner feels. An average of the two hides both.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when small and large work share one pool</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Quick questions and long jobs share fixed capacity: provisioned throughput, your own GPUs, one worker queue, one rate limit.</li>
+      <li>People wait on the answers in real time, in meetings, in chat, on the phone.</li>
+      <li>Anyone, or any agent, can launch a huge job with one click or one loop.</li>
+      <li>"The AI is slow" complaints cluster at certain hours, while the dashboards say the service is healthy.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>All the work is about the same size. Then one queue is fair, and lanes only add rules.</li>
+      <li>Nobody shares a queue: each team has its own capacity, or calls go straight to a provider with room to spare.</li>
+      <li>The real problem is too little capacity overall. Lanes decide who waits; they don't make waiting go away.</li>
+      <li>You can't estimate size before the call. Then start by measuring, and sort later.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Long jobs finish later</h3><p>In the simulation, the batch finishes 16 minutes later and the review 4 minutes later. That's the trade, and it should be said out loud to the people who run long jobs. Most are happy to swap minutes on a batch for a floor of colleagues who can still ask questions.</p></div>
+    <div><h3>Reserved capacity sits idle</h3><p>Two reserved slots are two slots the batch can't use, even when no question is waiting. Capacity used drops from 94% to 82% in the crunch. The fix is the borrowing variant in section 07, which needs short chunks to be safe.</p></div>
+    <div><h3>Size is a guess before the call</h3><p>You know the input. You don't know the output. A "quick" question with a 200-page lease pasted in isn't quick. Sort by input size and task type, cap the output tokens in the express lane, and move anything that runs long to the bulk lane next time.</p></div>
+    <div><h3>Chunking changes the answer</h3><p>Overlap and a merge step cost extra work (10% in the simulation, illustrative). Worse, a contract's clause 4 can depend on a definition in clause 31, and a chunk can't see both. Test chunked results against whole-document results before you trust them.</p></div>
+    <div><h3>Everyone wants the fast lane</h3><p>If the express lane is fast, every job will call itself express. Enforce the size limit in code, not on the honor system, and report express use per team so the habit stays visible.</p></div>
+    <div><h3>Starving the other side is a failure too</h3><p>Set the reserve to 6 of 8 and the batch runs into the afternoon. Give the bulk lane a floor and a deadline of its own, and alert when it misses it, the same way you'd alert on the express lane's wait.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>The word: head-of-line blocking</h3><p>The classic definition: the first item in a queue holds up everything behind it. For an agent, it's one huge document or batch sitting in front of a hundred quick questions on shared capacity. More words like it on <a href="../system-words/">System words for AI agents</a>.</p></div>
+    <div><h3>Variants: a borrowable reserve, and a third lane</h3><p>Let the bulk lane borrow idle reserved slots, one short chunk at a time, so the reserve stops costing capacity; a quick question then waits at most one chunk. And add an overnight lane that leaves the pool entirely for a provider's batch API.</p></div>
+    <div><h3>Related: <a href="../pressure-valve/">Pressure Valve (M15)</a></h3><p>The express lane decides who goes first. The pressure valve decides how much gets in at all. When the bulk lane is full, it should push back on the batch script, not grow forever.</p></div>
+    <div><h3>Related: <a href="../fair-share/">Fair Share (M19)</a></h3><p>The same shape, cut a different way. Express Lane keeps big jobs from crowding out small ones. Fair Share keeps one tenant or team from crowding out the others. Most pools need both.</p></div>
+    <div><h3>Related: <a href="../cheapest-capable-router/">Cheapest-Capable Router (M7)</a></h3><p>The router picks the model; the lane picks the moment. A quick question routed to a small model can have a small pool of its own, which is the strongest express lane there is.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a></h3><p>An agent in a loop that launches 300 calls is a bulk job whether it says so or not. The fuse caps what it can spend; the lane caps how much of the pool it can hold.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a></h3><p>Many quick questions repeat: notice periods, renewal dates, governing law. A capsule, tested code that reads the clause from an index with no model call at run time, answers them without queuing at all. The fastest lane is the one that skips the pool.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Lane rights belong in an agent's envelope. An agent at a low level may submit to the bulk lane only, with a cap. Launching hundreds of calls at once is a right it earns on its record, not one it gets by default.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">The lanes are yours to declare. These help you run them.</h2><p>Features and names change often, and some are in preview or limited to certain models. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>Inside the serving engine</h3><p>vLLM chunks long prompts by default where it can and schedules waiting decode steps first. Its scheduler also has a "priority" policy, where a lower value is served earlier. NVIDIA Dynamo can pass a per-request priority down to vLLM.</p></div>
+    <div><h3>Provider service tiers</h3><p>OpenAI's service_tier: priority processing (renamed Fast mode in 2026) for the express lane, flex processing at batch rates for slower work. Amazon Bedrock's tiers: Reserved, Priority, Standard and Flex, chosen per request.</p></div>
+    <div><h3>Reserved capacity</h3><p>Azure OpenAI provisioned throughput, with spillover that sends overage to a standard deployment. Vertex AI Provisioned Throughput, sized in generative AI scale units. Amazon Bedrock's Reserved tier.</p></div>
+    <div><h3>The long lane</h3><p>Batch APIs from OpenAI, Anthropic (Message Batches), Google (Gemini Batch Mode and Vertex AI batch inference) and Amazon Bedrock. Roughly half the price of the synchronous call for supported models, with results within 24 hours.</p></div>
+    <div><h3>Your own queues</h3><p>Lanes are just queues in front of a worker pool with a slot count, in whatever you already run. Google's SRE book names request criticality, from CRITICAL_PLUS down to SHEDDABLE, with batch jobs SHEDDABLE_PLUS by default. Borrow the vocabulary.</p></div>
+    <div><h3>Measuring it</h3><p>Time each request from arrival to first token, per lane, and chart the p95, not the mean. Count the people who gave up: cancels, closed tabs, the same question asked twice. That count is the cost you can't see on a capacity chart.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 37 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day37-cost/">Which of Your AI Agents Is Actually Worth What It Costs?</a> Batching and shared capacity are where it bites.</p></div>
+  <ol class="sources">
+    <li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc9113.html" target="_blank" rel="noopener">RFC 9113: HTTP/2</a> (2022), Section 1 on head-of-line blocking in HTTP/1.1 pipelining and TCP.</li>
+    <li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc9000.html" target="_blank" rel="noopener">RFC 9000: QUIC, A UDP-Based Multiplexed and Secure Transport</a> (2021).</li>
+    <li>M. J. Karol, M. G. Hluchyj and S. P. Morgan, <a href="https://web.stanford.edu/class/cs244/papers/InputvsOutput.pdf" target="_blank" rel="noopener">Input Versus Output Queueing on a Space-Division Packet Switch</a>, IEEE Transactions on Communications (1987).</li>
+    <li>J. D. C. Little, <a href="https://doi.org/10.1287/opre.9.3.383" target="_blank" rel="noopener">A Proof for the Queuing Formula: L = λW</a>, Operations Research 9(3) (1961).</li>
+    <li>G.-I. Yu, J. S. Jeong, G.-W. Kim, S. Kim and B.-G. Chun, <a href="https://www.usenix.org/conference/osdi22/presentation/yu" target="_blank" rel="noopener">Orca: A Distributed Serving System for Transformer-Based Generative Models</a>, OSDI 2022.</li>
+    <li>A. Agrawal et al., <a href="https://www.usenix.org/conference/osdi24/presentation/agrawal" target="_blank" rel="noopener">Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve</a>, OSDI 2024 (chunked prefills, stall-free scheduling).</li>
+    <li>vLLM, <a href="https://docs.vllm.ai/en/latest/configuration/optimization/" target="_blank" rel="noopener">Optimization and tuning (chunked prefill)</a> and <a href="https://docs.vllm.ai/en/latest/api/vllm/config/scheduler/" target="_blank" rel="noopener">scheduler configuration (fcfs and priority policies)</a>; NVIDIA, <a href="https://docs.nvidia.com/dynamo/latest/agents/priority-scheduling" target="_blank" rel="noopener">Dynamo priority scheduling</a>.</li>
+    <li>Google, <a href="https://sre.google/sre-book/handling-overload/" target="_blank" rel="noopener">Site Reliability Engineering, chapter 21: Handling Overload</a> (request criticality).</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/batch" target="_blank" rel="noopener">Batch API</a>, <a href="https://developers.openai.com/api/docs/guides/priority-processing" target="_blank" rel="noopener">Priority processing</a> and <a href="https://developers.openai.com/api/docs/guides/flex-processing" target="_blank" rel="noopener">Flex processing</a>.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" target="_blank" rel="noopener">Batch processing (Message Batches API)</a>.</li>
+    <li>Google, <a href="https://ai.google.dev/gemini-api/docs/batch-mode" target="_blank" rel="noopener">Gemini API Batch Mode</a>; Google Cloud, <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/batch-prediction-gemini" target="_blank" rel="noopener">Batch inference with Gemini</a> and <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/provisioned-throughput/use-provisioned-throughput" target="_blank" rel="noopener">Use Provisioned Throughput</a>.</li>
+    <li>AWS, <a href="https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-bedrock-fms-batch-inference-50-price" target="_blank" rel="noopener">Amazon Bedrock batch inference at 50% of on-demand price</a> (2024) and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html" target="_blank" rel="noopener">Service tiers for inference</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/provisioned-throughput" target="_blank" rel="noopener">What is provisioned throughput?</a> and <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/spillover-traffic-management" target="_blank" rel="noopener">Spillover traffic management</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Does one big job ever make your AI "go down"?</h3><p>Send me how your agents share model capacity today. I'll help you sketch the lanes: what counts as quick, how much to reserve, and where the batch work should go.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-express-lane.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

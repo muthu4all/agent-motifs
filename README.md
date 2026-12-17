@@ -10,7 +10,7 @@ Like network motifs in biology, these are small circuits that recur because they
 
 - **Site:** https://muthu4all.github.io/agent-motifs/
 
-## The fourteen motifs
+## The twenty motifs
 
 | # | Motif | What it does |
 |---|---|---|
@@ -28,6 +28,16 @@ Like network motifs in biology, these are small circuits that recur because they
 | M12 | [Context Pack](https://muthu4all.github.io/agent-motifs/context-pack/) | A team's assistants load one shared, versioned pack of meanings, decisions and owners; old-version work gets flagged. |
 | M13 | [Plan Checkpoint](https://muthu4all.github.io/agent-motifs/plan-checkpoint/) | The agent writes its plan as data. Code checks it before it runs and checks every step after; a failed step halts and replans. |
 | M14 | [Fallback Ladder](https://muthu4all.github.io/agent-motifs/fallback-ladder/) | When a model or provider fails, the agent steps down a ladder declared in advance, and every answer says which rung gave it. |
+| M15 | [Pressure Valve](https://muthu4all.github.io/agent-motifs/pressure-valve/) | The slow system of record says how much it can take. A valve in code in front of it, a bounded queue and a rate limit, makes agents wait or sets low-priority work aside instead of flooding it. |
+| M16 | [Staggered Return](https://muthu4all.github.io/agent-motifs/staggered-return/) | When a provider or system comes back after an outage, the agents don't all retry at once. They back off with jitter, stop after a budget, and a gateway lets the work back in on a ramp. |
+| M17 | [Hedged Step](https://muthu4all.github.io/agent-motifs/hedged-step/) | Every step in a chain of model and tool calls gets a deadline from one time budget. Independent steps run at once, a slow read gets a second copy and the first answer wins, and when time runs out the agent says what it has. |
+| M18 | [Express Lane](https://muthu4all.github.io/agent-motifs/express-lane/) | Work for AI agents is sorted by size before it queues. Quick questions get a lane with reserved capacity; long jobs get a capped lane, cut into chunks, so they can't stand in front of everyone. |
+| M19 | [Fair Share](https://muthu4all.github.io/agent-motifs/fair-share/) | Every customer, team or agent fleet gets its own share of the shared limits, with a little burst. Idle capacity is lent to whoever has work, and one tenant's surge is throttled at its own quota, never everybody's. |
+| M20 | [Bounded Fan-Out](https://muthu4all.github.io/agent-motifs/bounded-fan-out/) | Before an orchestrator agent delegates, it declares the fan-out: how many sub-agents at once, how deep, one budget for the whole tree, and when enough answers are back. The answer names what's missing. |
+
+M15–M20 form a fifth family, **Keep it flowing**: what happens when the old system-design words (backpressure, thundering herd, tail latency, head-of-line blocking, hot partition, fan-out) meet a client that never gets tired of retrying.
+
+**Companion page:** [System words for AI agents](https://muthu4all.github.io/agent-motifs/system-words/): twelve classic words, each in one sentence, re-explained for AI agents and linked to the motif that answers it, plus six words the AI era added.
 
 Every number the simulations produce is illustrative.
 
@@ -49,5 +59,7 @@ Named, specified architectures for the agent era, by Muthukumar Subramanian: htt
 | [The Compile-Once Enterprise](https://muthu4all.github.io/compile-once-enterprise/) | The LLM builds, code runs: models build tested programs once, plain code runs them | [repo](https://github.com/muthu4all/compile-once-enterprise) |
 | [Proven Autonomy](https://muthu4all.github.io/proven-autonomy/) | An AI agent's freedom, proven per task from verified outcomes, scoped and revocable | [repo](https://github.com/muthu4all/proven-autonomy) |
 | [Proof Before Price](https://muthu4all.github.io/proof-before-price/) | Buy AI on a working preview scored against hidden tests, with the price read last | [repo](https://github.com/muthu4all/proof-before-price) |
+| [Load-Bearing](https://muthu4all.github.io/load-bearing/) | Survey existing apps before AI agents lean on them: ten checks, one verdict, a scanner and a Handover Pack | [repo](https://github.com/muthu4all/load-bearing) |
+| [LIFT](https://muthu4all.github.io/lift-standard/) | An open standard for bringing AI into existing applications: Look, Identify, Fit, Tend, with a board record and 16 templates | [repo](https://github.com/muthu4all/lift-standard) |
 
 If this is useful to you, a star on the repo helps other people find it. Questions, critiques and real-world cases are welcome in [Discussions](https://github.com/muthu4all/agent-motifs/discussions).

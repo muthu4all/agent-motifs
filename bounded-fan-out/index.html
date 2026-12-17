@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bounded Fan-Out · Agent Motif M20</title>
+<meta name="description" content="Agent Motif M20, Bounded Fan-Out: before an orchestrator agent delegates, it declares a maximum width, a depth limit, one budget for the whole tree and a gather rule that answers when enough branches are back and names the ones that aren't. A seeded simulation of one question about 40 supplier contracts against a shared rate limit.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/bounded-fan-out/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Bounded Fan-Out · delegate on purpose, answer on time">
+<meta property="og:description" content="Agent Motif M20. Watch one question turn into a thousand calls and a storm of rate-limit errors, then declare the fan-out. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/bounded-fan-out/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/bounded-fan-out.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Bounded Fan-Out · delegate on purpose, answer on time">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bounded Fan-Out · delegate on purpose, answer on time">
+<meta name="twitter:description" content="Agent Motif M20. Watch one question turn into a thousand calls and a storm of rate-limit errors, then declare the fan-out. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/bounded-fan-out.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+.ctl input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+#bfo-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#bfo-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#bfo-story p{margin:0 0 6px}
+#bfo-log td{font-size:.98rem}
+#bfo-decl td.k{width:5.5em}
+#sim-bfo .ctl output{white-space:nowrap}
+.bfo-word{border:1px solid var(--teal-2);background:var(--teal-soft);border-radius:12px;padding:18px 20px}
+.related .bfo-word .k{font:600 .9rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);border:0;border-radius:0;background:none;padding:0;margin-bottom:6px}
+#simulation .simgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-bfo .seg{width:100%}#sim-bfo .seg button{flex:1;padding:9px 8px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M20 · Keep it flowing</div>
+    <h1>Bounded Fan-Out</h1>
+    <p class="def">Before an orchestrator agent delegates, it <strong>declares its fan-out</strong>: how many sub-agents at once, how deep they may go, one budget for the whole tree, and when enough answers are back. The answer names the branches it doesn't cover.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it flowing</span>
+      <span><b>Answers</b> the word fan-out</span>
+      <span><b>From</b> Architecture of the Day, Day 24</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Bounded Fan-Out glyph"><defs><marker id="g20-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g20-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g20-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g20-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="34" y1="44" x2="70" y2="19" class="e-ai"/>
+<line x1="34" y1="46" x2="70" y2="39" class="e-ai"/>
+<line x1="34" y1="50" x2="70" y2="59" class="e-ai"/>
+<line x1="34" y1="52" x2="70" y2="79" class="e-ai"/>
+<line x1="100" y1="19" x2="140" y2="44" class="e-g flow"/>
+<line x1="100" y1="39" x2="140" y2="46" class="e-g flow"/>
+<line x1="100" y1="59" x2="140" y2="50" class="e-g flow"/>
+<line x1="100" y1="79" x2="140" y2="53" class="e-bad e-dash"/>
+<circle cx="20" cy="48" r="14" class="n-ai"/>
+<rect x="46" y="10" width="7" height="76" rx="3" class="n-guard blink"/>
+<rect x="70" y="12" width="30" height="14" rx="4" class="n-ai"/>
+<rect x="70" y="32" width="30" height="14" rx="4" class="n-ai"/>
+<rect x="70" y="52" width="30" height="14" rx="4" class="n-ai"/>
+<rect x="70" y="72" width="30" height="14" rx="4" class="n-src e-dash" style="stroke:var(--red)"/>
+<circle cx="152" cy="48" r="13" class="n-guard"/>
+<text x="152" y="52" text-anchor="middle" class="tt" font-size="11" font-weight="700">k/n</text></svg><span>M20 glyph: a gate limits how many branches leave the orchestrator, and a gather rule answers with one branch named as missing</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Thursday, 2:15 PM. One question, forty suppliers.</h2></div>
+  <div class="prose">
+    <p>A maker of commercial kitchen equipment in Chicago has a new contract policy: no auto-renewal longer than a year, a liability cap at least the size of the contract, a data clause and a right to audit. The procurement lead types one question into the team's research agent: "Compare our 40 suppliers' contracts with the new policy."</p>
+    <p>The agent does what it was built to do. Its orchestrator hands each supplier to a sub-agent, and all forty start at once. Each sub-agent plans, searches, reads the policy and starts reading its supplier's contract, firing its calls in parallel. To be careful, each one spawns two checker agents. Some of those checkers aren't sure either, so they spawn checkers of their own.</p>
+    <p>In the first minute the tree tries more than 900 calls. The account's rate limit lets 231 through and turns 707 away. Every rejected call backs off and retries, and the retries collide with each other. Half the branches give up and the orchestrator re-runs them from the start. Almost seven minutes later the answer arrives: "All 40 suppliers compared." Three weren't. The bill is $57 against an estimate of $15, for 1,134 calls. (A composite scene. The company, the suppliers and every number on this page are illustrative, and they come from the simulation below.)</p>
+  </div>
+  <p class="pull">Delegation multiplies. Every "just ask a sub-agent" is a multiplication you didn't write down.</p>
+  <div class="prose">
+    <p>None of this is exotic. Anthropic wrote up its own multi-agent research system in June 2025 and was candid about it: multi-agent systems used about 15 times the tokens of a chat, and early versions made errors "like spawning 50 subagents for simple queries." Their fix was to write effort-scaling rules into the prompts. A simple fact-finding question gets one agent and a handful of tool calls, and complex research may get more than ten sub-agents. They also noted that the lead agent waited for each batch of sub-agents, so one slow sub-agent could hold up the whole system.</p>
+    <p>That last part is old news in distributed systems. In "The Tail at Scale" (2013), Jeffrey Dean and Luiz André Barroso showed that if one server is slow on just 1 request in 100, a request that has to collect answers from 100 such servers in parallel is slow 63% of the time. Their answer, among others, was "good-enough" results: once enough of the servers have answered, reply, rather than wait for the last one. This motif brings both ideas to agents. Declare the shape of the tree before it grows, and decide in advance when enough is enough.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The plan declares the tree. A queue holds the rest. Code decides when enough is back.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 486" role="img" aria-labelledby="bw-t"><title id="bw-t">Bounded Fan-Out circuit: the orchestrator agent takes one question about 40 suppliers and, before any call, writes a fan-out plan in code: a width, a depth, one budget and a gather rule. Ten sub-agents run at once, one supplier each; the other thirty wait in a queue. Their calls go to models and tools that share one rate limit of 30 calls in flight. Sub-agents may not spawn checker agents of their own; checks are plain calls. Their results go to a gather rule in code that answers when 36 of 40 are back or at five minutes, and names the suppliers that are missing.</title><defs><marker id="bw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="bw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="bw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="bw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="84" cy="190" r="66" class="n-ai"/><text x="84" y="180" text-anchor="middle" class="ta" font-size="17" font-weight="700">Orchestrator</text><text x="84" y="206" text-anchor="middle" class="t2" font-size="14">one question,</text><text x="84" y="224" text-anchor="middle" class="t2" font-size="14">40 suppliers</text><line x1="152" y1="190" x2="196" y2="190" class="e-ai" marker-end="url(#bw-a)"/><rect x="200" y="126" width="180" height="128" rx="12" class="n-guard"/><text x="290.0" y="178" text-anchor="middle" class="tt" font-size="19" font-weight="650">Fan-out plan</text><text x="290.0" y="199" text-anchor="middle" class="t2" font-size="15">width · depth</text><text x="290.0" y="220" text-anchor="middle" class="t2" font-size="15">budget · gather</text><line x1="382" y1="190" x2="410" y2="190" class="e-ai"/><line x1="410" y1="66" x2="410" y2="323" class="e-ai"/><text x="540" y="24" text-anchor="middle" class="tt" font-size="17" font-weight="600">Width: 10 at once</text><line x1="410" y1="66" x2="436" y2="66" class="e-ai" marker-end="url(#bw-a)"/><rect x="440" y="40" width="200" height="52" rx="12" class="n-ai"/><text x="540.0" y="63" text-anchor="middle" class="ta" font-size="17" font-weight="650">Sub-agent 1</text><text x="540.0" y="83" text-anchor="middle" class="t2" font-size="14">supplier #1</text><line x1="640" y1="66" x2="716" y2="150" class="e-g" marker-end="url(#bw-g)"/><line x1="410" y1="130" x2="436" y2="130" class="e-ai" marker-end="url(#bw-a)"/><rect x="440" y="104" width="200" height="52" rx="12" class="n-ai"/><text x="540.0" y="127" text-anchor="middle" class="ta" font-size="17" font-weight="650">Sub-agent 2</text><text x="540.0" y="147" text-anchor="middle" class="t2" font-size="14">supplier #2</text><line x1="640" y1="130" x2="716" y2="170" class="e-g" marker-end="url(#bw-g)"/><line x1="410" y1="194" x2="436" y2="194" class="e-ai" marker-end="url(#bw-a)"/><rect x="440" y="168" width="200" height="52" rx="12" class="n-ai"/><text x="540.0" y="191" text-anchor="middle" class="ta" font-size="17" font-weight="650">Sub-agent 3</text><text x="540.0" y="211" text-anchor="middle" class="t2" font-size="14">supplier #3</text><line x1="640" y1="194" x2="716" y2="190" class="e-g" marker-end="url(#bw-g)"/><line x1="410" y1="258" x2="436" y2="258" class="e-ai" marker-end="url(#bw-a)"/><rect x="440" y="232" width="200" height="52" rx="12" class="n-ai"/><text x="540.0" y="255" text-anchor="middle" class="ta" font-size="17" font-weight="650">… sub-agent 10</text><text x="540.0" y="275" text-anchor="middle" class="t2" font-size="14">supplier #10</text><line x1="640" y1="258" x2="716" y2="210" class="e-g" marker-end="url(#bw-g)"/><line x1="410" y1="323" x2="436" y2="323" class="e-ai" marker-end="url(#bw-a)"/><rect x="440" y="300" width="200" height="46" rx="12" class="n-src e-dash"/><text x="540" y="328" text-anchor="middle" class="t2" font-size="15" font-weight="600">30 more wait in a queue</text><line x1="540" y1="348" x2="540" y2="376" class="e" marker-end="url(#bw-i)"/><text x="552" y="366" text-anchor="start" class="t2" font-size="14" font-weight="600">calls</text><rect x="400" y="380" width="280" height="54" rx="12" class="n-sys"/><text x="540.0" y="404" text-anchor="middle" class="t" font-size="17" font-weight="650">Models and tools</text><text x="540.0" y="424" text-anchor="middle" class="t2" font-size="14">one rate limit: 30 calls in flight</text><path d="M640,262 C 690,262 700,330 740,330" class="e-bad e-dash" marker-end="url(#bw-r)"/><rect x="744" y="300" width="180" height="60" rx="12" class="n-src e-dash" style="stroke:var(--red)"/><text x="834" y="326" text-anchor="middle" class="tr" font-size="15" font-weight="600">a checker’s checker</text><text x="834" y="346" text-anchor="middle" class="tr" font-size="14" font-weight="600">not allowed</text><text x="834" y="392" text-anchor="middle" class="tt" font-size="15" font-weight="600">Depth 2: checks are plain calls</text><rect x="720" y="110" width="190" height="148" rx="12" class="n-guard"/><text x="815.0" y="172" text-anchor="middle" class="tt" font-size="19" font-weight="650">Gather (code)</text><text x="815.0" y="193" text-anchor="middle" class="t2" font-size="15">36 of 40 or 5:00</text><text x="815.0" y="214" text-anchor="middle" class="t2" font-size="15">names what’s missing</text><line x1="912" y1="184" x2="950" y2="184" class="e-g" marker-end="url(#bw-g)"/><rect x="954" y="120" width="140" height="128" rx="12" class="n-sys"/><text x="1024.0" y="172" text-anchor="middle" class="t" font-size="19" font-weight="650">Answer</text><text x="1024.0" y="193" text-anchor="middle" class="t2" font-size="15">36 of 40,</text><text x="1024.0" y="214" text-anchor="middle" class="t2" font-size="15">4 named</text><text x="1094" y="474" text-anchor="end" class="tt" font-size="16" font-weight="600">teal: the bounds, declared before the first call and checked in code</text></svg><svg class="tall" viewBox="0 -4 412 984" role="img" aria-labelledby="bt-t"><title id="bt-t">Bounded Fan-Out circuit, top to bottom: the orchestrator writes a fan-out plan in code; ten sub-agents run at once and thirty wait in a queue; their calls share one rate limit; no sub-agent may spawn its own checker agents; a gather rule answers at 36 of 40 or five minutes and names what is missing.</title><defs><marker id="bt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="bt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="bt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="bt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="72" r="68" class="n-ai"/><text x="200" y="62" text-anchor="middle" class="ta" font-size="18" font-weight="700">Orchestrator</text><text x="200" y="89" text-anchor="middle" class="t2" font-size="15">one question,</text><text x="200" y="108" text-anchor="middle" class="t2" font-size="15">40 suppliers</text><line x1="200" y1="142" x2="200" y2="166" class="e-ai" marker-end="url(#bt-a)"/><rect x="40" y="170" width="320" height="92" rx="12" class="n-guard"/><text x="200.0" y="203" text-anchor="middle" class="tt" font-size="22" font-weight="650">Fan-out plan (code)</text><text x="200.0" y="226" text-anchor="middle" class="t2" font-size="17">width 10 · depth 2</text><text x="200.0" y="249" text-anchor="middle" class="t2" font-size="17">one budget · gather rule</text><line x1="200" y1="264" x2="200" y2="290" class="e-ai" marker-end="url(#bt-a)"/><text x="200" y="308" text-anchor="middle" class="tt" font-size="19" font-weight="600">Width: 10 at once</text><rect x="20" y="322" width="170" height="56" rx="12" class="n-ai"/><text x="105.0" y="347" text-anchor="middle" class="ta" font-size="19" font-weight="650">Sub-agent 1</text><text x="105.0" y="368" text-anchor="middle" class="t2" font-size="15">supplier #1</text><rect x="210" y="322" width="170" height="56" rx="12" class="n-ai"/><text x="295.0" y="347" text-anchor="middle" class="ta" font-size="19" font-weight="650">Sub-agent 2</text><text x="295.0" y="368" text-anchor="middle" class="t2" font-size="15">supplier #2</text><rect x="20" y="388" width="170" height="56" rx="12" class="n-ai"/><text x="105.0" y="413" text-anchor="middle" class="ta" font-size="19" font-weight="650">Sub-agent 3</text><text x="105.0" y="434" text-anchor="middle" class="t2" font-size="15">supplier #3</text><rect x="210" y="388" width="170" height="56" rx="12" class="n-ai"/><text x="295.0" y="413" text-anchor="middle" class="ta" font-size="19" font-weight="650">… 10</text><text x="295.0" y="434" text-anchor="middle" class="t2" font-size="15">supplier #10</text><rect x="20" y="460" width="360" height="48" rx="12" class="n-src e-dash"/><text x="200" y="490" text-anchor="middle" class="t2" font-size="17" font-weight="600">30 more wait in a queue</text><line x1="200" y1="510" x2="200" y2="536" class="e" marker-end="url(#bt-i)"/><rect x="20" y="540" width="360" height="74" rx="12" class="n-sys"/><text x="200.0" y="574" text-anchor="middle" class="t" font-size="21" font-weight="650">Models and tools</text><text x="200.0" y="596" text-anchor="middle" class="t2" font-size="16">one rate limit: 30 in flight</text><text x="200" y="648" text-anchor="middle" class="tt" font-size="18" font-weight="600">Depth 2: no checker’s checker;</text><text x="200" y="672" text-anchor="middle" class="tt" font-size="18" font-weight="600">checks are plain calls</text><path d="M380,400 L398,400 L398,740 L362,740" class="e-g" marker-end="url(#bt-g)"/><rect x="40" y="692" width="320" height="96" rx="12" class="n-guard"/><text x="200.0" y="727" text-anchor="middle" class="tt" font-size="22" font-weight="650">Gather (code)</text><text x="200.0" y="750" text-anchor="middle" class="t2" font-size="17">36 of 40 or 5:00</text><text x="200.0" y="773" text-anchor="middle" class="t2" font-size="17">names what’s missing</text><line x1="200" y1="790" x2="200" y2="816" class="e-g" marker-end="url(#bt-g)"/><rect x="70" y="820" width="260" height="76" rx="12" class="n-sys"/><text x="200.0" y="855" text-anchor="middle" class="t" font-size="21" font-weight="650">Answer</text><text x="200.0" y="877" text-anchor="middle" class="t2" font-size="16">36 of 40, 4 named</text><text x="200" y="936" text-anchor="middle" class="tt" font-size="19" font-weight="600">Teal: the bounds, declared</text><text x="200" y="962" text-anchor="middle" class="tt" font-size="19" font-weight="600">before the first call</text></svg>
+    <figcaption><b>Fig. 2</b>Before the first call, the orchestrator writes a fan-out plan, and code holds it to that plan. Ten sub-agents run at once, one supplier each, and the other thirty wait in a queue. The width comes from the shared rate limit: ten sub-agents with up to three calls each fit inside 30 calls in flight. Sub-agents can't spawn agents of their own; a check is a plain call. One budget covers the whole tree, and a branch reserves its share before it starts. A gather rule in code answers when 36 of 40 are back or at five minutes, and the answer names every supplier it doesn't cover, with the reason.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Ask the question with no bounds, then bounded</h2><p>One question about 40 supplier contracts, from 14 pages to one of 300. Every sub-agent shares the account's rate limit, simplified here as 30 calls in flight. Run it with no bounds, then switch the fan-out on and change its width and its gather rule. Seeded, so you see the same run I do. Durations, prices and the limit are illustrative.</p></div>
+  <div class="sim" id="sim-bfo">
+    <div class="bar">
+      <div class="ctl"><span>Fan-out</span><div class="seg" data-ctl="mode" role="group" aria-label="Whether the fan-out is bounded"><button type="button" class="off" data-v="off" aria-pressed="true">No bounds</button><button type="button" data-v="on" aria-pressed="false">Bounded</button></div></div>
+      <label class="ctl"><span>Width: <output data-out="width">10 at once</output></span><input type="range" data-ctl="width" min="2" max="40" step="1" value="10"></label>
+      <div class="ctl"><span>Gather rule</span><div class="seg" data-ctl="gather" role="group" aria-label="When the orchestrator answers"><button type="button" data-v="k" aria-pressed="true">36 of 40 or 5:00</button><button type="button" class="off" data-v="all" aria-pressed="false">Wait for all</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A chart of how many calls the tree has in flight over time, against a dashed rate-limit line at 30, with calls waiting after a rate-limit error stacked above in red. Below it, the orchestrator and its declared bounds, then a grid of 40 supplier branches. Each branch fills with small squares, one per call: amber while running, gray when done, red when rejected by the rate limit, and outlined squares for the calls of checker agents. A strip at the bottom shows the answer and what it leaves out. The counters, the declared-bounds table and the branch log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="calls">0</div><div class="l">Calls made</div></div>
+      <div class="counter"><div class="v" data-c="peak">0</div><div class="l">Peak calls at once, asked</div></div>
+      <div class="counter bad"><div class="v" data-c="errs">0</div><div class="l">Rate-limit errors (429)</div></div>
+      <div class="counter"><div class="v" data-c="cost">$0.00</div><div class="l" data-l="cost">Cost</div></div>
+      <div class="counter"><div class="v" data-c="time">–</div><div class="l">Time to answer</div></div>
+      <div class="counter bad"><div class="v" data-c="miss">–</div><div class="l" data-l="miss">Missing from the answer</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, the suppliers, durations and prices are made up to show the shape. A model step costs 3 cents, a contract chunk of up to 40 pages 3 cents plus 0.2 cents a page. A call rejected by the rate limit costs nothing but time; it backs off (1, 2, 4… seconds, with jitter, capped at 32) and gives up after seven retries. With no bounds, the orchestrator re-runs a failed branch once. Real limits count requests and tokens per minute; "calls in flight" keeps the picture simple.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The fan-out, as declared</h3>
+      <p class="sub">What the orchestrator promised before the first call, and where the tree stands now.</p>
+      <div class="scroll-x"><table class="t" id="bfo-decl"><thead><tr><th>Bound</th><th>Declared</th><th>Now</th></tr></thead><tbody></tbody></table></div>
+      <div id="bfo-story"></div>
+    </div>
+    <div class="panel">
+      <h3>The branch log, latest first</h3>
+      <p class="sub">The first rate-limit error, re-run and checker per branch, and every branch that finishes. Red rows failed; teal rows were stopped or named.</p>
+      <div class="scroll-x"><table class="t" id="bfo-log"><thead><tr><th>Time</th><th>Branch</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try both settings first. Then switch to "Wait for all", push the width to 40, and squeeze it to 4.</p>
+    <div class="scroll-x"><table class="t runs" id="bfo-runs"><thead><tr><th>Fan-out</th><th class="n">Calls</th><th class="n hide-sm">Peak</th><th class="n">429s</th><th class="n">Cost</th><th class="n">Answer</th><th>Covers</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with no bounds, the chart's red band towers over the 30-call line within seconds. Calls that were turned away retry together and are turned away again. Branches give up and run a second time, and three drop out without a word, while the answer claims all forty. Bounded, the tree never asks for more than the limit, makes 336 calls instead of 1,134, and answers in 3:37 with 36 suppliers compared. It names the four it doesn't cover, starting with the one still reading a 300-page contract. Switch to "Wait for all" and you get all forty at 4:53, which is the honest price of completeness. Width 40 is faster here, but it throws hundreds of 429s at a key other teams share. Width 4 is polite and slow, and the five-minute deadline arrives with 17 suppliers missing.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Count before you call.</b> List the items the question fans out over: 40 suppliers, 300 tickets, 12 markets. Estimate the calls and tokens per branch. If you can't count the branches, you can't bound them.</li>
+    <li><b>Set the width from the shared limit, not from the list.</b> Width times calls per branch has to fit inside the share of the rate limit this agent may use. The rest of the list waits in a queue, which costs time but no errors.</li>
+    <li><b>Set the depth, and enforce it at the tool layer.</b> Decide who may spawn agents. Below that level, the spawn tool simply isn't offered, so the limit doesn't depend on a prompt being obeyed. A check becomes a plain call, not another agent.</li>
+    <li><b>Give the whole tree one budget.</b> Each branch reserves its estimate before it starts and gives back what it doesn't use. When the budget can't cover the next branch, it isn't started, and the answer says so.</li>
+    <li><b>Retry at one layer only.</b> Back off with jitter, cap the retries, and don't let the sub-agent, its tools and the orchestrator all retry the same failure. A branch that fails twice is reported, not re-run forever.</li>
+    <li><b>Gather by a rule written in advance.</b> Answer when k of n branches are back or at a deadline, whichever comes first. Mark the branches the answer can't do without, so they're never skipped. Put the coverage line at the top: "36 of 40 compared. Missing: four, and why."</li>
+    <li><b>Log the tree.</b> Every branch with its parent, depth, calls, cost and outcome. That log explains the bill, and after a month of it you can set the width and the deadline from evidence rather than hope.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when one question can turn into many</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>An orchestrator delegates per item: suppliers, contracts, accounts, tickets, markets, documents.</li>
+      <li>The branches share something scarce: a rate limit, a budget, a legacy system that answers slowly.</li>
+      <li>A person is waiting for the answer, and a good answer now beats a perfect one later.</li>
+      <li>The items vary a lot in size, so one long branch would set the time for everyone.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>There are three fixed specialists and always will be. A fixed plan is bound enough.</li>
+      <li>It's an overnight batch. Let the workflow engine's concurrency setting and a queue do the bounding.</li>
+      <li>Every branch is required, as with audit evidence. Then wait for all, with a deadline that escalates to a person rather than a k-of-n that skips.</li>
+      <li>The question is simple. One agent with a few tool calls answers it; fanning out at all is the mistake.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>The missing branch may be the one that matters</h3><p>The 300-page contract is exactly where an unusual liability clause hides. A k-of-n rule can skip it. Name it at the top of the answer, follow up when it finishes, and mark the branches that may never be skipped. "Good enough" is a choice per question, not a default.</p></div>
+    <div><h3>A narrow width is slow</h3><p>A queue trades errors for waiting. In the simulation, width 4 is perfectly polite and leaves 17 suppliers missing at the deadline. Waiting for all forty takes 4:53 instead of 3:37. Someone has to decide which they'd rather have, and it should be the person asking.</p></div>
+    <div><h3>The limit is shared, and it moves</h3><p>Your agent's share of a rate limit depends on what every other agent on the key is doing. Width 40 looks fast in the simulation because nobody else is using the key. In real life those 429s land on other teams' agents too. Fair sharing between tenants is its own motif.</p></div>
+    <div><h3>Estimates are rough</h3><p>Token use per branch varies with the document, the model and the prompt, sometimes by a factor of ten. A budget reserved per branch catches the drift early. It doesn't make the first estimate right. Expect to tune it from the tree log.</p></div>
+    <div><h3>Depth limits push work down</h3><p>Some tasks really are better delegated twice. A depth limit makes the sub-agent do the check itself, which can be slower or less thorough. Declare the depth per kind of task, and raise it when the logs show it's worth it.</p></div>
+    <div><h3>Retries multiply across layers</h3><p>Google's SRE book warns that retrying at every layer of a stack creates a "combinatorial retry explosion." Agent stacks have more layers than most: the SDK retries, the sub-agent retries, the orchestrator re-runs. Pick one layer that retries and make the others report.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div class="bfo-word"><div class="k">The word: fan-out</div><p>In system design, fan-out is when one incoming request turns into many calls to other parts of the system. Load, cost and the odds of a failure multiply with it, and the slowest branch sets the response time. AI agents fan out by delegating, and they don't stop on their own. More words like this one: <a href="../system-words/">System words for AI agents</a>.</p></div>
+    <div><h3>Variant: canary first</h3><p>Send the question to one or two branches before the other 38. Google's search systems use "canary requests" the same way: a broken prompt or a bad tool fails on two branches, not forty. It adds a little time and saves the storm.</p></div>
+    <div><h3>Variant: effort scaling</h3><p>Let the width and depth follow the size of the question. A simple lookup gets one agent; a forty-supplier comparison gets a declared tree. The rule is written down and checked in code, not left to the orchestrator's mood.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a></h3><p>The fuse is a ceiling that trips after the spending has started. Bounded Fan-Out shapes the tree before the first call. Use both: the declaration keeps a normal question in budget, and the fuse catches the one that escapes it.</p></div>
+    <div><h3>Related: <a href="../plan-checkpoint/">Plan Checkpoint (M13)</a></h3><p>The fan-out belongs in the plan. Code checks the declared width, depth, budget and gather rule before anything runs, the same way it checks every other step.</p></div>
+    <div><h3>Related: <a href="../hedged-step/">Hedged Step (M17)</a></h3><p>The slowest branch sets the time. A gather rule stops waiting for it; a hedge sends a second copy and takes whichever answers first. Cut a branch you can do without; hedge one you can't.</p></div>
+    <div><h3>Related: <a href="../fair-share/">Fair Share (M19)</a> and <a href="../pressure-valve/">Pressure Valve (M15)</a></h3><p>The queue in front of the sub-agents is a pressure valve inside one tree. Fair Share is the same idea between teams, so one orchestrator's fan-out can't eat the rate limit everyone shares.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Once a branch's work is routine, comparing a contract with a policy can become a capsule: tested code with no model calls at run time, so most of the fan-out leaves the rate limit altogether. In Proven Autonomy the declared width, depth and budget are part of an agent's envelope. A new orchestrator starts narrow and shallow, and earns a wider tree on its record.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Most frameworks give you a limit or two. The declaration and the gather rule are yours.</h2><p>Features and names change often, and some are in preview. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>Agent SDKs</h3><p>OpenAI's Agents SDK stops a run after max_turns model calls and raises MaxTurnsExceeded. Claude Code lets a subagent spawn subagents up to three layers below the main conversation by default; a setting lowers that depth, and an agent at the limit isn't given the tool to spawn.</p></div>
+    <div><h3>Graphs</h3><p>LangGraph's Send runs the same node once per item when the count is known only at run time, which is map-reduce. Its recursion_limit stops a graph that takes too many steps. Google's ADK ParallelAgent runs sub-agents concurrently and finishes when all are done, so the gather rule is yours to add.</p></div>
+    <div><h3>Agent teams</h3><p>Microsoft's AutoGen AgentChat ends a team's run with termination conditions such as MaxMessageTermination, TokenUsageTermination and TimeoutTermination. They make good outer bounds around a group of agents that talk to each other.</p></div>
+    <div><h3>Workflow engines</h3><p>AWS Step Functions' Map state takes a MaxConcurrency; the default, 0, means no limit. Its Distributed mode adds a tolerated failure count or percentage, a cousin of the k-of-n rule. Temporal fans out with child workflows, limits pending children per parent (2,000 by default) and documents a sliding-window pattern for bounded concurrency.</p></div>
+    <div><h3>Your own code</h3><p>A semaphore around sub-agent calls, a shared budget object that branches reserve from, and a gather that waits with a timeout and returns what's done plus what isn't. Every mainstream language has the parts: asyncio in Python, Promise.allSettled with a timer in JavaScript.</p></div>
+    <div><h3>The tree log</h3><p>Trace every branch with its parent: OpenTelemetry spans, or the tracing your agent framework already ships. If you can't draw the tree after the fact, you can't explain the bill or set next month's width.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from <a href="https://muthu4all.github.io/writing/a-day24-supervisor-workers/">Day 24 of my Architecture of the Day series</a>, on a manager agent that delegated a vendor check and still owned the mistake, and from <a href="https://muthu4all.github.io/writing/a-day25-agent-swarm/">Day 25</a>, on a swarm of agents that held a meeting, ran up a bill and decided nothing.</p></div>
+  <ol class="sources">
+    <li>Jeffrey Dean and Luiz André Barroso, <a href="https://cacm.acm.org/research/the-tail-at-scale/" target="_blank" rel="noopener">The Tail at Scale</a>, Communications of the ACM 56(2), February 2013 (fan-out and tail latency, "good-enough" results, canary requests).</li>
+    <li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">How we built our multi-agent research system</a> (June 13, 2025).</li>
+    <li>Google SRE book, <a href="https://sre.google/sre-book/handling-overload/" target="_blank" rel="noopener">Handling Overload</a> (retry budgets, and retrying at one layer only).</li>
+    <li>OpenAI Agents SDK, <a href="https://openai.github.io/openai-agents-python/running_agents/" target="_blank" rel="noopener">Running agents</a> (max_turns and MaxTurnsExceeded).</li>
+    <li>Claude Code, <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Subagents</a> (how deep subagents may spawn subagents).</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/graph-api-send-command" target="_blank" rel="noopener">LangGraph Send and Command</a> and <a href="https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT" target="_blank" rel="noopener">GRAPH_RECURSION_LIMIT</a>.</li>
+    <li>Google Agent Development Kit, <a href="https://adk.dev/agents/workflow-agents/parallel-agents/" target="_blank" rel="noopener">Parallel agents</a>.</li>
+    <li>Microsoft AutoGen, <a href="https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/tutorial/termination.html" target="_blank" rel="noopener">Termination</a> (AgentChat).</li>
+    <li>AWS Step Functions, <a href="https://docs.aws.amazon.com/step-functions/latest/dg/state-map-inline.html" target="_blank" rel="noopener">Map state in Inline mode</a> and <a href="https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html" target="_blank" rel="noopener">Map state in Distributed mode</a>.</li>
+    <li>Temporal, <a href="https://docs.temporal.io/design-patterns/fanout-child-workflows" target="_blank" rel="noopener">Fan-out with child workflows</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>How wide does your agent's tree get on a busy afternoon?</h3><p>Send me one question your orchestrator fans out on. I'll help you write its first declaration: the width, the depth, the budget and the gather rule, and where it should name what's missing.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-bounded-fan-out.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staggered Return · Agent Motif M16</title>
+<meta name="description" content="Agent Motif M16, Staggered Return: when a model provider or system comes back after an outage, AI agents don't all retry at once. Capped exponential backoff with full jitter, a retry budget per task, and a gateway ramp keep the recovery from knocking it over again. The answer to the thundering herd, with a seeded simulation of 3,000 rebooking tasks.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/staggered-return/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Staggered Return · the outage ended, then the stampede began">
+<meta property="og:description" content="Agent Motif M16. Watch 3,000 waiting agent tasks knock a recovering endpoint over three times, then return them with jitter, a budget and a ramp. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/staggered-return/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/staggered-return.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Staggered Return · the outage ended, then the stampede began">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Staggered Return · the outage ended, then the stampede began">
+<meta name="twitter:description" content="Agent Motif M16. Watch 3,000 waiting agent tasks knock a recovering endpoint over three times, then return them with jitter, a budget and a ramp. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/staggered-return.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+#sr-story{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#sr-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#sr-story p{margin:0 0 6px}
+#sr-events td,#sr-log td{font-size:.98rem}
+#sim-sr .ctl output{white-space:nowrap}
+#simulation .simgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.sr-word{border:1px solid var(--rule);border-left:3px solid var(--teal);border-radius:12px;background:var(--sheet);padding:16px 20px;margin-top:22px;max-width:860px}
+.sr-word h3{font-size:1.1rem;margin-bottom:6px}
+.sr-word p{margin:0}
+@media (max-width:1020px){#simulation .simgrid{grid-template-columns:1fr}}
+@media (max-width:720px){#sim-sr .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}#sim-sr .seg button{padding:9px 8px}#sim-sr .seg button + button{border-left:0}#sim-sr .seg button:nth-child(even){border-left:1px solid var(--rule-2)}#sim-sr .seg button:nth-child(n+3){border-top:1px solid var(--rule-2)}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M16 · Keep it flowing</div>
+    <h1>Staggered Return</h1>
+    <p class="def">When a model provider or a system comes back after an outage, the agents <strong>don't all retry at once</strong>. They back off with random jitter, each task has a retry budget, and a gateway lets the work back in on a ramp, so the recovery doesn't knock it over again.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it flowing</span>
+      <span><b>Answers</b> the thundering herd</span>
+      <span><b>From</b> Architecture of the Day, Day 33</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Staggered Return glyph"><defs><marker id="g16-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g16-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g16-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g16-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="14" cy="30" r="6" class="f-ai"/><circle cx="28" cy="22" r="6" class="f-ai"/><circle cx="18" cy="46" r="6" class="f-ai"/>
+<circle cx="32" cy="38" r="6" class="f-ai"/><circle cx="14" cy="62" r="6" class="f-ai"/><circle cx="30" cy="56" r="6" class="f-ai"/>
+<rect x="46" y="16" width="12" height="64" rx="4" class="n-guard blink"/>
+<rect x="68" y="70" width="12" height="10" rx="2" class="f-g"/><rect x="84" y="60" width="12" height="20" rx="2" class="f-g"/>
+<rect x="100" y="50" width="12" height="30" rx="2" class="f-g"/><rect x="116" y="40" width="12" height="40" rx="2" class="f-g"/>
+<path d="M66 62 C 90 50, 110 34, 132 30" class="e-g e-dash"/>
+<rect x="142" y="26" width="22" height="54" rx="5" class="n-sys"/></svg><span>M16 glyph: a crowd of waiting agents passes a gate and returns as a rising staircase, under what the system can serve</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Friday, 6:20 PM. The provider is back. That's when the trouble starts.</h2></div>
+  <div class="prose">
+    <p>A travel company in Singapore sells trips across Asia, Europe and the Americas. Its AI agents rebook travelers when flights are canceled: find a seat, hold it, confirm the change, send the new itinerary. On a Friday evening a storm closes two hub airports, and the airline's cancellation feed starts landing in batches. Then, at 6:00, the model endpoint the agents depend on goes down.</p>
+    <p>For twenty minutes nothing moves, and 3,000 rebooking tasks pile up. The team's retry logic was simple, and it looked harmless: every five seconds, the orchestrator wakes every waiting task and tries again.</p>
+    <p>At 6:20 the endpoint comes back, still cold. On the next tick, 3,000 calls land in the same second, against an endpoint that can serve a handful. It refuses most of them with 429s, falls over, and comes back two minutes later. The tick fires again, all 3,000 together, and it falls over again. Three times, until the provider's engineers start shedding load at their edge. (Illustrative scene. The company is a composite, and every number on this page is illustrative.)</p>
+  </div>
+  <p class="pull">The outage lasted twenty minutes. The stampede after it lasted another fifteen, and nobody's code was broken. It was just polite enough to keep asking, all at once.</p>
+  <div class="prose">
+    <p>This is the moment after the one <a href="../fallback-ladder/">Fallback Ladder (M14)</a> handles. The ladder decides where requests go while the provider is down. Staggered Return decides how the waiting work comes back when it's up. You want both: a ladder for the outage, and a staggered return for the minute it ends.</p>
+    <p>And your fleet isn't the only herd. When a provider has a bad hour, every customer's agents are waiting too, and they all see the recovery at the same moment. Providers protect themselves: Anthropic's documentation describes a ramp limit that can return 429s after a sharp increase in usage, even while you're under your rate limit, and asks you to start bulk work at a low rate and spread it evenly. That's the provider asking you, in writing, to return in steps.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Back off at random, stop after a budget, and come back through a gateway that ramps.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 420" role="img" aria-labelledby="sw-t"><title id="sw-t">Staggered Return circuit: waiting AI agent tasks follow a retry policy written in code, capped exponential backoff with full jitter and a budget of four tries. When the budget is spent, a task parks in a queue that keeps its place. A gateway in front of the model endpoint probes its health, keeps a breaker open while it is down, and when it is back lets parked work in on a ramp from 20% to 100% of the endpoint's rate, always under what a cold endpoint can serve. Without the circuit, every task calls on the same beat and the endpoint falls over again.</title><defs><marker id="sw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="sw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="sw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="sw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="92" cy="150" r="72" class="n-ai"/><text x="92" y="140" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agents</text><text x="92" y="167" text-anchor="middle" class="t2" font-size="15">3,000 tasks</text><text x="92" y="186" text-anchor="middle" class="t2" font-size="15">waiting</text><line x1="166" y1="150" x2="206" y2="150" class="e-ai" marker-end="url(#sw-a)"/><rect x="210" y="95" width="200" height="110" rx="12" class="n-guard"/><text x="310.0" y="138" text-anchor="middle" class="tt" font-size="19" font-weight="650">Retry policy (code)</text><text x="310.0" y="159" text-anchor="middle" class="t2" font-size="15">backoff + full jitter,</text><text x="310.0" y="180" text-anchor="middle" class="t2" font-size="15">4 tries, then park</text><line x1="412" y1="150" x2="456" y2="150" class="e-g" marker-end="url(#sw-g)"/><line x1="310" y1="207" x2="310" y2="270" class="e-g" marker-end="url(#sw-g)"/><text x="320" y="244" text-anchor="start" class="tt" font-size="14" font-weight="600">budget spent</text><rect x="210" y="274" width="200" height="100" rx="12" class="n-sys"/><text x="310.0" y="312" text-anchor="middle" class="t" font-size="19" font-weight="650">Queue</text><text x="310.0" y="333" text-anchor="middle" class="t2" font-size="15">parked tasks keep</text><text x="310.0" y="354" text-anchor="middle" class="t2" font-size="15">their place</text><path d="M412,324 C 470,324 520,290 540,210" class="e-g" marker-end="url(#sw-g)"/><text x="500" y="336" text-anchor="start" class="tt" font-size="14" font-weight="600">released on the ramp</text><rect x="460" y="95" width="210" height="110" rx="12" class="n-guard"/><text x="565.0" y="138" text-anchor="middle" class="tt" font-size="19" font-weight="650">Gateway (code)</text><text x="565.0" y="159" text-anchor="middle" class="t2" font-size="15">probe, breaker,</text><text x="565.0" y="180" text-anchor="middle" class="t2" font-size="15">ramp 20% → 100%</text><line x1="672" y1="150" x2="716" y2="150" class="e-g" marker-end="url(#sw-g)"/><rect x="720" y="95" width="200" height="110" rx="12" class="n-sys"/><text x="820.0" y="138" text-anchor="middle" class="t" font-size="19" font-weight="650">Model endpoint</text><text x="820.0" y="159" text-anchor="middle" class="t2" font-size="15">back, but cold:</text><text x="820.0" y="180" text-anchor="middle" class="t2" font-size="15">15 calls a second, warm</text><line x1="922" y1="150" x2="962" y2="150" class="e" marker-end="url(#sw-i)"/><rect x="966" y="95" width="128" height="110" rx="12" class="n-src"/><text x="1030.0" y="138" text-anchor="middle" class="t" font-size="18" font-weight="650">Rebooked</text><text x="1030.0" y="158" text-anchor="middle" class="t2" font-size="14">one at a time,</text><text x="1030.0" y="178" text-anchor="middle" class="t2" font-size="14">no relapse</text><path d="M92,76 C 150,44 760,44 812,92" class="e-bad e-dash" marker-end="url(#sw-r)"/><text x="452" y="28" text-anchor="middle" class="tr" font-size="15" font-weight="600">without it: every task on the same beat, and the endpoint falls over again</text><line x1="700" y1="380" x2="1060" y2="380" class="e"/><rect x="712" y="358" width="54" height="22" rx="3" class="f-g"/><rect x="778" y="336" width="54" height="44" rx="3" class="f-g"/><rect x="844" y="314" width="54" height="66" rx="3" class="f-g"/><rect x="910" y="292" width="54" height="88" rx="3" class="f-g"/><rect x="976" y="270" width="54" height="110" rx="3" class="f-g"/><path d="M706,340 C 820,300 920,262 1052,256" class="e-g e-dash"/><text x="880" y="404" text-anchor="middle" class="tt" font-size="14" font-weight="600">admitted per second stays under what it can serve</text><text x="1052" y="246" text-anchor="end" class="t2" font-size="14" font-weight="600">capacity, warming up</text></svg><svg class="tall" viewBox="-6 0 412 1012" role="img" aria-labelledby="st-t"><title id="st-t">Staggered Return circuit, top to bottom: AI agent tasks, a retry policy in code with backoff, full jitter and a budget of four tries, a queue where tasks park, a gateway with a probe, a breaker and a ramp, and the model endpoint. The ramp admits a little more each step, always under what the warming endpoint can serve.</title><defs><marker id="st-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="st-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="st-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="st-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="200" cy="76" r="68" class="n-ai"/><text x="200" y="66" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agents</text><text x="200" y="95" text-anchor="middle" class="t2" font-size="17">3,000 tasks</text><text x="200" y="116" text-anchor="middle" class="t2" font-size="17">waiting</text><line x1="200" y1="146" x2="200" y2="176" class="e-ai" marker-end="url(#st-a)"/><rect x="40" y="180" width="320" height="96" rx="12" class="n-guard"/><text x="200.0" y="215" text-anchor="middle" class="tt" font-size="22" font-weight="650">Retry policy (code)</text><text x="200.0" y="238" text-anchor="middle" class="t2" font-size="17">backoff + full jitter,</text><text x="200.0" y="261" text-anchor="middle" class="t2" font-size="17">4 tries, then park</text><line x1="110" y1="278" x2="110" y2="318" class="e-g" marker-end="url(#st-g)"/><text x="124" y="304" text-anchor="start" class="tt" font-size="17" font-weight="600">budget spent</text><rect x="20" y="322" width="230" height="90" rx="12" class="n-sys"/><text x="135.0" y="353" text-anchor="middle" class="t" font-size="21" font-weight="650">Queue</text><text x="135.0" y="376" text-anchor="middle" class="t2" font-size="17">parked tasks</text><text x="135.0" y="399" text-anchor="middle" class="t2" font-size="17">keep their place</text><line x1="300" y1="278" x2="300" y2="460" class="e-g" marker-end="url(#st-g)"/><text x="312" y="372" text-anchor="start" class="tt" font-size="17" font-weight="600">jittered</text><path d="M135,414 C 135,446 180,456 210,462" class="e-g" marker-end="url(#st-g)"/><rect x="40" y="466" width="320" height="96" rx="12" class="n-guard"/><text x="200.0" y="501" text-anchor="middle" class="tt" font-size="22" font-weight="650">Gateway (code)</text><text x="200.0" y="524" text-anchor="middle" class="t2" font-size="17">probe, breaker,</text><text x="200.0" y="547" text-anchor="middle" class="t2" font-size="17">ramp 20% → 100%</text><line x1="200" y1="564" x2="200" y2="600" class="e-g" marker-end="url(#st-g)"/><rect x="40" y="604" width="320" height="96" rx="12" class="n-sys"/><text x="200.0" y="639" text-anchor="middle" class="t" font-size="22" font-weight="650">Model endpoint</text><text x="200.0" y="662" text-anchor="middle" class="t2" font-size="17">back, but cold:</text><text x="200.0" y="685" text-anchor="middle" class="t2" font-size="17">15 calls a second, warm</text><line x1="30" y1="884" x2="372" y2="884" class="e"/><rect x="40" y="860" width="54" height="24" rx="3" class="f-g"/><rect x="106" y="836" width="54" height="48" rx="3" class="f-g"/><rect x="172" y="812" width="54" height="72" rx="3" class="f-g"/><rect x="238" y="788" width="54" height="96" rx="3" class="f-g"/><rect x="304" y="764" width="54" height="120" rx="3" class="f-g"/><path d="M34,840 C 140,794 240,756 372,750" class="e-g e-dash"/><text x="200" y="730" text-anchor="middle" class="t2" font-size="18" font-weight="600">The ramp, second by second:</text><text x="200" y="914" text-anchor="middle" class="tt" font-size="18" font-weight="600">Teal: admitted, under the</text><text x="200" y="938" text-anchor="middle" class="tt" font-size="18" font-weight="600">dashed line of what it can serve.</text><text x="200" y="972" text-anchor="middle" class="tr" font-size="18" font-weight="600">Without it: the whole herd</text><text x="200" y="996" text-anchor="middle" class="tr" font-size="18" font-weight="600">at once, and it falls over again.</text></svg>
+    <figcaption><b>Fig. 2</b>Every waiting agent task follows a retry policy written in code: capped exponential backoff with full jitter, so no two tasks wait the same time, and a budget of a few tries. When the budget runs out, the task stops calling and parks in a durable queue. A gateway in front of the model endpoint probes its health, keeps its breaker open while it's down, and when it's back, lets parked work in on a ramp that starts small and climbs, staying under what a cold endpoint can serve. Without the circuit, every task calls on the same beat, and the recovery knocks the endpoint over again.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Bring the endpoint back with 3,000 tasks waiting</h2><p>A storm evening, from 6:00 PM. The airline's cancellations arrive in four batches, at 6:00, 6:05, 6:10 and 6:15, and the model endpoint is down from 6:00. Choose how the agents retry. Then change the size of the herd and the length of the outage. Seeded, so you see the same evening I do. Capacities and rules are illustrative.</p></div>
+  <div class="sim" id="sim-sr">
+    <div class="bar">
+      <div class="ctl"><span>How agents retry</span><div class="seg" data-ctl="mode" role="group" aria-label="How the agents retry"><button type="button" class="off" data-v="fixed" aria-pressed="true">Every 5 s</button><button type="button" class="off" data-v="backoff" aria-pressed="false">Backoff</button><button type="button" class="off" data-v="jitter" aria-pressed="false">+ Jitter</button><button type="button" data-v="on" aria-pressed="false">Staggered Return</button></div></div>
+      <label class="ctl"><span>Tasks waiting: <output data-out="n">3,000</output></span><input type="range" data-ctl="n" min="1000" max="6000" step="500" value="3000"></label>
+      <label class="ctl"><span>Outage: <output data-out="len">20 min</output></span><input type="range" data-ctl="len" min="10" max="40" step="5" value="20"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Two charts on a timeline from 6:00 to 7:05 PM. The top chart shows how many calls reach the model endpoint each second, on a log scale, against a dashed line for what it can serve. Red marks the outage, each relapse, and calls above the line that are refused. The bottom chart shows how many agent tasks are waiting, rising during the outage and falling as they're rebooked; with Staggered Return, a teal part shows tasks parked in the queue. The counters, the event log and the task log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="wait">0</div><div class="l">Tasks waiting now</div></div>
+      <div class="counter"><div class="v" data-c="ok">0</div><div class="l">Rebooked</div></div>
+      <div class="counter bad"><div class="v" data-c="waste">0</div><div class="l">Wasted calls (refused or failed)</div></div>
+      <div class="counter bad"><div class="v" data-c="rel">0</div><div class="l">Relapses after recovery</div></div>
+      <div class="counter guard"><div class="v" data-c="clear">–</div><div class="l">Minutes to clear, after it's back</div></div>
+      <div class="counter bad"><div class="v" data-c="gave">0</div><div class="l">Gave up (to the call center)</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, capacities and rules are made up to show the shape. Warm, the endpoint serves 15 calls a second for this fleet; after a restart it starts at 30% and warms up over three minutes. If the calls reaching it in one second are more than five times what it can serve right then, it falls over again for two minutes. After the third relapse, the provider's engineers shed load at their edge, so it stops falling over but still serves only what it can. Backoff starts at 1 second and doubles to a cap of 2 minutes. Tasks give up 45 minutes after they start. Real systems fail in messier ways.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>What the endpoint saw</h3>
+      <p class="sub">The evening's events, as they happen. Red rows are failures; teal rows are the gateway at work.</p>
+      <div class="scroll-x"><table class="t" id="sr-events"><thead><tr><th>Time</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+      <div id="sr-story"></div>
+    </div>
+    <div class="panel">
+      <h3>The task log, latest first</h3>
+      <p class="sub">Each rebooking task, how many calls it made, and how long the travelers waited from the moment their task started.</p>
+      <div class="scroll-x"><table class="t" id="sr-log"><thead><tr><th>Settled</th><th>Task</th><th class="n">Calls</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try all four retry styles first. Then make the herd 1,000 or 6,000 tasks and stretch the outage to 40 minutes.</p>
+    <div class="scroll-x"><table class="t runs" id="sr-runs"><thead><tr><th>Retry style</th><th class="n hide-sm">Tasks</th><th class="n hide-sm">Outage</th><th class="n">Wasted calls</th><th class="n">Relapses</th><th class="n">Clear (min)</th><th class="n">Gave up</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with a retry every five seconds, the whole herd arrives in one second, again and again, and the endpoint relapses three times. Backoff without jitter cuts the calls by more than ten times, but it's the slowest to clear: each batch backs off by exactly the same amount, so it keeps returning as one wave, and the endpoint sits idle between the waves. Jitter spreads the waves out, and with a small herd that's enough. With 3,000 tasks, a cold endpoint still can't take the spread-out crowd, and it relapses anyway. Staggered Return never relapses, because the gateway admits only what a cold endpoint can serve. Its cost shows best with a small herd: at 1,000 tasks, jitter alone gets the median traveler rebooked 1.3 minutes after the endpoint returns, and Staggered Return takes 1.7, because the ramp starts slow on purpose. Stretch the outage to 40 minutes and the other styles start sending travelers to the call center.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Make every retry safe to repeat.</b> A rebooking that timed out may have gone through. Before anything else, give each action a key so a second try can't book two seats. That's <a href="../once-only-key/">Once-Only Key (M2)</a>, and the rest of this motif assumes it.</li>
+    <li><b>Retry at one layer only.</b> If the agent framework, the SDK and the gateway each retry three times, one failure becomes dozens of calls. Pick the layer that retries, and turn the others down. Most model SDKs retry a couple of times by default, so know what yours does.</li>
+    <li><b>Back off exponentially, with full jitter.</b> Wait a random time between zero and a cap that doubles each try. The randomness is the point: it breaks the lockstep that a fixed interval, or backoff on its own, keeps. Put jitter on timers and scheduled jobs too, not only on retries.</li>
+    <li><b>Honor retry-after when the server sends it.</b> It's the server telling you when it expects to have room. Add a little jitter of your own on top if you have many clients, so they don't all return at that exact second.</li>
+    <li><b>Give each task, and the fleet, a retry budget.</b> A task gets a few tries, then stops calling and parks in a durable queue, with its place kept. Across the fleet, cap retries as a share of normal traffic, so retries can't become most of the load during an outage.</li>
+    <li><b>Put a gateway in front, with a probe and a ramp.</b> While the endpoint is down, the gateway's breaker answers locally and its probe checks health. When the probe passes, it lets parked work back in oldest first, starting at a fraction of the endpoint's rate and climbing in steps while the errors stay low.</li>
+    <li><b>Drill the return, not just the outage.</b> Fail the endpoint on purpose with a full queue, then bring it back and watch the first minute. That minute is where the herd shows up.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when many agents wait on the same thing</h2>
+  </div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Many agents, workers or tasks depend on the same model endpoint, tool or legacy system.</li>
+      <li>Work keeps arriving during an outage, so a backlog builds up behind it.</li>
+      <li>The system you call has a rate limit, a warm-up after a restart, or capacity you share with others.</li>
+      <li>Your tasks are scheduled or triggered in batches: a feed, a cron job, a morning start, a queue that refills.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>One user is waiting on one call. A couple of quick retries with jitter, then an honest error, is enough.</li>
+      <li>The error won't fix itself: a bad request, an expired key, a spend cap reached. Don't retry those at all.</li>
+      <li>The action isn't safe to repeat yet. Fix that first; retrying a double-booking faster helps nobody.</li>
+      <li>The work can simply wait for the next batch window. Then a queue and a schedule with jitter will do.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Some tasks wait longer, on purpose</h3><p>Jitter means a task may sit out a minute the endpoint could have used, and the ramp holds back calls in the first minutes. In the simulation with 3,000 tasks, the ramp leaves about 300 calls' worth of capacity unused in the first minutes. With 1,000 tasks, where jitter alone doesn't relapse, the median traveler waits 1.7 minutes after recovery instead of 1.3. You're trading the fastest possible first minute for not having a second outage.</p></div>
+    <div><h3>Retries hide inside libraries</h3><p>Model SDKs, cloud SDKs, HTTP clients and agent frameworks each have their own retry defaults, and some change between versions. Anthropic's and OpenAI's Python SDKs each retry twice by default, for example, and Polly's default backoff is constant. Read the defaults, write them down, and decide which layer owns the retry.</p></div>
+    <div><h3>A budget means saying no</h3><p>When the budget runs out, a task parks or fails instead of trying again. That needs a queue that keeps its place and a promise to someone: "We'll rebook you within the hour." A parked task with no owner is just a slower way to drop it.</p></div>
+    <div><h3>The ramp needs a signal</h3><p>To climb, the gateway has to know the endpoint is coping: error rates, latency, 429s and retry-after values. Too cautious and you waste capacity; too eager and you're back to the herd. Start with simple steps and tune them in a drill, not in an incident.</p></div>
+    <div><h3>Wasted calls aren't free</h3><p>A refused call costs no tokens, but it isn't free. It ties up connections and agent time, fills the logs, and with some providers counts against your limits: OpenAI's guide says unsuccessful requests can count toward your per-minute limit. A call that fails mid-answer can cost tokens too.</p></div>
+    <div><h3>You can't control the other herds</h3><p>Your fleet can return politely and still meet everyone else's at the provider's front door. That's why the provider's limits and retry-after headers matter, and why a second rung on the <a href="../fallback-ladder/">Fallback Ladder</a> is worth having when the main one is struggling to recover.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="sr-word">
+    <h3>The word: thundering herd</h3>
+    <p>In classic systems, a thundering herd is many waiting clients or processes woken by the same event at the same moment, all rushing for one resource that only a few of them can use. AI agents make it worse: they're many, they're patient, and they all see the recovery at once. More words like this, each with its motif: <a href="../system-words/">System words for AI agents</a>.</p>
+  </div>
+  <div class="related" style="margin-top:22px">
+    <div><h3>Variant: adaptive client rate</h3><p>Instead of a gateway, each client slows itself down when it sees throttling, and speeds up as calls succeed. AWS SDKs offer this as an adaptive retry mode. It works well when one client talks to one resource, less well when a client serves many.</p></div>
+    <div><h3>Related: <a href="../fallback-ladder/">Fallback Ladder (M14)</a></h3><p>The ladder handles the outage; this motif handles its end. Climbing back up the ladder is a staggered return of its own: let a few requests through to the recovered provider first, then move the rest.</p></div>
+    <div><h3>Related: <a href="../pressure-valve/">Pressure Valve (M15)</a></h3><p>The same family, the other direction. The valve slows agents down when the system they write to is filling up. Staggered Return slows them down when it's just come back.</p></div>
+    <div><h3>Related: <a href="../budget-fuse/">Budget Fuse (M3)</a></h3><p>A retry budget is a small fuse just for retries. The Budget Fuse watches spend, rate and loops across the whole agent, so a retry storm that slips past one limit still trips the other.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Every retry in this motif assumes the action is safe to repeat. Without a key, a staggered return just spreads the double bookings out more evenly.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>The retry policy and the ramp are capsules: tested code, the same every time, never left to a model to improvise. And an agent fleet earns a higher level partly by showing it behaves on the bad days, outage and recovery included.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Backoff and jitter are a few lines. The budget and the ramp are the design.</h2><p>Features and defaults change often. Check each one's current documentation before relying on it.</p></div>
+  <div class="tools">
+    <div><h3>Model SDKs</h3><p>Anthropic's and OpenAI's Python SDKs retry 429s and server errors twice by default, honor retry-after, and let you set max_retries, including zero if another layer owns the retry. Google's Gen AI SDK has configurable retry options too.</p></div>
+    <div><h3>Retry libraries</h3><p>Tenacity in Python (wait_random_exponential is full jitter), Polly in .NET (exponential backoff with UseJitter), Resilience4j in Java (exponential random backoff). Each one makes jitter easy; none of them sets your budget for you.</p></div>
+    <div><h3>Cloud SDKs</h3><p>AWS SDKs' standard retry mode uses exponential backoff with full jitter and a retry quota, a token bucket that stops retries when failures are widespread. Their adaptive mode adds a client-side rate limiter.</p></div>
+    <div><h3>Gateways</h3><p>LiteLLM's proxy: per-error retry policies and cooldowns for deployments that keep failing. Azure API Management's llm-token-limit policy, which returns 429 with a Retry-After header. Amazon API Gateway throttling with a token bucket's rate and burst.</p></div>
+    <div><h3>Service proxies</h3><p>Envoy's retry budget caps retries as a share of active and pending requests, 20% by default, so retries can't swamp a struggling service. It's the fleet-wide budget, enforced in the network instead of in every client.</p></div>
+    <div><h3>Queues and workflows</h3><p>Any durable queue with delayed visibility, such as Amazon SQS, Azure Service Bus or Google Cloud Tasks, or a durable workflow engine such as Temporal, to park tasks with their place kept and release them on your schedule.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 33 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day33-multi-model/">Monday, 9 AM. Your Model Provider Is Down. Where Do Your AI Agents Go?</a> The article and <a href="../fallback-ladder/">M14</a> cover the outage. This page covers the minute it ends.</p></div>
+  <ol class="sources">
+    <li>Marc Brooker, <a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/" target="_blank" rel="noopener">Exponential Backoff And Jitter</a>, AWS Architecture Blog (2015).</li>
+    <li>Marc Brooker, <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" target="_blank" rel="noopener">Timeouts, retries, and backoff with jitter</a>, Amazon Builders' Library (retry at a single point, token-bucket retry limits, jitter on timers and periodic jobs).</li>
+    <li>Google, Site Reliability Engineering, <a href="https://sre.google/sre-book/addressing-cascading-failures/" target="_blank" rel="noopener">Addressing Cascading Failures</a> (randomized exponential backoff, per-request limits, a server-wide retry budget, slow startup and cold caches).</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/api/rate-limits" target="_blank" rel="noopener">Rate limits</a> (429 errors, the retry-after header, ramp limits) and <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python" target="_blank" rel="noopener">Python SDK: retries</a>.</li>
+    <li>OpenAI, <a href="https://developers.openai.com/api/docs/guides/rate-limits" target="_blank" rel="noopener">Rate limits</a> (backoff with jitter; unsuccessful requests can count toward the limit) and the <a href="https://github.com/openai/openai-python" target="_blank" rel="noopener">openai-python README: retries</a>.</li>
+    <li>Google Cloud, <a href="https://cloud.google.com/blog/products/ai-machine-learning/reduce-429-errors-on-vertex-ai" target="_blank" rel="noopener">Build Resilient LLM Applications on Vertex AI and Reduce 429 Errors</a> (March 13, 2026).</li>
+    <li>AWS SDKs and Tools Reference Guide, <a href="https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html" target="_blank" rel="noopener">Retry behavior</a> (standard and adaptive modes, full jitter, retry quota).</li>
+    <li>Envoy, <a href="https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto" target="_blank" rel="noopener">Circuit breakers: retry budget</a>.</li>
+    <li>LiteLLM, <a href="https://docs.litellm.ai/docs/proxy/reliability" target="_blank" rel="noopener">Fallbacks, retries and timeouts (proxy)</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/api-management/llm-token-limit-policy" target="_blank" rel="noopener">llm-token-limit policy in Azure API Management</a>.</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html" target="_blank" rel="noopener">Throttle requests to your REST APIs in API Gateway</a>.</li>
+    <li>Polly, <a href="https://www.pollydocs.org/strategies/retry.html" target="_blank" rel="noopener">Retry resilience strategy</a>; Tenacity, <a href="https://tenacity.readthedocs.io/en/latest/api.html" target="_blank" rel="noopener">API reference (wait_random_exponential)</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>When your provider comes back, how do your agents return?</h3><p>Send me how your agents retry today, layer by layer. I'll help you find the herd before it finds you: one retry layer, a budget, and a ramp you can drill.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-staggered-return.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

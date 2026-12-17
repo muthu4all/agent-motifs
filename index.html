@@ -36,6 +36,7 @@
     <li><a class="link" href="./" aria-current="page">Motifs</a></li>
     <li><a class="link" href="#catalog">Catalog</a></li>
     <li><a class="link" href="#fam-h">Families</a></li>
+    <li><a class="link" href="system-words/">Words</a></li>
     <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
     <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
     <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
@@ -50,7 +51,7 @@
     <p class="credit">A pattern catalog by <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
     <div class="actions">
       <a class="btn primary" href="count-in-code/">Start with Count in Code</a>
-      <a class="btn" href="once-only-key/">Once-Only Key</a>
+      <a class="btn" href="system-words/">System words for AI agents</a>
       <a class="btn" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
     </div>
   </div>
@@ -73,17 +74,19 @@
 </section>
 
 <section class="sec" aria-labelledby="fam-h">
-  <div class="head"><div class="mark">Four families</div><h2 id="fam-h">What each motif protects</h2></div>
+  <div class="head"><div class="mark">Five families</div><h2 id="fam-h">What each motif protects</h2></div>
   <div class="families">
     <div class="family"><div class="k">Family 1</div><h3>Keep it correct</h3><p>The agent's output matches the world: the right number, one action per intent, fresh facts, one shared meaning, a result confirmed after the fact.</p><div class="ms">M1 · M2 · M4 · M11 · M12</div></div>
     <div class="family"><div class="k">Family 2</div><h3>Keep it contained</h3><p>When something goes wrong, the damage has a ceiling. Spend, loops, untrusted text, new versions and plans stay inside a boundary the agent can't move.</p><div class="ms">M3 · M5 · M8 · M13</div></div>
     <div class="family"><div class="k">Family 3</div><h3>Keep people in charge</h3><p>People stay answerable for what matters without spending their day clicking approve on things they no longer read, and every action can be explained later.</p><div class="ms">M6 · M9 · M10</div></div>
     <div class="family"><div class="k">Family 4</div><h3>Keep it running</h3><p>The agent stays affordable and available when models, prices and providers change, and it degrades in steps you chose in advance.</p><div class="ms">M7 · M14</div></div>
+    <div class="family"><div class="k">Family 5 · new</div><h3>Keep it flowing</h3><p>The agent and the systems it writes to stay responsive when traffic spikes, fans out or bunches up: the old system-design words, met by a client that never gets tired.</p><div class="ms">M15 · M16 · M17 · M18 · M19 · M20</div></div>
+    <a class="family words-tile" href="system-words/"><div class="k">Companion page</div><h3>System words for AI agents</h3><p>Twelve classic words, from idempotency to consistent hashing, each in one sentence, re-explained for agents and linked to the motif that answers it. Plus six words the AI era added.</p><span class="go">Read the words &#8594;</span></a>
   </div>
 </section>
 
 <section class="sec" id="catalog" aria-labelledby="cat-h">
-  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Fourteen motifs</h2><p>Each one with a simulation you can switch on and off. More are on the way.</p></div>
+  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Twenty motifs</h2><p>Each one with a simulation you can switch on and off. More are on the way.</p></div>
   <div class="catalog">
     <a class="card" href="count-in-code/">
       <div class="top"><span class="num">M1</span><span class="fam">Keep it correct</span></div>
@@ -264,6 +267,109 @@
 <circle cx="100" cy="59" r="4" class="f-g blink"/></svg></div>
       <h3>Fallback Ladder</h3>
       <p>When the model or its provider fails, the agent steps down a ladder declared in advance. Each rung may do less than the one above, and every answer says which rung gave it.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="pressure-valve/">
+      <div class="top"><span class="num">M15</span><span class="fam">Keep it flowing</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Pressure Valve glyph"><defs><marker id="g15-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g15-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g15-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g15-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><path d="M112 26 C 92 4, 40 4, 24 28" class="e-g e-dash" marker-end="url(#g15-g)"/>
+<circle cx="22" cy="50" r="16" class="n-ai"/>
+<line x1="40" y1="50" x2="56" y2="50" class="e-ai flow" marker-end="url(#g15-a)"/>
+<rect x="60" y="38" width="9" height="24" rx="2" class="n-src"/>
+<rect x="72" y="38" width="9" height="24" rx="2" class="n-src"/>
+<rect x="84" y="38" width="9" height="24" rx="2" class="n-src"/>
+<path d="M98 30 L120 42 L120 58 L98 70 Z" class="n-guard"/>
+<line x1="122" y1="50" x2="136" y2="50" class="e-g flow" marker-end="url(#g15-g)"/>
+<rect x="139" y="28" width="26" height="44" rx="5" class="n-sys"/></svg></div>
+      <h3>Pressure Valve</h3>
+      <p>The slow system of record says how much it can take. A valve in code in front of it, a bounded queue and a rate limit, makes agents wait or sets low-priority work aside instead of flooding it.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="staggered-return/">
+      <div class="top"><span class="num">M16</span><span class="fam">Keep it flowing</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Staggered Return glyph"><defs><marker id="g16-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g16-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g16-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g16-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="14" cy="30" r="6" class="f-ai"/><circle cx="28" cy="22" r="6" class="f-ai"/><circle cx="18" cy="46" r="6" class="f-ai"/>
+<circle cx="32" cy="38" r="6" class="f-ai"/><circle cx="14" cy="62" r="6" class="f-ai"/><circle cx="30" cy="56" r="6" class="f-ai"/>
+<rect x="46" y="16" width="12" height="64" rx="4" class="n-guard blink"/>
+<rect x="68" y="70" width="12" height="10" rx="2" class="f-g"/><rect x="84" y="60" width="12" height="20" rx="2" class="f-g"/>
+<rect x="100" y="50" width="12" height="30" rx="2" class="f-g"/><rect x="116" y="40" width="12" height="40" rx="2" class="f-g"/>
+<path d="M66 62 C 90 50, 110 34, 132 30" class="e-g e-dash"/>
+<rect x="142" y="26" width="22" height="54" rx="5" class="n-sys"/></svg></div>
+      <h3>Staggered Return</h3>
+      <p>When a provider or system comes back after an outage, the agents don't all retry at once. They back off with jitter, stop after a budget, and a gateway lets the work back in on a ramp.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="hedged-step/">
+      <div class="top"><span class="num">M17</span><span class="fam">Keep it flowing</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Hedged Step glyph"><defs><marker id="g17-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g17-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g17-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g17-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="8" y="16" width="30" height="16" rx="4" class="n-ai"/>
+<rect x="44" y="16" width="30" height="16" rx="4" class="n-sys"/>
+<rect x="80" y="16" width="82" height="16" rx="4" style="fill:var(--red-soft);stroke:var(--red)" class="blink"/>
+<line x1="96" y1="33" x2="96" y2="44" class="e-g"/>
+<rect x="96" y="44" width="32" height="12" rx="4" class="n-guard"/>
+<line x1="130" y1="50" x2="142" y2="62" class="e-g flow" marker-end="url(#g17-g)"/>
+<line x1="8" y1="76" x2="162" y2="76" class="e"/>
+<line x1="150" y1="64" x2="150" y2="88" class="e-g e-dash"/>
+<circle cx="140" cy="76" r="5" class="f-g pulse"/></svg></div>
+      <h3>Hedged Step</h3>
+      <p>Every step in a chain of model and tool calls gets a deadline from one time budget. Independent steps run at once, a slow read gets a second copy and the first answer wins, and when time runs out the agent says what it has.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="express-lane/">
+      <div class="top"><span class="num">M18</span><span class="fam">Keep it flowing</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Express Lane glyph"><defs><marker id="g18-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g18-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g18-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g18-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="4" y="16" width="20" height="64" rx="5" class="n-guard"/>
+<line x1="26" y1="28" x2="126" y2="28" class="e-g flow" marker-end="url(#g18-g)"/>
+<rect x="44" y="22" width="10" height="12" rx="2" class="f-ink"/>
+<rect x="68" y="22" width="10" height="12" rx="2" class="f-ink"/>
+<rect x="92" y="22" width="10" height="12" rx="2" class="f-ink blink"/>
+<rect x="30" y="57" width="58" height="20" rx="3" class="n-sys"/>
+<rect x="92" y="57" width="26" height="20" rx="3" class="n-ai"/>
+<path d="M44 57 v20 M59 57 v20 M74 57 v20 M105 57 v20" class="e" style="stroke:var(--sheet);stroke-width:2.5"/>
+<rect x="130" y="10" width="36" height="76" rx="6" class="n-ai"/>
+<rect x="136" y="20" width="24" height="9" rx="2" class="f-g"/>
+<rect x="136" y="34" width="24" height="9" rx="2" class="f-gray"/>
+<rect x="136" y="48" width="24" height="9" rx="2" class="f-gray"/>
+<rect x="136" y="62" width="24" height="9" rx="2" class="f-gray"/></svg></div>
+      <h3>Express Lane</h3>
+      <p>Work for AI agents is sorted by size before it queues. Quick questions get a lane with reserved capacity; long jobs get a capped lane, cut into chunks, so they can't stand in front of everyone.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="fair-share/">
+      <div class="top"><span class="num">M19</span><span class="fam">Keep it flowing</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Fair Share glyph"><defs><marker id="g19-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g19-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g19-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g19-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="8" width="34" height="14" rx="4" class="n-src"/>
+<rect x="6" y="28" width="34" height="14" rx="4" class="n-src"/>
+<rect x="6" y="50" width="48" height="36" rx="7" class="n-ai"/>
+<line x1="40" y1="15" x2="68" y2="30" class="e"/>
+<line x1="40" y1="35" x2="68" y2="42" class="e"/>
+<line x1="54" y1="66" x2="68" y2="60" class="e-ai flow"/>
+<rect x="70" y="12" width="50" height="72" rx="8" class="n-guard"/>
+<rect x="78" y="44" width="9" height="32" rx="2" class="f-g"/>
+<rect x="91" y="54" width="9" height="22" rx="2" class="f-g"/>
+<rect x="104" y="30" width="9" height="46" rx="2" class="f-ai blink"/>
+<line x1="120" y1="48" x2="136" y2="48" class="e-g flow" marker-end="url(#g19-g)"/>
+<rect x="140" y="28" width="24" height="40" rx="5" class="n-sys"/>
+<path d="M70 80 C 62 92, 40 92, 34 88" class="e-bad e-dash"/></svg></div>
+      <h3>Fair Share</h3>
+      <p>Every customer, team or agent fleet gets its own share of the shared limits, with a little burst. Idle capacity is lent to whoever has work, and one tenant's surge is throttled at its own quota, never everybody's.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="bounded-fan-out/">
+      <div class="top"><span class="num">M20</span><span class="fam">Keep it flowing</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Bounded Fan-Out glyph"><defs><marker id="g20-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g20-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g20-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g20-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><line x1="34" y1="44" x2="70" y2="19" class="e-ai"/>
+<line x1="34" y1="46" x2="70" y2="39" class="e-ai"/>
+<line x1="34" y1="50" x2="70" y2="59" class="e-ai"/>
+<line x1="34" y1="52" x2="70" y2="79" class="e-ai"/>
+<line x1="100" y1="19" x2="140" y2="44" class="e-g flow"/>
+<line x1="100" y1="39" x2="140" y2="46" class="e-g flow"/>
+<line x1="100" y1="59" x2="140" y2="50" class="e-g flow"/>
+<line x1="100" y1="79" x2="140" y2="53" class="e-bad e-dash"/>
+<circle cx="20" cy="48" r="14" class="n-ai"/>
+<rect x="46" y="10" width="7" height="76" rx="3" class="n-guard blink"/>
+<rect x="70" y="12" width="30" height="14" rx="4" class="n-ai"/>
+<rect x="70" y="32" width="30" height="14" rx="4" class="n-ai"/>
+<rect x="70" y="52" width="30" height="14" rx="4" class="n-ai"/>
+<rect x="70" y="72" width="30" height="14" rx="4" class="n-src e-dash" style="stroke:var(--red)"/>
+<circle cx="152" cy="48" r="13" class="n-guard"/>
+<text x="152" y="52" text-anchor="middle" class="tt" font-size="11" font-weight="700">k/n</text></svg></div>
+      <h3>Bounded Fan-Out</h3>
+      <p>Before an orchestrator agent delegates, it declares the fan-out: how many sub-agents at once, how deep, one budget for the whole tree, and when enough answers are back. The answer names what's missing.</p>
       <span class="status live">Live simulation &#8594;</span>
     </a>
   </div>
