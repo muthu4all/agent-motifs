@@ -81,13 +81,13 @@
     <div class="family"><div class="k">Family 3</div><h3>Keep people in charge</h3><p>People stay answerable for what matters without spending their day clicking approve on things they no longer read, and every action can be explained later.</p><div class="ms">M6 · M9 · M10</div></div>
     <div class="family"><div class="k">Family 4</div><h3>Keep it running</h3><p>The agent stays affordable and available when models, prices and providers change, and it degrades in steps you chose in advance.</p><div class="ms">M7 · M14</div></div>
     <div class="family"><div class="k">Family 5</div><h3>Keep it flowing</h3><p>The agent and the systems it writes to stay responsive when traffic spikes, fans out or bunches up: the old system-design words, met by a client that never gets tired.</p><div class="ms">M15 · M16 · M17 · M18 · M19 · M20</div></div>
-    <div class="family"><div class="k">Family 6 · new</div><h3>Keep the record true</h3><p>What the agent leaves in the system of record stays right when other people write to it too, and when a whole run has to be taken back: no save over someone else's change, and a way back written before the first step.</p><div class="ms">M21 · M22</div></div>
+    <div class="family"><div class="k">Family 6 · new</div><h3>Keep the record true</h3><p>What the agent leaves in the system of record stays right when other people write to it, when a run crashes halfway, and when it has to be taken back: no save over someone else's change, no step done twice, no late worker undoing the one that took over, and a way back written before the first step.</p><div class="ms">M21 · M22 · M23 · M24</div></div>
     <a class="family words-tile" href="system-words/"><div class="k">Companion page</div><h3>System words for AI agents</h3><p>Twelve classic words, from idempotency to consistent hashing, each in one sentence, re-explained for agents and linked to the motif that answers it. Plus six words the AI era added.</p><span class="go">Read the words &#8594;</span></a>
   </div>
 </section>
 
 <section class="sec" id="catalog" aria-labelledby="cat-h">
-  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Twenty-two motifs</h2><p>Each one with a simulation you can switch on and off. More are on the way.</p></div>
+  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Twenty-four motifs</h2><p>Each one with a simulation you can switch on and off. More are on the way.</p></div>
   <div class="catalog">
     <a class="card" href="count-in-code/">
       <div class="top"><span class="num">M1</span><span class="fam">Keep it correct</span></div>
@@ -400,6 +400,34 @@
 <circle cx="19" cy="20" r="11" class="n-ai"/></svg></div>
       <h3>Undo Plan</h3>
       <p>Before a run starts, every action is classed undoable, compensable or irreversible, by its widest side effect. Undoable ones run, compensable ones journal their undo first, irreversible ones wait for a person. A bad run rolls back from the journal.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="step-journal/">
+      <div class="top"><span class="num">M23</span><span class="fam">Keep the record true</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Step Journal glyph"><defs><marker id="g23-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g23-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g23-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g23-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="20" cy="26" r="13" class="n-ai"/>
+<line x1="35" y1="26" x2="52" y2="26" class="e-ai" marker-end="url(#g23-a)"/>
+<rect x="56" y="14" width="26" height="24" rx="5" class="n-sys"/><rect x="92" y="14" width="26" height="24" rx="5" class="n-sys"/>
+<rect x="128" y="14" width="26" height="24" rx="5" style="fill:none;stroke:var(--gray);stroke-width:2;stroke-dasharray:4 3"/>
+<line x1="82" y1="26" x2="92" y2="26" class="e"/><line x1="118" y1="26" x2="128" y2="26" class="e"/>
+<rect x="48" y="58" width="114" height="28" rx="5" class="n-guard"/>
+<line x1="69" y1="56" x2="69" y2="42" class="e-g"/><line x1="105" y1="56" x2="105" y2="42" class="e-g"/>
+<path d="M62 72 l5 5 l9 -10" class="e-g"/><path d="M98 72 l5 5 l9 -10" class="e-g"/>
+<circle cx="141" cy="72" r="6" class="e-g blink"/></svg></div>
+      <h3>Step Journal</h3>
+      <p>The agent's code writes down each outside action before it happens and the result after. A step with an intent and no result is unknown, not failed: after a crash or a silence, code asks the other system before acting again, and what can't be checked goes to a person.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="fenced-lease/">
+      <div class="top"><span class="num">M24</span><span class="fam">Keep the record true</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Fenced Lease glyph"><defs><marker id="g24-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g24-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g24-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g24-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="26" cy="24" r="14" class="n-ai"/><text x="26" y="30" text-anchor="middle" class="ta" font-size="14" font-weight="700">33</text>
+<circle cx="26" cy="70" r="14" class="n-ai"/><text x="26" y="76" text-anchor="middle" class="ta" font-size="14" font-weight="700">34</text>
+<path d="M44 24 L80 34" class="e-bad e-dash"/>
+<line x1="44" y1="70" x2="134" y2="54" class="e-g flow" marker-end="url(#g24-g)"/>
+<g class="blink"><line x1="78" y1="29" x2="89" y2="42" class="e-bad"/><line x1="89" y1="29" x2="78" y2="42" class="e-bad"/></g>
+<rect x="97" y="14" width="9" height="68" rx="3" class="f-g"/>
+<rect x="138" y="26" width="28" height="44" rx="6" class="n-sys"/></svg></div>
+      <h3>Fenced Lease</h3>
+      <p>A worker claims a task for a limited time and gets a number that goes up with every claim. Each action carries the number, and the system that acts refuses a lower one than it has seen. A worker that paused too long can't undo its successor's work.</p>
       <span class="status live">Live simulation &#8594;</span>
     </a>
   </div>

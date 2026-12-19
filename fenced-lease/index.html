@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fenced Lease · Agent Motif M24</title>
+<meta name="description" content="Agent Motif M24, Fenced Lease: an AI agent worker claims a task with a time-limited lease and a token that goes up with every claim, and the system that acts refuses any token lower than the highest it has seen. A seeded simulation of 960 canal gate plans in a day, with slow model calls, late plans and dead workers.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/fenced-lease/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Fenced Lease · the worker that woke up late">
+<meta property="og:description" content="Agent Motif M24. Watch 92 old plans land on top of newer ones because a model call or the network was slow, then switch on the fence. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/fenced-lease/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/fenced-lease.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Fenced Lease · the worker that woke up late">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fenced Lease · the worker that woke up late">
+<meta name="twitter:description" content="Agent Motif M24. Watch 92 old plans land on top of newer ones because a model call or the network was slow, then switch on the fence. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/fenced-lease.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+#fl-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#fl-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#fl-log td{font-size:.98rem}
+#fl-log td.mono{font-family:"Source Code Pro",monospace;white-space:nowrap}
+#sim-fl .counter .l{font-size:.92rem}
+#sim-fl .counter .v[data-c=wait]{font-size:clamp(1.2rem,1.7vw,1.6rem);white-space:nowrap}
+@media (max-width:720px){#sim-fl .seg{width:100%}#sim-fl .seg button{flex:1;padding:9px 6px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M24 · Keep the record true</div>
+    <h1>Fenced Lease</h1>
+    <p class="def">A worker claims a task with a <strong>lease</strong>, which runs out, and a <strong>token</strong>, a number that goes up with every claim. Every action carries the token. The system that acts remembers the highest one it has seen and <strong>refuses anything lower</strong>, so a worker that paused too long can't undo its successor's work.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep the record true</span>
+      <span><b>Answers</b> the worker that woke up late</span>
+      <span><b>From</b> The Legend, Keep the record true</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Fenced Lease glyph"><defs><marker id="g24-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g24-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g24-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g24-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="26" cy="24" r="14" class="n-ai"/><text x="26" y="30" text-anchor="middle" class="ta" font-size="14" font-weight="700">33</text>
+<circle cx="26" cy="70" r="14" class="n-ai"/><text x="26" y="76" text-anchor="middle" class="ta" font-size="14" font-weight="700">34</text>
+<path d="M44 24 L80 34" class="e-bad e-dash"/>
+<line x1="44" y1="70" x2="134" y2="54" class="e-g flow" marker-end="url(#g24-g)"/>
+<g class="blink"><line x1="78" y1="29" x2="89" y2="42" class="e-bad"/><line x1="89" y1="29" x2="78" y2="42" class="e-bad"/></g>
+<rect x="97" y="14" width="9" height="68" rx="3" class="f-g"/>
+<rect x="138" y="26" width="28" height="44" rx="6" class="n-sys"/></svg><span>M24 glyph: two workers with tokens 33 and 34, and a fence that lets only 34 through</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">4:03 PM. The gate on section 14 opens again, on water levels from three minutes ago.</h2></div>
+  <div class="prose">
+    <p>An irrigation district near Mendoza, Argentina, waters its vineyards from canals that carry Andean meltwater. Every half hour an agent plans the gate on each of 20 canal sections: read the levels, weigh the forecast and the farmers' orders, set the gate. Several workers share the job. A worker claims a section for 60 seconds. If it goes quiet for longer, another one takes the section over, so a crash can't leave a gate unattended.</p>
+    <p>One afternoon in the storm season, worker A claims section 14 at 4:00, reads the levels and asks the model for a plan. The call is slow. At 4:01 its claim runs out, and worker B takes over. By now rain upstream has reached the canal. B reads the new level and closes the gate to 25%.</p>
+    <p>At 4:03 worker A's answer finally arrives. A has no idea any time has passed. It opens the gate to 70%, as planned, and reports success. So did B. By the next round, at 4:30, water is over the bank and into two rows of vines. (The district and every number on this page are illustrative. A worker that pauses without knowing it is one of the oldest problems in distributed systems.)</p>
+  </div>
+  <p class="pull">A lease tells everyone else they may start. It can't tell you to stop.</p>
+  <div class="prose">
+    <p>In 2016 Martin Kleppmann described this failure in an essay on distributed locks: a client holds a lock, pauses, the lock expires, another client takes it, and the first one wakes up and writes anyway. The pause in his example was a program stopping to clean up its memory. For most services that was rare. An agent pauses on every model call, for seconds or minutes, as a normal part of its work.</p>
+    <p>His point was that no check by the worker itself can close the gap, because the worker can also pause right after checking. The check has to happen where the action lands. He used a number that only goes up, a fencing token, and had the storage refuse an old one.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The newest claim has the highest number. Lower ones are refused.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 390" role="img" aria-labelledby="lw-t"><title id="lw-t">Fenced Lease circuit: a lease service lets one worker at a time hold a task, and hands out a token that goes up by one with every claim. Worker A claims the task with token 33 and gets stuck in a slow model call. Its lease runs out, so Worker B claims the task with token 34. Worker B's plan arrives first and goes through. Worker A's plan, with token 33, arrives last. The fence, in front of the canal gate or any other system that acts, has already seen 34, so it refuses 33.</title><defs><marker id="lw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="lw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="lw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="lw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="20" y="140" width="220" height="110" rx="12" class="n-guard"/><text x="130.0" y="183" text-anchor="middle" class="tt" font-size="19" font-weight="650">Lease service</text><text x="130.0" y="204" text-anchor="middle" class="t2" font-size="15">one holder at a time,</text><text x="130.0" y="225" text-anchor="middle" class="t2" font-size="15">token goes up by one</text><path d="M242,176 C 290,176 290,90 332,90" class="e-g" marker-end="url(#lw-g)"/><path d="M242,214 C 290,214 290,300 332,300" class="e-g" marker-end="url(#lw-g)"/><text x="268" y="72" text-anchor="middle" class="tt" font-size="15" font-weight="600">lease, token 33</text><text x="268" y="330" text-anchor="middle" class="tt" font-size="15" font-weight="600">lease, token 34</text><circle cx="398" cy="90" r="62" class="n-ai"/><text x="398" y="80" text-anchor="middle" class="ta" font-size="18" font-weight="700">Worker A</text><text x="398" y="107" text-anchor="middle" class="t2" font-size="15">stuck in a</text><text x="398" y="126" text-anchor="middle" class="t2" font-size="15">slow call</text><circle cx="398" cy="300" r="62" class="n-ai"/><text x="398" y="290" text-anchor="middle" class="ta" font-size="18" font-weight="700">Worker B</text><text x="398" y="316" text-anchor="middle" class="t2" font-size="14">took over when</text><text x="398" y="334" text-anchor="middle" class="t2" font-size="14">it ran out</text><path d="M462,90 C 560,90 580,160 666,172" class="e-bad e-dash" marker-end="url(#lw-r)"/><path d="M462,300 C 560,300 580,230 666,218" class="e-g" marker-end="url(#lw-g)"/><text x="606" y="70" text-anchor="middle" class="tr" font-size="15" font-weight="600">plan, token 33: arrives last</text><text x="606" y="334" text-anchor="middle" class="tt" font-size="15" font-weight="600">plan, token 34: arrives first</text><rect x="670" y="130" width="210" height="130" rx="12" class="n-guard"/><text x="775.0" y="182" text-anchor="middle" class="tt" font-size="20" font-weight="650">The fence</text><text x="775.0" y="204" text-anchor="middle" class="t2" font-size="16">highest seen: 34</text><text x="775.0" y="226" text-anchor="middle" class="t2" font-size="16">33 is lower: refused</text><line x1="882" y1="195" x2="922" y2="195" class="e-g" marker-end="url(#lw-g)"/><rect x="926" y="140" width="154" height="110" rx="12" class="n-sys"/><text x="1003.0" y="183" text-anchor="middle" class="t" font-size="19" font-weight="650">The gate</text><text x="1003.0" y="204" text-anchor="middle" class="t2" font-size="15">or record, or</text><text x="1003.0" y="225" text-anchor="middle" class="t2" font-size="15">customer message</text></svg><svg class="tall" viewBox="0 0 412 618" role="img" aria-labelledby="lt-t"><title id="lt-t">Fenced Lease circuit, top to bottom: a lease service gives Worker A token 33 and, when that lease runs out, gives Worker B token 34. Worker B's plan arrives first and goes through the fence. Worker A's plan arrives last, and the fence refuses it because it has already seen 34. Only then does anything reach the gate, the record or a customer.</title><defs><marker id="lt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="lt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="lt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="lt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="46" y="14" width="320" height="88" rx="12" class="n-guard"/><text x="206.0" y="44" text-anchor="middle" class="tt" font-size="21" font-weight="650">Lease service</text><text x="206.0" y="67" text-anchor="middle" class="t2" font-size="17">one holder at a time,</text><text x="206.0" y="90" text-anchor="middle" class="t2" font-size="17">token goes up by one</text><path d="M130,104 L104,166" class="e-g" marker-end="url(#lt-g)"/><path d="M282,104 L308,166" class="e-g" marker-end="url(#lt-g)"/><text x="60" y="140" text-anchor="middle" class="tt" font-size="17" font-weight="600">token 33</text><text x="352" y="140" text-anchor="middle" class="tt" font-size="17" font-weight="600">token 34</text><circle cx="100" cy="234" r="66" class="n-ai"/><text x="100" y="224" text-anchor="middle" class="ta" font-size="20" font-weight="700">Worker A</text><text x="100" y="252" text-anchor="middle" class="t2" font-size="16">stuck in a</text><text x="100" y="272" text-anchor="middle" class="t2" font-size="16">slow call</text><circle cx="312" cy="234" r="66" class="n-ai"/><text x="312" y="224" text-anchor="middle" class="ta" font-size="20" font-weight="700">Worker B</text><text x="312" y="252" text-anchor="middle" class="t2" font-size="16">took over</text><path d="M100,302 C 100,350 150,360 150,404" class="e-bad e-dash" marker-end="url(#lt-r)"/><path d="M312,302 C 312,350 262,360 262,404" class="e-g" marker-end="url(#lt-g)"/><text x="96" y="356" text-anchor="end" class="tr" font-size="16" font-weight="600">arrives last</text><text x="315" y="356" text-anchor="start" class="tt" font-size="16" font-weight="600">arrives first</text><rect x="46" y="408" width="320" height="92" rx="12" class="n-guard"/><text x="206.0" y="440" text-anchor="middle" class="tt" font-size="21" font-weight="650">The fence</text><text x="206.0" y="463" text-anchor="middle" class="t2" font-size="17">highest seen: 34</text><text x="206.0" y="486" text-anchor="middle" class="t2" font-size="17">33 is lower: refused</text><line x1="206" y1="502" x2="206" y2="530" class="e-g" marker-end="url(#lt-g)"/><rect x="46" y="534" width="320" height="70" rx="12" class="n-sys"/><text x="206.0" y="566" text-anchor="middle" class="t" font-size="21" font-weight="650">The gate</text><text x="206.0" y="588" text-anchor="middle" class="t2" font-size="16">or record, or customer message</text></svg>
+    <figcaption><b>Fig. 2</b>The lease service lets one worker at a time hold a section and hands out a token that goes up by one with each claim. Worker A, token 33, is stuck in a slow model call. Its lease runs out and worker B takes over with token 34. B's plan arrives first and goes through. A's plan arrives last, carrying 33. The fence, a few lines of code in front of whatever acts, has already seen 34, so it refuses 33. Neither worker needs to know about the other, and neither needs a correct clock.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run one day at the canals, with a few slow model calls</h2><p>20 sections, a plan every 30 minutes, 960 plans a day. Most are ready in under a minute; about 1 model call in 14 stalls for one to five minutes more. A few plans are slow to reach the gate after they're sent, and three workers die during the day. Run it with a lease and no fence; then with workers that check their lease before sending; then with the fence. Move the lease length to see what it trades. Seeded, and every number is illustrative.</p></div>
+  <div class="sim" id="sim-fl">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off, check first, or motif on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" class="off" data-v="check" aria-pressed="false">Check first</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>Lease length: <output data-out="lease">60 s</output></span><input type="range" data-ctl="lease" min="30" max="240" step="30" value="60"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A grid of 20 canal sections by 48 half-hour rounds, filling from left to right through the day. Light gray squares are rounds with one plan. Darker gray squares are rounds where a lease ran out but the plans arrived in order. Red squares are rounds where an older plan landed last and stayed. Teal squares, or pale ones with a teal outline, are rounds where a late plan was refused or dropped. Black squares are rounds where a worker died. Beside the grid, the latest clash up close: each worker's lease as a teal bar, its thinking time as an amber bar, and a dot where its plan reaches the gate, then a sentence saying which plan won. The counters and tables below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="n">0</div><div class="l">Plans made</div></div>
+      <div class="counter"><div class="v" data-c="lost">0</div><div class="l">Leases that ran out</div></div>
+      <div class="counter bad"><div class="v" data-c="old">0</div><div class="l">Old plan left in force</div></div>
+      <div class="counter guard"><div class="v" data-c="drop">0</div><div class="l">Dropped by the worker</div></div>
+      <div class="counter guard"><div class="v" data-c="ref">0</div><div class="l">Refused at the gate</div></div>
+      <div class="counter"><div class="v" data-c="wait">–</div><div class="l">Longest wait after a death</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The district, the levels and every duration are made up, and slow calls are more common here than you'd hope. Workers don't renew their leases in this simulation; step 4 below says what renewing changes. "Leases that ran out" counts workers that lost their claim before the gate had their plan, not the three that died.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The gate's log, latest clash</h3>
+      <p class="sub">The plans for the section shown in the close-up, in the order they arrived or were dropped.</p>
+      <div class="scroll-x"><table class="t" id="fl-log"><thead><tr><th>Time</th><th class="n">Token</th><th class="n">Open</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>What the day says</h3>
+      <p class="sub">The same calls are slow every time. What changes is who gets the last word.</p>
+      <div id="fl-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Run it off, then check first, then on. Then try a lease of 30 and 240 seconds.</p>
+    <div class="scroll-x"><table class="t runs" id="fl-runs"><thead><tr><th>Motif</th><th class="n">Lease</th><th class="n hide-sm">Ran out</th><th class="n">Old plan won</th><th class="n hide-sm">Refused</th><th class="n hide-sm">Dropped</th><th class="n">Longest wait</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with a 60-second lease and no fence, 113 leases run out and an old plan ends up in force 92 times. Checking the lease before sending brings that down to 28: those plans passed the check and then got held up on the way. With the fence it's 0, and the gate refuses 98 late plans. Now move the lease. At 240 seconds only 28 leases run out, but when a worker dies its section waits 4 min 22 s for a plan, against 1 min 22 s. At 30 seconds that wait drops to 52 s, but 553 leases run out, and each one means another worker thinking the same thing through. The fence makes a short lease safe. It doesn't make it cheap.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Claim the task outside the agents.</b> Use a lease service you already trust, such as etcd, ZooKeeper or one row in your database. Agents asking each other "are you still on this?" isn't a lock.</li>
+    <li><b>Hand out a number with every claim.</b> It goes up each time the task is claimed and never goes back. A counter in the same transaction as the claim is enough. Don't use a time: clocks disagree.</li>
+    <li><b>Carry the number on every action.</b> The gate setting, the record update, the message to a customer. If a tool can't take a token, put a small service in front of it that can.</li>
+    <li><b>Renew the lease while the model thinks.</b> A heartbeat that runs beside the model call means fewer takeovers and less wasted thinking. It doesn't replace the fence: the whole process can pause, or lose its network, heartbeat and all.</li>
+    <li><b>Refuse old numbers where the action lands.</b> The system remembers the highest token for each task, and compares and stores it in the same step as the action. A gateway can't do that when the action is a call to another system, so it takes one action at a time per task and finishes it before it looks at the next. Lower is refused. Equal is the same worker and is allowed; a <a href="../once-only-key/">Once-Only Key</a> catches that worker repeating itself.</li>
+    <li><b>Let a new holder announce itself when you can't take things back.</b> Between B's claim and B's first action, the fence hasn't heard of 34, so it would still accept 33. For a gate that's harmless, because B's plan follows. For a message to a customer it isn't. Have B register 34 at the fence before it starts to think.</li>
+    <li><b>Tell the late worker plainly.</b> "Refused: token 33, section held by 34." The right reaction is to stop and drop the plan, not to fetch a new token and send the old plan again.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when only one worker should act, and any of them could pause</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>Several copies of an agent share a pool of tasks, and a task is handed to another copy when one goes quiet.</li>
+      <li>One copy leads and the others stand by.</li>
+      <li>Model calls can take longer than the lease. Check the slowest 1%, not the average.</li>
+      <li>The action lands somewhere that keeps the last thing it was told: a device, a record, a schedule.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>Each task belongs to one worker for good, and a late answer is better than none.</li>
+      <li>The write can check what it's replacing. A <a href="../version-checked-write/">Version-Checked Write</a> needs no lease at all.</li>
+      <li>Doing the work twice costs only tokens. Let both finish and keep one.</li>
+      <li>You can't put a check in front of the thing that acts. Then a lease is only a courtesy; make the action safe to repeat instead.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>One side door and it's gone</h3><p>If any tool can reach the gate without going through the fence, a late worker can too. List every path to the thing you're protecting, including the technician's app.</p></div>
+    <div><h3>The fence needs a memory</h3><p>If it restarts and forgets the highest token, the next late plan gets in. Store the number with the thing it protects, and make the compare and the write one step.</p></div>
+    <div><h3>Lease length is a real choice</h3><p>Short means quick recovery and more double work. Long means the opposite. Much too short, and every worker is replaced before it finishes: the fence keeps you safe, and nothing gets done. Start from your slowest 1% of model calls and from how long the task can go without anyone looking after it.</p></div>
+    <div><h3>Newest isn't always best</h3><p>The fence keeps the latest claim, not the wisest plan. If worker B read a broken sensor, its plan still wins. Checks on the plan itself are a separate job.</p></div>
+    <div><h3>People need a way in</h3><p>When an operator sets a gate by hand, that has to take a token too, and a higher one. Otherwise the next plan from an agent quietly undoes the person.</p></div>
+    <div><h3>Someone owns the numbers</h3><p>The water operations manager says how long a section may go unattended. The platform engineer sets the lease to match, and watches two counts: leases that ran out and plans refused. If either jumps, the model calls got slower.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Related: <a href="../version-checked-write/">Version-Checked Write (M21)</a></h3><p>It asks, "has the record changed since I read it?" This asks, "has someone else taken over this job?" Use the first when the target keeps versions, and this when one worker must be in charge or the target is a device.</p></div>
+    <div><h3>Related: <a href="../step-journal/">Step Journal (M23)</a></h3><p>When worker B takes over, the journal tells it what A had already done. Put the token on each journal row, and a late A can't add to it.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>The key catches the same action sent twice. Two workers with two different plans have two different actions, so the key lets both through.</p></div>
+    <div><h3>Related: <a href="../hedged-step/">Hedged Step (M17)</a></h3><p>There, a second copy is started on purpose and the first answer wins. That's fine for reading. For acting, you want the newest claim to win, not the quickest.</p></div>
+    <div><h3>Variant: queues with a timeout</h3><p>A queue that hides a message while a worker has it is handing out leases. Amazon SQS does this for 30 seconds by default, and a worker can ask for more time. It doesn't hand out a fencing token, so you add one.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/legend/consensus-leases/">the Legend</a></h3><p>Consensus, leader election and leases have their own card there: how a small cluster agrees on who holds the lease in the first place.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">The lease is easy to buy. The fence is yours to write.</h2></div>
+  <div class="tools">
+    <div><h3>Lease services</h3><p>etcd, Apache ZooKeeper, HashiCorp Consul, or Kubernetes Lease objects. etcd's docs say a lock or lease can't guarantee by itself that only one client acts; its revision number can serve as the token.</p></div>
+    <div><h3>A row in your database</h3><p>Task, holder, expiry, token. Claim it with one conditional update that also adds one to the token. For a modest pool of workers, that's all the machinery you need.</p></div>
+    <div><h3>Locks that hand out tokens</h3><p>Hazelcast's FencedLock, an enterprise feature, returns a token that goes up with each new owner. You still check it where the action lands.</p></div>
+    <div><h3>Kubernetes leader election</h3><p>The standard Go package for it says it doesn't guarantee that only one client acts as leader, and calls that fencing. If your agents use it, add the fence.</p></div>
+    <div><h3>Where to put the check</h3><p>In the update statement for a database, in a stored highest token for an API you own, in a small gateway for devices and for other companies' APIs. The gateway must be the only way in. If a call through it times out, the result is unknown, and the <a href="../step-journal/">Step Journal</a> says what to do next.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. All of them have slow days.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources</div><h2 id="src-h">Sources</h2><p>This motif comes from the Legend, the key to the Architecture Atlas, where it sits on the shelf Keep the record true.</p></div>
+  <ol class="sources">
+    <li>M. Kleppmann, <a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html" target="_blank" rel="noopener">How to do distributed locking</a>, February 2016. The paused client, the fencing token, and why checking the expiry before writing isn't enough.</li>
+    <li>etcd, <a href="https://etcd.io/docs/v3.5/learning/why/" target="_blank" rel="noopener">etcd versus other key-value stores</a>, "Notes on the usage of lock and lease".</li>
+    <li>Kubernetes, <a href="https://pkg.go.dev/k8s.io/client-go/tools/leaderelection" target="_blank" rel="noopener">client-go leaderelection package</a>: the implementation doesn't guarantee that only one client is acting as a leader.</li>
+    <li>Hazelcast, <a href="https://docs.hazelcast.com/hazelcast/latest/data-structures/fencedlock" target="_blank" rel="noopener">FencedLock</a>.</li>
+    <li>Amazon Web Services, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html" target="_blank" rel="noopener">Amazon SQS visibility timeout</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Which of your agents would notice it had been replaced?</h3><p>Send me one task that more than one worker can pick up. I'll help you find where the number goes and what should refuse the old one.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-fenced-lease.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Step Journal · Agent Motif M23</title>
+<meta name="description" content="Agent Motif M23, Step Journal: an AI agent's outside actions are written down before they happen and again when the result is in. After a crash or a call that never answered, code finds the steps with an intent and no result and asks the other system before acting again. A seeded simulation of 300 university offers, four restarts and some silent calls.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/step-journal/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Step Journal · unknown isn't the same as failed">
+<meta property="og:description" content="Agent Motif M23. Watch four restarts and some silent calls cause 54 repeats, then switch on the step journal. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/step-journal/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/step-journal.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Step Journal · unknown isn't the same as failed">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Step Journal · unknown isn't the same as failed">
+<meta name="twitter:description" content="Agent Motif M23. Watch four restarts and some silent calls cause 54 repeats, then switch on the step journal. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/step-journal.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+#sj-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#sj-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#sj-sys td,#sj-journal td{font-size:.98rem}
+#sj-journal td.mono{font-family:"Source Code Pro",monospace;white-space:nowrap}
+#sim-sj .counter .l{font-size:.92rem}
+@media (max-width:720px){#sim-sj .seg{width:100%}#sim-sj .seg button{flex:1;padding:9px 6px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M23 · Keep the record true</div>
+    <h1>Step Journal</h1>
+    <p class="def">Code writes down each outside action <strong>before it happens, and the result after</strong>, in a journal that outlives the process. A step with a result is never run again. A step with an intent and no result is <strong>unknown, not failed</strong>: code asks the other system before acting again, and a person decides when the system can't be asked.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep the record true</span>
+      <span><b>Answers</b> the restart that does it all again</span>
+      <span><b>From</b> The Legend, Keep the record true</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Step Journal glyph"><defs><marker id="g23-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g23-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g23-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g23-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="20" cy="26" r="13" class="n-ai"/>
+<line x1="35" y1="26" x2="52" y2="26" class="e-ai" marker-end="url(#g23-a)"/>
+<rect x="56" y="14" width="26" height="24" rx="5" class="n-sys"/><rect x="92" y="14" width="26" height="24" rx="5" class="n-sys"/>
+<rect x="128" y="14" width="26" height="24" rx="5" style="fill:none;stroke:var(--gray);stroke-width:2;stroke-dasharray:4 3"/>
+<line x1="82" y1="26" x2="92" y2="26" class="e"/><line x1="118" y1="26" x2="128" y2="26" class="e"/>
+<rect x="48" y="58" width="114" height="28" rx="5" class="n-guard"/>
+<line x1="69" y1="56" x2="69" y2="42" class="e-g"/><line x1="105" y1="56" x2="105" y2="42" class="e-g"/>
+<path d="M62 72 l5 5 l9 -10" class="e-g"/><path d="M98 72 l5 5 l9 -10" class="e-g"/>
+<circle cx="141" cy="72" r="6" class="e-g blink"/></svg><span>M23 glyph: steps in a row, each ticked off in a teal journal below, and one still open</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Monday, 8 AM. "300 of 300 applicants processed." The housing office is 19 rooms short.</h2></div>
+  <div class="prose">
+    <p>A university in Utrecht sends its offers on a Sunday night. This year an agent does it, in four copies, so the night is short. For each applicant there are four things to do, in four different systems: hold a room, issue the offer, email it, and order the printed welcome pack from a mail house. When all four are done, the agent marks the applicant processed.</p>
+    <p>All four copies restart together, four times that night: two deploys, a server that ran out of memory, a move to another machine. Nobody minds. Each copy comes back within two minutes, finds its applicant still marked "not processed", and starts that applicant again from the top. And now and then a system doesn't answer within 30 seconds. The agent takes that as a no and sends the request again.</p>
+    <p>By morning the report is green. But 19 extra rooms are held for people who already have one, and the last students in the queue are told the halls are full. Thirteen applicants got two offer emails and are asking which one counts. None of it shows in the agent's report, because as far as the agent knows, it did each job once. (The university and every number on this page are illustrative. Processes restart every day.)</p>
+  </div>
+  <p class="pull">"I don't know if it happened" is a third answer. Most agents treat it as "no".</p>
+  <div class="prose">
+    <p>Databases have lived by this rule for decades. Before a database changes its data files, it writes the change to a log and makes sure the log is safe. After a crash, it reads the log and knows where it stood. The idea is called write-ahead logging, and it's why your bank balance survives a power cut.</p>
+    <p>An agent's actions are spread across other people's systems, so no database does this for it. What it knew about its progress was in its context window, and that went with the process. The journal gives it back, with one thing a database log doesn't need: a way to ask an outside system what really happened.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Intent, act, result. If the result is missing, ask.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 420" role="img" aria-labelledby="jw-t"><title id="jw-t">Step Journal circuit: the AI agent chooses a step. Code saves the intent to a journal: the step, its inputs and a key. It then acts on the other system with the same key, and saves the result, together with any event others need to hear about, in one transaction. The journal sits outside the process. A crash or a silence can happen anywhere between the intent and the result. After a restart, or when no answer comes, code reads the journal back. If the result is saved, the step is skipped. If not, code asks the other system by the key: if it happened, the step is marked done; if it didn't, it runs now. If the system can't be asked, a person decides.</title><defs><marker id="jw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="jw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="jw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="jw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="74" cy="84" r="58" class="n-ai"/><text x="74" y="74" text-anchor="middle" class="ta" font-size="19" font-weight="700">AI agent</text><text x="74" y="101" text-anchor="middle" class="t2" font-size="15">chooses</text><text x="74" y="120" text-anchor="middle" class="t2" font-size="15">the step</text><line x1="134" y1="84" x2="160" y2="84" class="e-ai" marker-end="url(#jw-a)"/><rect x="164" y="44" width="190" height="80" rx="12" class="n-guard"/><text x="259.0" y="81" text-anchor="middle" class="tt" font-size="18" font-weight="650">1 · Save the intent</text><text x="259.0" y="102" text-anchor="middle" class="t2" font-size="15">step, inputs, key</text><line x1="356" y1="84" x2="396" y2="84" class="e" marker-end="url(#jw-i)"/><rect x="400" y="44" width="170" height="80" rx="12" class="n-sys"/><text x="485.0" y="81" text-anchor="middle" class="t" font-size="19" font-weight="650">2 · Act</text><text x="485.0" y="102" text-anchor="middle" class="t2" font-size="15">with the same key</text><line x1="572" y1="84" x2="612" y2="84" class="e" marker-end="url(#jw-i)"/><rect x="616" y="44" width="200" height="80" rx="12" class="n-sys"/><text x="716.0" y="81" text-anchor="middle" class="t" font-size="19" font-weight="650">The other system</text><text x="716.0" y="102" text-anchor="middle" class="t2" font-size="15">housing, records, email</text><line x1="818" y1="84" x2="858" y2="84" class="e" marker-end="url(#jw-i)"/><rect x="862" y="44" width="218" height="80" rx="12" class="n-guard"/><text x="971.0" y="81" text-anchor="middle" class="tt" font-size="18" font-weight="650">3 · Save the result</text><text x="971.0" y="102" text-anchor="middle" class="t2" font-size="15">and any event, together</text><rect x="164" y="184" width="916" height="60" rx="12" class="n-guard"/><text x="622.0" y="211" text-anchor="middle" class="tt" font-size="19" font-weight="650">Journal</text><text x="622.0" y="232" text-anchor="middle" class="t2" font-size="15">one row per step: key, intent, result. Kept outside the process.</text><line x1="259" y1="126" x2="259" y2="180" class="e-g" marker-end="url(#jw-g)"/><line x1="971" y1="126" x2="971" y2="180" class="e-g" marker-end="url(#jw-g)"/><text x="620" y="160" text-anchor="middle" class="tr" font-size="15" font-weight="600">a crash or a silence can happen anywhere in here</text><line x1="259" y1="246" x2="259" y2="306" class="e-g" marker-end="url(#jw-g)"/><rect x="164" y="310" width="190" height="88" rx="12" class="n-guard"/><text x="259.0" y="342" text-anchor="middle" class="tt" font-size="19" font-weight="650">Read it back</text><text x="259.0" y="363" text-anchor="middle" class="t2" font-size="15">after a restart,</text><text x="259.0" y="384" text-anchor="middle" class="t2" font-size="15">or no answer</text><line x1="356" y1="354" x2="396" y2="354" class="e-g" marker-end="url(#jw-g)"/><rect x="400" y="310" width="190" height="88" rx="12" class="n-guard"/><text x="495.0" y="351" text-anchor="middle" class="tt" font-size="19" font-weight="650">Result saved?</text><text x="495.0" y="372" text-anchor="middle" class="t2" font-size="15">yes: skip the step</text><line x1="592" y1="354" x2="632" y2="354" class="e-g" marker-end="url(#jw-g)"/><text x="612" y="338" text-anchor="middle" class="tt" font-size="15" font-weight="600">no</text><rect x="636" y="310" width="220" height="88" rx="12" class="n-guard"/><text x="746.0" y="342" text-anchor="middle" class="tt" font-size="19" font-weight="650">Ask, by the key</text><text x="746.0" y="363" text-anchor="middle" class="t2" font-size="15">it happened: mark done</text><text x="746.0" y="384" text-anchor="middle" class="t2" font-size="15">it didn't: act now</text><line x1="858" y1="354" x2="898" y2="354" class="e-g" marker-end="url(#jw-g)"/><rect x="902" y="310" width="178" height="88" rx="12" class="n-guard"/><text x="991.0" y="351" text-anchor="middle" class="tt" font-size="19" font-weight="650">Can't ask?</text><text x="991.0" y="372" text-anchor="middle" class="t2" font-size="15">a person decides</text></svg><svg class="tall" viewBox="0 0 412 906" role="img" aria-labelledby="jt-t"><title id="jt-t">Step Journal circuit, top to bottom: the agent chooses a step; code saves the intent to the journal, acts on the other system with the same key, and saves the result. After a crash or a silence, code reads the journal back: a saved result means skip the step; an intent with no result means ask the other system by the key, then mark it done or act now; if the system can't be asked, a person decides.</title><defs><marker id="jt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="jt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="jt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="jt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="206" cy="66" r="60" class="n-ai"/><text x="206" y="56" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agent</text><text x="206" y="84" text-anchor="middle" class="t2" font-size="16">chooses</text><text x="206" y="104" text-anchor="middle" class="t2" font-size="16">the step</text><line x1="206" y1="128" x2="206" y2="150" class="e-ai" marker-end="url(#jt-a)"/><rect x="16" y="154" width="270" height="72" rx="12" class="n-guard"/><text x="151.0" y="187" text-anchor="middle" class="tt" font-size="21" font-weight="650">1 · Save the intent</text><text x="151.0" y="210" text-anchor="middle" class="t2" font-size="17">step, inputs, key</text><line x1="151" y1="228" x2="151" y2="250" class="e" marker-end="url(#jt-i)"/><rect x="16" y="254" width="270" height="72" rx="12" class="n-sys"/><text x="151.0" y="287" text-anchor="middle" class="t" font-size="21" font-weight="650">2 · Act</text><text x="151.0" y="310" text-anchor="middle" class="t2" font-size="17">with the same key</text><line x1="151" y1="328" x2="151" y2="350" class="e" marker-end="url(#jt-i)"/><rect x="16" y="354" width="270" height="72" rx="12" class="n-sys"/><text x="151.0" y="387" text-anchor="middle" class="t" font-size="21" font-weight="650">The other system</text><text x="151.0" y="410" text-anchor="middle" class="t2" font-size="17">housing, records, email</text><line x1="151" y1="428" x2="151" y2="450" class="e" marker-end="url(#jt-i)"/><rect x="16" y="454" width="270" height="72" rx="12" class="n-guard"/><text x="151.0" y="487" text-anchor="middle" class="tt" font-size="21" font-weight="650">3 · Save the result</text><text x="151.0" y="510" text-anchor="middle" class="t2" font-size="17">and any event, together</text><rect x="334" y="154" width="66" height="372" rx="12" class="n-guard"/><text transform="translate(374,340) rotate(-90)" text-anchor="middle" class="tt" font-size="21" font-weight="650">Journal</text><line x1="288" y1="190" x2="330" y2="190" class="e-g" marker-end="url(#jt-g)"/><line x1="288" y1="490" x2="330" y2="490" class="e-g" marker-end="url(#jt-g)"/><text x="16" y="566" text-anchor="start" class="tr" font-size="17" font-weight="600">A crash or a silence in between:</text><path d="M367,528 L367,588 L206,588 L206,604" class="e-g" marker-end="url(#jt-g)"/><rect x="46" y="608" width="320" height="66" rx="12" class="n-guard"/><text x="206.0" y="638" text-anchor="middle" class="tt" font-size="21" font-weight="650">Read it back</text><text x="206.0" y="661" text-anchor="middle" class="t2" font-size="17">result saved: skip the step</text><line x1="206" y1="676" x2="206" y2="706" class="e-g" marker-end="url(#jt-g)"/><text x="218" y="697" text-anchor="start" class="tt" font-size="16" font-weight="600">intent, no result</text><rect x="46" y="710" width="320" height="88" rx="12" class="n-guard"/><text x="206.0" y="740" text-anchor="middle" class="tt" font-size="21" font-weight="650">Ask, by the key</text><text x="206.0" y="763" text-anchor="middle" class="t2" font-size="17">it happened: mark it done</text><text x="206.0" y="786" text-anchor="middle" class="t2" font-size="17">it didn't: act now</text><line x1="206" y1="800" x2="206" y2="822" class="e-g" marker-end="url(#jt-g)"/><rect x="46" y="826" width="320" height="66" rx="12" class="n-guard"/><text x="206.0" y="856" text-anchor="middle" class="tt" font-size="21" font-weight="650">Can't ask?</text><text x="206.0" y="879" text-anchor="middle" class="t2" font-size="17">a person decides</text></svg>
+    <figcaption><b>Fig. 2</b>The agent chooses a step. Code saves the intent (which step, with which inputs, under which key), acts with the same key, and saves the result. If others need to hear about it, the event is saved in the same transaction. A crash, or a call that never answers, leaves an intent with no result. Code finds it, asks the other system by the key, and either marks the step done or runs it now. Where there's nobody to ask, a person decides. The model takes no part in the recovery.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run the same offer night three ways</h2><p>Sunday, from 22:00. Four copies of the agent, 300 applicants, four outside actions each. All four restart together, four times, at the same minutes in every run, and about 1 call in 30 gets no answer within 30 seconds. Run it with the motif off; then with each result saved after the step, which is what many people mean by "checkpointing"; then with the step journal. Seeded, and every number is illustrative.</p></div>
+  <div class="sim" id="sim-sj">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off, save after each step, or motif on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" class="off" data-v="after" aria-pressed="false">Save after</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Four horizontal lanes, one per copy of the agent, filling with gray blocks, one block per applicant, from 22:00 until after midnight. Dashed vertical lines mark the four restarts. Red ticks mark actions that ran a second time, teal ticks mark unknown steps that were checked first, and teal rings mark steps left for a person. Below the lanes, the applicant caught in the latest restart: for each of the four steps, how many times it ran and what was on record when the copy restarted, then a sentence saying what happened next. The counters and tables below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="done">0</div><div class="l">Applicants processed</div></div>
+      <div class="counter bad"><div class="v" data-c="rep">0</div><div class="l">Repeated actions</div></div>
+      <div class="counter bad"><div class="v" data-c="room">0</div><div class="l">Extra rooms held</div></div>
+      <div class="counter bad"><div class="v" data-c="mail">0</div><div class="l">Extra offer emails</div></div>
+      <div class="counter guard"><div class="v" data-c="ask">0</div><div class="l">Unknown steps checked first</div></div>
+      <div class="counter guard"><div class="v" data-c="person">0</div><div class="l">Left for a person</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The university, the applicants and every duration are made up. A copy takes 90 seconds or a little more to come back. When a call goes silent, the request has gone through about 6 times in 10. The simulation knows which; the agent doesn't. In this simulation, the first three systems can tell you whether they've already acted on a key, and the mail house can't. It's kinder than real life in three ways: the answer is always right, a second try never goes silent, and saving to the journal takes no time.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>What each system received</h3>
+      <p class="sub">300 applicants, so 300 of each is right. "Can it be asked?" decides what happens to an unknown step.</p>
+      <div class="scroll-x"><table class="t" id="sj-sys"><thead><tr><th>System</th><th class="hide-sm">Action</th><th>Can it be asked?</th><th class="n">Received</th><th class="n">Off by</th></tr></thead><tbody></tbody></table></div>
+      <div id="sj-story"></div>
+    </div>
+    <div class="panel">
+      <h3>The journal, after the latest restart</h3>
+      <p class="sub">The rows for the applicant shown in the close-up.</p>
+      <div class="scroll-x"><table class="t" id="sj-journal"><thead><tr><th>Key</th><th>Step</th><th>What the journal says</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Run it off, then save after, then on.</p>
+    <div class="scroll-x"><table class="t runs" id="sj-runs"><thead><tr><th>Motif</th><th class="n hide-sm">Processed</th><th class="n">Repeats</th><th class="n hide-sm">Extra rooms</th><th class="n hide-sm">Extra emails</th><th class="n">Checked first</th><th class="n">For a person</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, 54 actions are repeated, across 38 applicants, and 19 of the repeats are rooms. Some come from the restarts and some from calls that never answered. Saving each result after the step takes care of most of the restarts, and 30 repeats are left. Nearly all of those are calls that went through without answering: there was no result to save, so the agent tried again. With the step journal, nothing runs twice. Code checks 38 unknown steps first, and 24 of them had already gone through. The mail house can't be asked, so 8 applicants wait for a person, who finds that 6 packs were ordered and 2 weren't. The report says 292 processed and 8 open. It's less green, and it's true.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Give every outside action a key.</b> Build it from the work, not from the attempt: applicant A-1188, step 3. The same step gets the same key on every try, whichever copy runs it. See <a href="../once-only-key/">Once-Only Key</a>.</li>
+    <li><b>Save the intent, then act.</b> One row: key, step, inputs, time, "started". It must be safely stored before the call goes out. If the process dies a moment later, you know what might have happened.</li>
+    <li><b>Send the key with the call.</b> Some systems recognize a repeated key and hand back the first result instead of acting again. Others let you search by a reference. Either one turns "I don't know" into an answer.</li>
+    <li><b>Save the result, and whoever must hear about it, together.</b> If finishing a step should tell another system, write the result and the message in one database transaction, and let a separate worker deliver the message. That's a transactional outbox. Without it, a crash can leave a step done that nobody downstream heard about.</li>
+    <li><b>Treat silence as unknown.</b> A timeout means no answer, not no action. It gets the same treatment as a crash: the row has an intent and no result. A clear refusal is a result, so save it. An error that doesn't say whether the action happened is unknown too.</li>
+    <li><b>Recover in code, before the agent wakes up.</b> A small routine goes through the open rows: ask by key, mark done, or run now. Only then does the agent carry on from a record that's true. Don't let the model work out what it probably did.</li>
+    <li><b>Say in advance what happens when nobody can answer.</b> For each such tool, pick one: safe to repeat, or wait for a person. Decide it when you add the tool, not at 2 AM.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when the agent acts outside its own database</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>A repeat would cost somebody something: a room, a payment, a second letter, a duplicate order.</li>
+      <li>One task takes several actions, and a crash in the middle would leave it half done.</li>
+      <li>Runs are long enough to meet a deploy, a scale-down or a dropped connection.</li>
+      <li>Other systems need to know what the agent did.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>Everything happens in one database. Use a transaction.</li>
+      <li>The action is naturally repeatable: setting a status to "open" twice changes nothing.</li>
+      <li>The agent only reads or drafts. Starting again costs a little time and a few tokens.</li>
+      <li>Your workflow engine already journals steps. Then use its journal, and add the parts it leaves to you: the key, and the question to the other system.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Two extra writes per action</h3><p>One before, one after. Next to a model call they're nothing. In a loop that makes thousands of tiny calls, group them into a step that's safe to repeat as a whole.</p></div>
+    <div><h3>Not every system can be asked</h3><p>The mail house can't. Nor can many older systems, and some answer only the next day. For these, the journal can't prevent the question; it can only make sure a person gets it, with the facts.</p></div>
+    <div><h3>"Not found" can mean "not yet"</h3><p>Ask too soon and the system may not show an action it has accepted. The first request may even still be on its way. Ask the authoritative copy, wait a little and ask again, and when you do send it again, use the same key, so a late first request counts as the same one. If the system only lets you search and doesn't recognize keys, a small risk of a repeat remains.</p></div>
+    <div><h3>Keys expire</h3><p>Services that recognize repeated keys keep them for a limited time. If recovery comes days later, search by your own reference instead of trusting a retry.</p></div>
+    <div><h3>Inputs must be frozen</h3><p>If the agent rewrites the email before the second try, the same key now covers a different message. Save the exact inputs with the intent, and send those.</p></div>
+    <div><h3>Someone owns the open rows</h3><p>An AgentOps engineer, who runs agents in production (the title is still settling), watches the age of the oldest row with no result. The admissions manager works through the ones that need a person.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>The key makes a repeat harmless where the other system recognizes it. The journal tells you there may be something to repeat, and covers the systems that don't.</p></div>
+    <div><h3>Related: <a href="../undo-plan/">Undo Plan (M22)</a></h3><p>That journal holds the way back, written before each action. This one holds the way forward. In practice they're the same table with one more column.</p></div>
+    <div><h3>Related: <a href="../fenced-lease/">Fenced Lease (M24)</a></h3><p>The journal assumes one copy works on a task at a time. The fenced lease makes sure a copy that wakes up late can't carry on as if nothing happened.</p></div>
+    <div><h3>Related: <a href="../replayable-receipt/">Replayable Receipt (M9)</a></h3><p>A receipt explains a finished action to a person weeks later. A journal row tells code what to do in the next second.</p></div>
+    <div><h3>Variant: the engine keeps the journal</h3><p>Durable execution engines save each step's result and replay it after a crash. That's the "save after" run in the simulation, done well. The step that was in flight can still run twice, so the key and the question remain yours.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/legend/durable-execution/">the Legend</a></h3><p>Durable execution has its own page there, with the rules replay puts on your code. Distributed transactions and sagas cover the case where a half-finished task has to be taken back.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">A table will do. An engine helps when runs are long.</h2></div>
+  <div class="tools">
+    <div><h3>A journal table</h3><p>PostgreSQL, SQL Server, MySQL or DynamoDB. One row per step, with a unique constraint on the key, so two copies can't start the same step.</p></div>
+    <div><h3>Durable execution</h3><p>Temporal, AWS Step Functions, Azure Durable Functions, DBOS and Restate save steps and resume after a crash.</p></div>
+    <div><h3>Agent frameworks</h3><p>LangGraph checkpointers save an agent graph's state; its docs say to put side effects in tasks. The OpenAI Agents SDK documents integrations with several durable engines.</p></div>
+    <div><h3>Telling others</h3><p>An outbox table, published by a small worker or by Debezium's outbox event router. Delivery can repeat, so receivers check the key too.</p></div>
+    <div><h3>Systems that take a key</h3><p>Stripe's Idempotency-Key header is the familiar example. Where there's no such header, put your key in a reference field you can search.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The journal sits between the model and the world, so the model can change.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources</div><h2 id="src-h">Sources</h2><p>This motif comes from the Legend, the key to the Architecture Atlas, where it sits on the shelf Keep the record true. It brings together three ideas from that shelf: the step journal, act-and-record, and "unknown, not failed".</p></div>
+  <ol class="sources">
+    <li>PostgreSQL, <a href="https://www.postgresql.org/docs/current/wal-intro.html" target="_blank" rel="noopener">Write-Ahead Logging (WAL)</a>: changes are logged before they're written to the data files.</li>
+    <li>C. Richardson, <a href="https://microservices.io/patterns/data/transactional-outbox.html" target="_blank" rel="noopener">Transactional outbox</a>, microservices.io. The relay may publish a message more than once.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/en-us/azure/durable-task/common/programming-model-overview" target="_blank" rel="noopener">Durable Task programming model</a>: an activity is guaranteed to run at least once, so make it safe to repeat.</li>
+    <li>Temporal, <a href="https://docs.temporal.io/activity-definition" target="_blank" rel="noopener">Activity Definition</a>: activities may be executed more than once, and should be idempotent.</li>
+    <li>LangChain, <a href="https://docs.langchain.com/oss/python/langgraph/functional-api" target="_blank" rel="noopener">LangGraph functional API</a>: side effects belong in tasks. A task that started and didn't finish may run again, so use keys or check for an existing result.</li>
+    <li>Stripe, <a href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener">Idempotent requests</a>.</li>
+    <li>Debezium, <a href="https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html" target="_blank" rel="noopener">Outbox event router</a>.</li>
+    <li>OpenAI, <a href="https://openai.github.io/openai-agents-python/running_agents/" target="_blank" rel="noopener">Running agents</a>, Agents SDK docs: the durable execution integrations.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>If your agent restarted right now, what would it do twice?</h3><p>Send me one agent's list of outside actions. I'll help you mark which ones can be asked, which are safe to repeat and which need a person.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-step-journal.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

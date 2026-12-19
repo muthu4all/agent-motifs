@@ -10,7 +10,7 @@ Like network motifs in biology, these are small circuits that recur because they
 
 - **Site:** https://muthu4all.github.io/agent-motifs/
 
-## The twenty-two motifs
+## The twenty-four motifs
 
 | # | Motif | What it does |
 |---|---|---|
@@ -36,10 +36,12 @@ Like network motifs in biology, these are small circuits that recur because they
 | M20 | [Bounded Fan-Out](https://muthu4all.github.io/agent-motifs/bounded-fan-out/) | Before an orchestrator agent delegates, it declares the fan-out: how many sub-agents at once, how deep, one budget for the whole tree, and when enough answers are back. The answer names what's missing. |
 | M21 | [Version-Checked Write](https://muthu4all.github.io/agent-motifs/version-checked-write/) | Every save carries the version of the record it read. If someone changed the record while the agent was thinking, the save is refused, and the agent reads again and decides again. No lock is held while the model thinks. |
 | M22 | [Undo Plan](https://muthu4all.github.io/agent-motifs/undo-plan/) | Before a run starts, every action is classed undoable, compensable or irreversible by its widest side effect. Undoable ones run, compensable ones journal their undo first, irreversible ones wait for a person. |
+| M23 | [Step Journal](https://muthu4all.github.io/agent-motifs/step-journal/) | The agent's code writes down each outside action before it happens and the result after. A step with an intent and no result is unknown, not failed: after a crash or a silence, code asks the other system before acting again, and what can't be checked goes to a person. |
+| M24 | [Fenced Lease](https://muthu4all.github.io/agent-motifs/fenced-lease/) | A worker claims a task for a limited time and gets a number that goes up with every claim. Each action carries the number, and the system that acts refuses a lower one than it has seen. A worker that paused too long can't undo its successor's work. |
 
 M15–M20 form a fifth family, **Keep it flowing**: what happens when the old system-design words (backpressure, thundering herd, tail latency, head-of-line blocking, hot partition, fan-out) meet a client that never gets tired of retrying.
 
-M21–M22 form a sixth family, **Keep the record true**: what the agent leaves in the system of record stays right when other people write to it too, and when a whole run has to be taken back.
+M21–M24 form a sixth family, **Keep the record true**: what the agent leaves in the system of record stays right when other people write to it too, when a run crashes halfway, and when a whole run has to be taken back.
 
 **Companion page:** [System words for AI agents](https://muthu4all.github.io/agent-motifs/system-words/): twelve classic words, each in one sentence, re-explained for AI agents and linked to the motif that answers it, plus six words the AI era added.
 

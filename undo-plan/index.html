@@ -181,10 +181,11 @@
 <section class="sec" aria-labelledby="rel-h">
   <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
   <div class="related">
-    <div><h3>Related: <a href="../version-checked-write/">Version-Checked Write (M21)</a></h3><p>The other motif in this family. A compensation that writes over a record without checking it is the lost update again, this time on the way back. Each compensation should carry the version it expects.</p></div>
+    <div><h3>Related: <a href="../version-checked-write/">Version-Checked Write (M21)</a></h3><p>Also in this family. A compensation that writes over a record without checking it is the lost update again, this time on the way back. Each compensation should carry the version it expects.</p></div>
     <div><h3>Related: <a href="../plan-checkpoint/">Plan Checkpoint (M13)</a></h3><p>The checkpoint checks the plan before it runs; the undo plan says how every step in it comes back. Together they put the one-way steps at the end, after every check.</p></div>
     <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Rollbacks retry. A compensation that runs twice re-adds a person twice or sends two correction notices. Each one carries its own key.</p></div>
     <div><h3>Related: <a href="../replayable-receipt/">Replayable Receipt (M9)</a></h3><p>The receipt explains what happened and why. The journal says how to take it back. Write them from the same run, so the rollback report can point at each receipt.</p></div>
+    <div><h3>Related: <a href="../step-journal/">Step Journal (M23)</a></h3><p>This journal holds the way back. That one holds the way forward: which steps ran, and which are unknown after a crash. One table can do both.</p></div>
     <div><h3>Variant: hold first, commit later</h3><p>Where the system allows it, turn an irreversible action into a reversible hold: disable instead of delete, reserve instead of buy, schedule instead of send. The commit happens after the review.</p></div>
     <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Reversibility is one of the hard limits of an agent's envelope. I'd let an agent earn the right to run compensable actions on its own long before it earns irreversible ones, and count every class that turned out wrong against its track record.</p></div>
   </div>
