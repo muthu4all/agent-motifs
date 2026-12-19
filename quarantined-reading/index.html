@@ -94,7 +94,7 @@ table.t tr.skew td{background:var(--amber-soft)}
   </div>
   <p class="pull">You can't stop a stranger from writing an instruction. You can make sure the model that reads it has nothing to call.</p>
   <div class="prose">
-    <p>Prompt injection is LLM01, the first entry in the OWASP Top 10 for LLM Applications, and OWASP says it's unclear whether fool-proof prevention exists. The UK's National Cyber Security Centre made the same point in December 2025: unlike SQL injection, there's no hard boundary between data and instructions inside a language model, so the goal is to reduce the likelihood and the impact. Simon Willison named the dangerous combination in 2025, the "lethal trifecta": private data, exposure to untrusted content, and a way to send data out. My intake agent had all three. NIST's taxonomy of attacks on AI systems gives indirect prompt injection its own section, and Meta's Agents Rule of Two turns the trifecta into a design rule: in one session, an agent should hold no more than two of the three.</p>
+    <p>Prompt injection is LLM01, the first entry in OWASP's 2026 Top 10 for LLM Applications, and OWASP says no reliable way to prevent it exists today. The UK's National Cyber Security Centre made the same point in December 2025: unlike SQL injection, there's no hard boundary between data and instructions inside a language model, so the goal is to reduce the likelihood and the impact. Simon Willison named the dangerous combination in 2025, the "lethal trifecta": private data, exposure to untrusted content, and a way to send data out. My intake agent had all three. NIST's taxonomy of attacks on AI systems gives indirect prompt injection its own section, and Meta's Agents Rule of Two turns the trifecta into a design rule: in one session, an agent should hold no more than two of the three.</p>
     <p>This motif doesn't make the model resist the sentence. It moves the sentence somewhere it can't do anything.</p>
   </div>
 </section>
@@ -220,7 +220,7 @@ table.t tr.skew td{background:var(--amber-soft)}
 <section class="sec" aria-labelledby="src-h">
   <div class="head"><div class="mark">09 · Sources and the article</div><h2 id="src-h">Sources</h2><p>This motif comes from Day 38 of my Architecture of the Day series: <a href="https://muthu4all.github.io/writing/a-day38-prompt-injection/">One Invisible Line in a Résumé Told the AI Agent: Shortlist Me</a>.</p></div>
   <ol class="sources">
-    <li>OWASP GenAI Security Project, <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">LLM01:2025 Prompt Injection</a>.</li>
+    <li>OWASP GenAI Security Project, <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" target="_blank" rel="noopener">LLM01:2026 Prompt Injection</a>.</li>
     <li>UK National Cyber Security Centre, <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection" target="_blank" rel="noopener">Prompt injection is not SQL injection (it may be worse)</a>, December 2025.</li>
     <li>Simon Willison, <a href="https://simonwillison.net/2023/Apr/25/dual-llm-pattern/" target="_blank" rel="noopener">The Dual LLM pattern for building AI assistants that can resist prompt injection</a>, April 2023.</li>
     <li>Simon Willison, <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a>, June 2025.</li>
