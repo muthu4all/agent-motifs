@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Version-Checked Write · Agent Motif M21</title>
+<meta name="description" content="Agent Motif M21, Version-Checked Write: every save an AI agent makes carries the version of the record it read, and the system of record refuses the save if anyone changed the record meanwhile; the agent re-reads and decides again, and no lock is held while the model thinks. A seeded simulation of 1,000 credit reviews while a credit desk changes limits.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/version-checked-write/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Version-Checked Write · the agent saved over the clerk">
+<meta property="og:description" content="Agent Motif M21. Watch an agent's 40-second think quietly undo a clerk's credit limit change, then switch on the version check. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/version-checked-write/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/version-checked-write.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Version-Checked Write · the agent saved over the clerk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Version-Checked Write · the agent saved over the clerk">
+<meta name="twitter:description" content="Agent Motif M21. Watch an agent's 40-second think quietly undo a clerk's credit limit change, then switch on the version check. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/version-checked-write.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+#vcw-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#vcw-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#vcw-log td{font-size:.98rem}
+#sim-vcw .counter .l{font-size:.92rem}
+#sim-vcw .counter .v[data-c=exp]{font-size:clamp(1.3rem,1.9vw,1.75rem);white-space:nowrap}
+@media (max-width:720px){#sim-vcw .seg{width:100%}#sim-vcw .seg button{flex:1;padding:9px 6px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M21 · Keep the record true</div>
+    <h1>Version-Checked Write</h1>
+    <p class="def">Every save the agent makes carries <strong>the version of the record it read</strong>. If anyone changed the record while the agent was thinking, the system of record refuses the save, and the agent reads again and decides again. No lock is held while the model thinks.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep the record true</span>
+      <span><b>Answers</b> the lost update</span>
+      <span><b>From</b> The Legend, Keep the record true</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Version-Checked Write glyph"><defs><marker id="g21-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g21-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g21-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g21-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="26" cy="28" r="16" class="n-ai"/>
+<rect x="8" y="60" width="34" height="22" rx="5" class="n-sys"/>
+<line x1="44" y1="71" x2="112" y2="62" class="e flow" marker-end="url(#g21-i)"/>
+<line x1="44" y1="30" x2="94" y2="36" class="e-ai"/>
+<rect x="98" y="16" width="12" height="62" rx="4" class="n-guard blink"/>
+<path d="M97 46 C 80 58, 60 56, 44 40" class="e-g e-dash flow" marker-end="url(#g21-g)"/>
+<rect x="116" y="22" width="48" height="52" rx="7" class="n-sys"/>
+<text x="140" y="54" text-anchor="middle" class="tm" font-size="17" font-weight="700">v8</text></svg><span>M21 glyph: the agent's save meets a version check in front of the record, and goes back to read again</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">10:14:05. The clerk raised the limit. Fifteen seconds later the agent put it back.</h2></div>
+  <div class="prose">
+    <p>An industrial parts distributor sells on credit to contractors and plants on three continents. Its credit desk sits in Toronto. Since the spring, an AI agent reviews the busy accounts every day: it reads the account, looks at recent orders and payments, thinks for about 40 seconds, then saves the account back with a fresh risk band and a note.</p>
+    <p>On Tuesday morning a roofing contractor in Calgary calls the desk. A big job has come in, a deposit is wired, and could the limit go from $80,000 to $120,000? The clerk checks the deposit, gets her manager's yes and saves the new limit at 10:14:05. The agent had read the same account at 10:13:40. At 10:14:20 it saves its review: a sensible risk band, a tidy note, and the limit it read, $80,000. The credit system's update call takes the whole record, so it took the old limit too.</p>
+    <p>Nothing failed. The agent's run report showed every save as a success. The account history kept both saves, fifteen seconds apart, and no report compares one save with the next. On Wednesday the contractor's $96,000 order for steel decking stopped at the credit check, with a crew waiting on site. "Your colleague told me it was done." (The company, the people and every number on this page are illustrative. The failure is as old as databases.)</p>
+  </div>
+  <p class="pull">The agent didn't get the decision wrong. It made it about a record that no longer existed.</p>
+  <div class="prose">
+    <p>Database people call this a lost update: two writers read the same value, both write, and the second write silently erases the first. It was described long before agents. In 1981 H. T. Kung and John Robinson proposed optimistic concurrency control: don't lock, just check at the end that nothing you read has changed. The HTTP standard has had the web version for decades: send the record's ETag back in an If-Match header, and if the record has changed the server answers 412 Precondition Failed.</p>
+    <p>Agents make the old problem much more likely. A person filling a form takes a few seconds between read and save. An agent's read-think-write takes tens of seconds, sometimes minutes, and it runs on exactly the records that are busy, because busy records are the ones that need its attention.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">The save says which version it was decided on. The record checks.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 400" role="img" aria-labelledby="vw-t"><title id="vw-t">Version-Checked Write circuit: the AI agent reads an account record from the credit system, including its version, v7. It thinks for about 40 seconds with no lock held. Its save carries the version it read: save only if the record is still at v7. Meanwhile a credit clerk in Toronto saves a change, so the record is now at v8. The versions don't match, so the save is refused; the agent reads again, decides again and saves with v8. After three refusals a person takes the review. When the versions match, the save goes through.</title><defs><marker id="vw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="vw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="vw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="vw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="80" cy="150" r="64" class="n-ai"/><text x="80" y="140" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="80" y="167" text-anchor="middle" class="t2" font-size="15">reviews an</text><text x="80" y="186" text-anchor="middle" class="t2" font-size="15">account</text><line x1="146" y1="150" x2="176" y2="150" class="e-ai" marker-end="url(#vw-a)"/><rect x="180" y="110" width="170" height="80" rx="12" class="n-sys"/><text x="265.0" y="138" text-anchor="middle" class="t" font-size="19" font-weight="650">1 · Read</text><text x="265.0" y="159" text-anchor="middle" class="t2" font-size="15">limit, band</text><text x="265.0" y="180" text-anchor="middle" class="t2" font-size="15">and version v7</text><line x1="352" y1="150" x2="396" y2="150" class="e" marker-end="url(#vw-i)"/><rect x="400" y="110" width="170" height="80" rx="12" class="n-ai"/><text x="485.0" y="138" text-anchor="middle" class="ta" font-size="19" font-weight="650">2 · Think</text><text x="485.0" y="159" text-anchor="middle" class="t2" font-size="15">about 40 s,</text><text x="485.0" y="180" text-anchor="middle" class="t2" font-size="15">no lock held</text><line x1="572" y1="150" x2="616" y2="150" class="e" marker-end="url(#vw-i)"/><rect x="620" y="110" width="180" height="80" rx="12" class="n-guard"/><text x="710.0" y="138" text-anchor="middle" class="tt" font-size="19" font-weight="650">3 · Save if v7</text><text x="710.0" y="159" text-anchor="middle" class="t2" font-size="15">the save carries</text><text x="710.0" y="180" text-anchor="middle" class="t2" font-size="15">the version it read</text><line x1="802" y1="150" x2="866" y2="150" class="e-g" marker-end="url(#vw-g)"/><text x="834" y="136" text-anchor="middle" class="tt" font-size="15" font-weight="600">match</text><rect x="870" y="90" width="210" height="120" rx="12" class="n-sys"/><text x="975.0" y="138" text-anchor="middle" class="t" font-size="19" font-weight="650">Account record</text><text x="975.0" y="159" text-anchor="middle" class="t2" font-size="15">credit system,</text><text x="975.0" y="180" text-anchor="middle" class="t2" font-size="15">now at v8</text><rect x="870" y="300" width="210" height="80" rx="12" class="n-sys"/><text x="975.0" y="337" text-anchor="middle" class="t" font-size="19" font-weight="650">Credit clerk</text><text x="975.0" y="358" text-anchor="middle" class="t2" font-size="15">Toronto, saved v8</text><line x1="975" y1="298" x2="975" y2="214" class="e" marker-end="url(#vw-i)"/><text x="985" y="262" text-anchor="start" class="t2" font-size="15" font-weight="600">mid-think</text><path d="M975,88 C 975,36 265,36 265,106" class="e" marker-end="url(#vw-i)"/><text x="620" y="30" text-anchor="middle" class="t2" font-size="15" font-weight="600">the agent reads the record and its version</text><path d="M710,192 C 710,292 265,292 265,196" class="e-g e-dash" marker-end="url(#vw-g)"/><text x="487" y="300" text-anchor="middle" class="tr" font-size="16" font-weight="600">v8 is not v7: the save is refused.</text><text x="487" y="324" text-anchor="middle" class="tt" font-size="16" font-weight="600">Read again, decide again, save with v8.</text><text x="487" y="348" text-anchor="middle" class="tt" font-size="15" font-weight="600">Three refusals: a person takes the review.</text></svg><svg class="tall" viewBox="0 0 412 900" role="img" aria-labelledby="vt-t"><title id="vt-t">Version-Checked Write circuit, top to bottom: the AI agent reads the account and its version, thinks with no lock held, and saves only if the record is still at the version it read. A credit clerk saved a change mid-think, so the record is at v8 and the save is refused; the agent reads again and decides again, and after three refusals a person takes the review.</title><defs><marker id="vt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="vt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="vt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="vt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="206" cy="72" r="62" class="n-ai"/><text x="206" y="62" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agent</text><text x="206" y="91" text-anchor="middle" class="t2" font-size="17">reviews an</text><text x="206" y="112" text-anchor="middle" class="t2" font-size="17">account</text><line x1="206" y1="136" x2="206" y2="160" class="e-ai" marker-end="url(#vt-a)"/><rect x="70" y="164" width="272" height="80" rx="12" class="n-sys"/><text x="206.0" y="201" text-anchor="middle" class="t" font-size="22" font-weight="650">1 · Read</text><text x="206.0" y="224" text-anchor="middle" class="t2" font-size="17">limit, band, version v7</text><line x1="206" y1="246" x2="206" y2="270" class="e" marker-end="url(#vt-i)"/><rect x="70" y="274" width="272" height="80" rx="12" class="n-ai"/><text x="206.0" y="311" text-anchor="middle" class="ta" font-size="22" font-weight="650">2 · Think</text><text x="206.0" y="334" text-anchor="middle" class="t2" font-size="17">about 40 s, no lock held</text><line x1="206" y1="356" x2="206" y2="380" class="e" marker-end="url(#vt-i)"/><rect x="70" y="384" width="272" height="80" rx="12" class="n-guard"/><text x="206.0" y="422" text-anchor="middle" class="tt" font-size="22" font-weight="650">3 · Save if v7</text><text x="206.0" y="444" text-anchor="middle" class="t2" font-size="16">carries the version it read</text><line x1="206" y1="466" x2="206" y2="520" class="e-g" marker-end="url(#vt-g)"/><text x="216" y="498" text-anchor="start" class="tt" font-size="17" font-weight="600">match: saved</text><rect x="70" y="524" width="272" height="90" rx="12" class="n-sys"/><text x="206.0" y="566" text-anchor="middle" class="t" font-size="22" font-weight="650">Account record</text><text x="206.0" y="589" text-anchor="middle" class="t2" font-size="17">credit system, now at v8</text><rect x="70" y="676" width="272" height="80" rx="12" class="n-sys"/><text x="206.0" y="714" text-anchor="middle" class="t" font-size="22" font-weight="650">Credit clerk</text><text x="206.0" y="736" text-anchor="middle" class="t2" font-size="16">Toronto, saved v8 mid-think</text><line x1="206" y1="674" x2="206" y2="618" class="e" marker-end="url(#vt-i)"/><path d="M70,424 C 14,424 14,204 66,204" class="e-g e-dash" marker-end="url(#vt-g)"/><text transform="translate(26,314) rotate(-90)" text-anchor="middle" class="tt" font-size="17" font-weight="600">refused: read again</text><path d="M342,569 C 400,569 400,204 346,204" class="e" marker-end="url(#vt-i)"/><text transform="translate(392,386) rotate(90)" text-anchor="middle" class="t2" font-size="17" font-weight="600">reads record and version</text><text x="206" y="800" text-anchor="middle" class="tt" font-size="18" font-weight="600">Teal dashed: v8 is not v7, so the</text><text x="206" y="824" text-anchor="middle" class="tt" font-size="18" font-weight="600">save is refused. The agent reads</text><text x="206" y="848" text-anchor="middle" class="tt" font-size="18" font-weight="600">again and decides again.</text><text x="206" y="878" text-anchor="middle" class="tt" font-size="18" font-weight="600">Three refusals: a person takes it.</text></svg>
+    <figcaption><b>Fig. 2</b>The agent reads the account and its version (here v7) and thinks, without holding any lock. Its save carries that version: save this only if the record is still at v7. A credit clerk in Toronto saved a change while the agent was thinking, so the record is at v8 and the credit system refuses the save. The agent reads the record again, decides again with the clerk's change in front of it, and saves with v8. After three refusals in a row, a person takes the review. The check runs in the system of record, not in the model.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run 1,000 credit reviews while the desk keeps working</h2><p>A working day, 8 AM to 6 PM Toronto time. The agent reviews 1,000 busy accounts. About one in four of them also gets a call to the credit desk that day, and the clerk raises the limit (most of the time) or cuts it after a bounced payment; now and then she corrects the figure a minute later. Run it with the motif off, with a lock held while the agent thinks, and with the version check. Then make the agent think longer. Seeded, so the same clerks save at the same moments in every run. Every number is illustrative.</p></div>
+  <div class="sim" id="sim-vcw">
+    <div class="bar">
+      <div class="ctl"><span>How the agent saves</span><div class="seg" data-ctl="mode" role="group" aria-label="How the agent saves"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" class="off" data-v="lock" aria-pressed="false">Lock while thinking</button><button type="button" data-v="on" aria-pressed="false">Version check</button></div></div>
+      <label class="ctl"><span>The agent thinks for about: <output data-out="think">40 s</output></span><input type="range" data-ctl="think" min="5" max="120" step="5" value="40"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="On the left, the latest clash drawn on three lanes: the AI agent's read, think and save as an amber bar, the credit clerk's save as a gray mark, and the record's versions as a strip of boxes. A line under it says what happened: the clerk's change lost, the clerk waiting on a lock, or the save refused and redone. On the right, a grid of 1,000 squares, one per review, filling in as the day runs: gray for no clash, red for a clerk's change lost, black (white in the dark theme) for a clerk who waited on a lock, green for a review handed to a person, teal for a save refused and redone. A strip at the bottom marks each clash through the day. The counters and the clash log below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="n">0</div><div class="l">Reviews saved</div></div>
+      <div class="counter"><div class="v" data-c="clash">0</div><div class="l">A clerk saved mid-think</div></div>
+      <div class="counter bad"><div class="v" data-c="lost">0</div><div class="l">Clerk changes lost</div></div>
+      <div class="counter bad"><div class="v" data-c="exp">$0</div><div class="l">Dollar exposure</div></div>
+      <div class="counter guard"><div class="v" data-c="retry">0</div><div class="l">Saves refused and redone</div></div>
+      <div class="counter"><div class="v" data-c="wait">0</div><div class="l">Clerk saves that waited</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, the accounts and every amount are made up. Dollar exposure adds up the size of every clerk change the record no longer shows: raises a person approved that vanished, and cuts a person made that were undone. Each review's think time varies by a quarter either way, and 3% of model calls run four to eight times longer. A re-think after a refusal takes about as long as the first.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The clash log, latest first</h3>
+      <p class="sub">Only the reviews where a clerk saved while the agent was thinking. Red rows lost the clerk's change; teal rows were refused and redone, or made the clerk wait.</p>
+      <div class="scroll-x"><table class="t" id="vcw-log"><thead><tr><th>Read at</th><th>Account</th><th class="n hide-sm">Clerk's change</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>What the day says</h3>
+      <p class="sub">The same clashes happen in every mode. What changes is who pays for them.</p>
+      <div id="vcw-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Try the three ways to save at 40 seconds. Then slow the agent down to 120 seconds and run them again.</p>
+    <div class="scroll-x"><table class="t runs" id="vcw-runs"><thead><tr><th>Save</th><th class="n hide-sm">Think</th><th class="n">Clashes</th><th class="n">Lost</th><th class="n">Exposure</th><th class="n">Redone</th><th class="n hide-sm">Clerk waits</th><th class="n hide-sm">Longest wait</th></tr></thead><tbody><tr class="empty"><td colspan="8">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, a clerk saves while the agent is thinking in 44 of the 1,000 reviews, and 45 clerk changes are lost (one review lost two). That's 34 raises undone, $927,500 of credit a person approved, and 11 cuts undone, $695,000 of credit a person had withdrawn and the record put back: $1,622,500 of exposure, and $695,000 of it is credit risk. Every save reported success. Hold a lock while the agent thinks and nothing is lost, but 45 clerk saves wait, 35 seconds on average and 3 min 34 s at worst, behind a slow model call, with the customer on the phone. With the version check, nothing is lost and nobody waits: 44 saves are refused and redone, about 30 minutes of extra model time over the whole day. At 120 seconds of thinking, 132 changes are lost with the motif off; the version check redoes 137 saves and still loses none.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Return the version with every read.</b> The tool that reads a record gives the agent the fields and the record's version: a version number, a row version, an ETag or a last-changed stamp with enough precision. The agent keeps it with the decision.</li>
+    <li><b>Make every save conditional.</b> "Update account 40418, if it's still at v7." In SQL that's an <code>UPDATE … SET …, version = version + 1 WHERE id = … AND version = 7</code> that checks exactly one row changed; over HTTP, an If-Match header; in a document store, a condition expression. The check runs in the system of record, in the same step as the write.</li>
+    <li><b>Refuse, don't merge.</b> A mismatch fails the save with a clear error: "the record changed since you read it; it's now at v8." No silent last-write-wins, no clever merge the agent never saw.</li>
+    <li><b>Read again and decide again.</b> On a refusal, the agent re-reads the record and runs its reasoning again with the new values in front of it. Catching the error, fetching the new version and resending the same payload is the most tempting bug in this whole motif. It's the lost update again, with extra steps.</li>
+    <li><b>Cap the retries, then hand it over.</b> Three refusals in a row means the record is hot. Stop and give the review to a person, with both versions side by side.</li>
+    <li><b>Never hold a lock across a model call.</b> A lock that lasts as long as the model thinks makes every person and job behind it wait as long as the slowest model call of the day. If you need a hold, make it short, timed and on the business object, like a reservation, not on the row.</li>
+    <li><b>Count the refusals.</b> The refusal rate per record type shows where the agent and people collide. A rising rate is a design question: maybe the agent should take a narrower write, or run before the desk opens.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it whenever an agent writes back what it read</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>The agent reads a record, decides, and writes the record or part of it back: limits, prices, orders, cases, tickets, contracts, schedules.</li>
+      <li>People, jobs or other agents can change the same records during the day.</li>
+      <li>The system's update call takes the whole record, so a save carries every field the agent read, changed or not.</li>
+      <li>The agent's decision depends on values someone else can change, even if it only writes one field.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The agent only appends: a new note, a new event, a new row nobody else edits. There's nothing to overwrite.</li>
+      <li>The write is an atomic increment or decrement the system does itself, like "add 10 to stock", and the amount doesn't depend on what you read. The system already applies it to the latest value.</li>
+      <li>The record belongs to the agent alone, and nothing else ever writes it.</li>
+      <li>Your worry is the agent doing the same thing twice. That's <a href="../once-only-key/">Once-Only Key</a>, below.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Every refusal is another think</h3><p>In the simulation, 44 refusals cost about half an hour of extra model time across the day. Cheap next to $1.6 million of exposure, but not free, and it grows with think time and with how busy the records are.</p></div>
+    <div><h3>Hot records can refuse forever</h3><p>A record that changes every few seconds will refuse a 40-second decision every time. Cap the retries and hand over, shorten the think by reading less, or move the agent's run to when the record is quiet.</p></div>
+    <div><h3>Old systems may have no version</h3><p>Plenty of legacy systems have no version column and no ETag. A last-changed time works if it's precise enough; a hash of the fields the agent read works too. A last-changed time to the minute does not. Sometimes the honest answer is a small wrapper service in front of the old system.</p></div>
+    <div><h3>Narrower writes help, but don't fix it</h3><p>Saving only the fields the agent changed stops it overwriting the limit. But if its risk band was decided from the old limit, the band is still wrong. Check the version of everything the decision used, not just of what it writes.</p></div>
+    <div><h3>People's screens need it too</h3><p>"Everyone else" includes the agent, from the clerk's side. If the clerk's screen saves a whole record she opened ten minutes ago, she can undo the agent's review the same way. Put the check on every writer, not only on the new one.</p></div>
+    <div><h3>Someone owns the refusal rate</h3><p>The credit system's owner decides which fields an agent's save may carry. An AgentOps engineer, someone who runs agents in production (the title is still settling), watches the refusals and the hand-overs, and notices when one kind of record starts refusing every day.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Idempotency protects you from yourself; version checks protect you from everyone else. The key stops the agent's own retry from doing the same thing twice. The version stops the agent from writing over what someone else did while it was thinking. A careful write carries both.</p></div>
+    <div><h3>Related: <a href="../read-back/">Read-Back (M4)</a></h3><p>Read-Back wouldn't have caught the Calgary limit. The agent meant to save $80,000, and $80,000 is what the record held. Read-Back checks that the write landed as intended; the version check asks whether the intent was formed on the current record.</p></div>
+    <div><h3>Related: <a href="../stale-data-guard/">Stale-Data Guard (M11)</a></h3><p>A 40-second-old read passes any sensible maximum age. It can still be stale for a write. Age limits decide whether a fact is good enough to answer with; a version decides whether it's good enough to write over.</p></div>
+    <div><h3>Related: <a href="../undo-plan/">Undo Plan (M22)</a></h3><p>The other motif in this family. The version check keeps a single save honest; the Undo Plan decides, before a long run starts, how every action in it can be taken back.</p></div>
+    <div><h3>Variant: compare the fields, not the row</h3><p>When the system has no version, the save can carry the values the decision used: "set band to B, if limit is still $80,000 and status is still open." It's compare-and-swap on business fields, and it refuses only the clashes that matter.</p></div>
+    <div><h3>Variant: a timed hold</h3><p>When many writers want one scarce thing, like the last seat or the last unit, a short reservation with an expiry sits in front of the check. The hold is on the item and lasts seconds, never the length of a model call.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Every serious store already has the check. Use it.</h2></div>
+  <div class="tools">
+    <div><h3>Relational databases</h3><p>A version or row-version column and a conditional <code>UPDATE</code> in PostgreSQL, SQL Server, Oracle or MySQL. ORMs do it for you: JPA and Hibernate with <code>@Version</code>, Entity Framework with concurrency tokens.</p></div>
+    <div><h3>Over HTTP</h3><p>ETag on every read, If-Match on every write, 412 Precondition Failed on a mismatch (RFC 9110). If you own the API, you can refuse writes that come without an If-Match at all.</p></div>
+    <div><h3>Cloud document stores</h3><p>Amazon DynamoDB's version attribute with conditional writes, and Azure Cosmos DB's <code>_etag</code> with If-Match. Both document optimistic locking as the way to prevent lost updates.</p></div>
+    <div><h3>The tool layer</h3><p>A read tool that returns the version and a write tool that requires it, callable from the OpenAI Agents SDK, Claude tool use, Gemini function calling or a LangGraph node. Make the version a required argument, so the model can't leave it out.</p></div>
+    <div><h3>Durable retries</h3><p>Temporal, AWS Step Functions or LangGraph checkpoints keep the refuse, re-read and re-decide loop alive across restarts, and route the third refusal to a person's queue.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The check lives in the system of record; it doesn't care who's writing.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources</div><h2 id="src-h">Sources</h2><p>This motif comes from the Legend, the key to the Architecture Atlas, where it sits on the shelf Keep the record true under the symptom "the agent overwrote my change". The pattern itself is decades old; these are the places it's written down.</p></div>
+  <ol class="sources">
+    <li>H. T. Kung and J. T. Robinson, <a href="https://doi.org/10.1145/319566.319567" target="_blank" rel="noopener">On Optimistic Methods for Concurrency Control</a>, ACM Transactions on Database Systems 6(2), 1981.</li>
+    <li>H. Berenson, P. Bernstein, J. Gray, J. Melton, E. O'Neil and P. O'Neil, <a href="https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/" target="_blank" rel="noopener">A Critique of ANSI SQL Isolation Levels</a>, Microsoft Research MSR-TR-95-51, 1995. Names the lost update as phenomenon P4.</li>
+    <li>IETF, <a href="https://www.rfc-editor.org/rfc/rfc9110#name-if-match" target="_blank" rel="noopener">RFC 9110: HTTP Semantics</a>, sections 13.1.1 (If-Match) and 15.5.13 (412 Precondition Failed).</li>
+    <li>AWS, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BestPractices_ImplementingVersionControl.html" target="_blank" rel="noopener">Best practices for handling concurrent updates in DynamoDB</a>.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/cosmos-db/database-transactions-optimistic-concurrency" target="_blank" rel="noopener">Database transactions and optimistic concurrency control in Azure Cosmos DB</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Which of your agent's saves carries a version?</h3><p>Send me one agent and the systems it writes to. I'll help you find the saves that can quietly undo someone else's work.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-version-checked-write.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -74,19 +74,20 @@
 </section>
 
 <section class="sec" aria-labelledby="fam-h">
-  <div class="head"><div class="mark">Five families</div><h2 id="fam-h">What each motif protects</h2></div>
+  <div class="head"><div class="mark">Six families</div><h2 id="fam-h">What each motif protects</h2></div>
   <div class="families">
     <div class="family"><div class="k">Family 1</div><h3>Keep it correct</h3><p>The agent's output matches the world: the right number, one action per intent, fresh facts, one shared meaning, a result confirmed after the fact.</p><div class="ms">M1 · M2 · M4 · M11 · M12</div></div>
     <div class="family"><div class="k">Family 2</div><h3>Keep it contained</h3><p>When something goes wrong, the damage has a ceiling. Spend, loops, untrusted text, new versions and plans stay inside a boundary the agent can't move.</p><div class="ms">M3 · M5 · M8 · M13</div></div>
     <div class="family"><div class="k">Family 3</div><h3>Keep people in charge</h3><p>People stay answerable for what matters without spending their day clicking approve on things they no longer read, and every action can be explained later.</p><div class="ms">M6 · M9 · M10</div></div>
     <div class="family"><div class="k">Family 4</div><h3>Keep it running</h3><p>The agent stays affordable and available when models, prices and providers change, and it degrades in steps you chose in advance.</p><div class="ms">M7 · M14</div></div>
-    <div class="family"><div class="k">Family 5 · new</div><h3>Keep it flowing</h3><p>The agent and the systems it writes to stay responsive when traffic spikes, fans out or bunches up: the old system-design words, met by a client that never gets tired.</p><div class="ms">M15 · M16 · M17 · M18 · M19 · M20</div></div>
+    <div class="family"><div class="k">Family 5</div><h3>Keep it flowing</h3><p>The agent and the systems it writes to stay responsive when traffic spikes, fans out or bunches up: the old system-design words, met by a client that never gets tired.</p><div class="ms">M15 · M16 · M17 · M18 · M19 · M20</div></div>
+    <div class="family"><div class="k">Family 6 · new</div><h3>Keep the record true</h3><p>What the agent leaves in the system of record stays right when other people write to it too, and when a whole run has to be taken back: no save over someone else's change, and a way back written before the first step.</p><div class="ms">M21 · M22</div></div>
     <a class="family words-tile" href="system-words/"><div class="k">Companion page</div><h3>System words for AI agents</h3><p>Twelve classic words, from idempotency to consistent hashing, each in one sentence, re-explained for agents and linked to the motif that answers it. Plus six words the AI era added.</p><span class="go">Read the words &#8594;</span></a>
   </div>
 </section>
 
 <section class="sec" id="catalog" aria-labelledby="cat-h">
-  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Twenty motifs</h2><p>Each one with a simulation you can switch on and off. More are on the way.</p></div>
+  <div class="head"><div class="mark">The catalog</div><h2 id="cat-h">Twenty-two motifs</h2><p>Each one with a simulation you can switch on and off. More are on the way.</p></div>
   <div class="catalog">
     <a class="card" href="count-in-code/">
       <div class="top"><span class="num">M1</span><span class="fam">Keep it correct</span></div>
@@ -370,6 +371,35 @@
 <text x="152" y="52" text-anchor="middle" class="tt" font-size="11" font-weight="700">k/n</text></svg></div>
       <h3>Bounded Fan-Out</h3>
       <p>Before an orchestrator agent delegates, it declares the fan-out: how many sub-agents at once, how deep, one budget for the whole tree, and when enough answers are back. The answer names what's missing.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="version-checked-write/">
+      <div class="top"><span class="num">M21</span><span class="fam">Keep the record true</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Version-Checked Write glyph"><defs><marker id="g21-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g21-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g21-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g21-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="26" cy="28" r="16" class="n-ai"/>
+<rect x="8" y="60" width="34" height="22" rx="5" class="n-sys"/>
+<line x1="44" y1="71" x2="112" y2="62" class="e flow" marker-end="url(#g21-i)"/>
+<line x1="44" y1="30" x2="94" y2="36" class="e-ai"/>
+<rect x="98" y="16" width="12" height="62" rx="4" class="n-guard blink"/>
+<path d="M97 46 C 80 58, 60 56, 44 40" class="e-g e-dash flow" marker-end="url(#g21-g)"/>
+<rect x="116" y="22" width="48" height="52" rx="7" class="n-sys"/>
+<text x="140" y="54" text-anchor="middle" class="tm" font-size="17" font-weight="700">v8</text></svg></div>
+      <h3>Version-Checked Write</h3>
+      <p>Every save the agent makes carries the version of the record it read. If someone changed the record while the agent was thinking, the save is refused, and the agent reads again and decides again. No lock is held while the model thinks.</p>
+      <span class="status live">Live simulation &#8594;</span>
+    </a>
+    <a class="card" href="undo-plan/">
+      <div class="top"><span class="num">M22</span><span class="fam">Keep the record true</span></div>
+      <div class="glyph"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Undo Plan glyph"><defs><marker id="g22-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g22-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g22-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g22-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="40" width="26" height="22" rx="5" class="n-sys"/>
+<rect x="40" y="40" width="26" height="22" rx="5" class="n-sys"/>
+<rect x="74" y="40" width="26" height="22" rx="5" class="n-sys"/>
+<line x1="32" y1="51" x2="40" y2="51" class="e"/><line x1="66" y1="51" x2="74" y2="51" class="e"/>
+<line x1="100" y1="51" x2="110" y2="51" class="e"/>
+<rect x="112" y="30" width="8" height="42" rx="3" class="f-g blink"/>
+<rect x="128" y="40" width="36" height="22" rx="5" style="fill:var(--red-soft);stroke:var(--red);stroke-width:2"/>
+<path d="M87 64 C 80 92, 26 92, 19 66" class="e-g e-dash flow" marker-end="url(#g22-g)"/>
+<circle cx="19" cy="20" r="11" class="n-ai"/></svg></div>
+      <h3>Undo Plan</h3>
+      <p>Before a run starts, every action is classed undoable, compensable or irreversible, by its widest side effect. Undoable ones run, compensable ones journal their undo first, irreversible ones wait for a person. A bad run rolls back from the journal.</p>
       <span class="status live">Live simulation &#8594;</span>
     </a>
   </div>

@@ -10,7 +10,7 @@ Like network motifs in biology, these are small circuits that recur because they
 
 - **Site:** https://muthu4all.github.io/agent-motifs/
 
-## The twenty motifs
+## The twenty-two motifs
 
 | # | Motif | What it does |
 |---|---|---|
@@ -34,8 +34,12 @@ Like network motifs in biology, these are small circuits that recur because they
 | M18 | [Express Lane](https://muthu4all.github.io/agent-motifs/express-lane/) | Work for AI agents is sorted by size before it queues. Quick questions get a lane with reserved capacity; long jobs get a capped lane, cut into chunks, so they can't stand in front of everyone. |
 | M19 | [Fair Share](https://muthu4all.github.io/agent-motifs/fair-share/) | Every customer, team or agent fleet gets its own share of the shared limits, with a little burst. Idle capacity is lent to whoever has work, and one tenant's surge is throttled at its own quota, never everybody's. |
 | M20 | [Bounded Fan-Out](https://muthu4all.github.io/agent-motifs/bounded-fan-out/) | Before an orchestrator agent delegates, it declares the fan-out: how many sub-agents at once, how deep, one budget for the whole tree, and when enough answers are back. The answer names what's missing. |
+| M21 | [Version-Checked Write](https://muthu4all.github.io/agent-motifs/version-checked-write/) | Every save carries the version of the record it read. If someone changed the record while the agent was thinking, the save is refused, and the agent reads again and decides again. No lock is held while the model thinks. |
+| M22 | [Undo Plan](https://muthu4all.github.io/agent-motifs/undo-plan/) | Before a run starts, every action is classed undoable, compensable or irreversible by its widest side effect. Undoable ones run, compensable ones journal their undo first, irreversible ones wait for a person. |
 
 M15–M20 form a fifth family, **Keep it flowing**: what happens when the old system-design words (backpressure, thundering herd, tail latency, head-of-line blocking, hot partition, fan-out) meet a client that never gets tired of retrying.
+
+M21–M22 form a sixth family, **Keep the record true**: what the agent leaves in the system of record stays right when other people write to it too, and when a whole run has to be taken back.
 
 **Companion page:** [System words for AI agents](https://muthu4all.github.io/agent-motifs/system-words/): twelve classic words, each in one sentence, re-explained for AI agents and linked to the motif that answers it, plus six words the AI era added.
 

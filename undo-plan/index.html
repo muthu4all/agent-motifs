@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undo Plan · Agent Motif M22</title>
+<meta name="description" content="Agent Motif M22, Undo Plan: before an AI agent's run starts, every action is classed undoable, compensable or irreversible by its widest side effect; undoable actions run and are logged, compensable ones journal their compensation first, and irreversible ones wait for a person. A seeded simulation of a 500-action access cleanup found to be bad three hours in.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/undo-plan/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Undo Plan · decide the way back before the first step">
+<meta property="og:description" content="Agent Motif M22. Watch a 500-action cleanup wipe 17 laptops it shouldn't have, then switch on the undo plan and roll the same bad run back in two hours. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/undo-plan/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/undo-plan.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Undo Plan · decide the way back before the first step">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Undo Plan · decide the way back before the first step">
+<meta name="twitter:description" content="Agent Motif M22. Watch a 500-action cleanup wipe 17 laptops it shouldn't have, then switch on the undo plan and roll the same bad run back in two hours. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/undo-plan.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+.ctl.dim > span{opacity:.55}
+#up-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#up-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#up-plan td{font-size:.98rem}
+#sim-up .counter .l{font-size:.92rem}
+#sim-up .counter .v[data-c=rb]{font-size:clamp(1.2rem,1.7vw,1.6rem);white-space:nowrap}
+@media (max-width:720px){#sim-up .seg{width:100%}#sim-up .seg button{flex:1;padding:9px 6px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M22 · Keep the record true</div>
+    <h1>Undo Plan</h1>
+    <p class="def">Before a run starts, every action the agent may take is classed <strong>undoable, compensable or irreversible</strong>, by its widest side effect. Undoable actions run and are logged. Compensable actions write their compensation to a journal first, then run. Irreversible actions wait for a person. When a run turns out to be bad, code rolls it back from the journal.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep the record true</span>
+      <span><b>Answers</b> the run nobody can take back</span>
+      <span><b>From</b> The Legend, Keep the record true</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Undo Plan glyph"><defs><marker id="g22-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g22-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g22-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g22-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="6" y="40" width="26" height="22" rx="5" class="n-sys"/>
+<rect x="40" y="40" width="26" height="22" rx="5" class="n-sys"/>
+<rect x="74" y="40" width="26" height="22" rx="5" class="n-sys"/>
+<line x1="32" y1="51" x2="40" y2="51" class="e"/><line x1="66" y1="51" x2="74" y2="51" class="e"/>
+<line x1="100" y1="51" x2="110" y2="51" class="e"/>
+<rect x="112" y="30" width="8" height="42" rx="3" class="f-g blink"/>
+<rect x="128" y="40" width="36" height="22" rx="5" style="fill:var(--red-soft);stroke:var(--red);stroke-width:2"/>
+<path d="M87 64 C 80 92, 26 92, 19 66" class="e-g e-dash flow" marker-end="url(#g22-g)"/>
+<circle cx="19" cy="20" r="11" class="n-ai"/></svg><span>M22 glyph: a row of actions with a teal way back, and the one-way action held behind a gate</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">Saturday, 2 PM. "500 of 500 actions completed." Seventeen of the people still work here.</h2></div>
+  <div class="prose">
+    <p>A logistics company with depots in Durban, Lyon, Monterrey and Manila runs its quarterly access cleanup on a Saturday, when few people are signed in. This year an IT operations agent does it. It reads the HR export of contracts ending this quarter, 100 people, and works through a five-step checklist for each: disable the sign-in, hide the name from the address book, remove them from groups and team channels, hand their files to their manager, and wipe the laptop.</p>
+    <p>It starts at 11:00 and finishes at 13:30. The run report is green: 500 of 500 actions completed, no errors. At 14:00 the afternoon shift lead at the Durban depot calls the service desk. Four people on the depot's afternoon shift can't sign in: two drivers, a forklift driver and a customer service agent, whose laptop held a week of call notes that hadn't synced.</p>
+    <p>The export was wrong, and nothing in the run could see it. When a contract is renewed, the HR system adds a new row and keeps the old one, and the report filtered on the old row's end date. Seventeen of the 100 had renewed. By then every one of the 85 actions against them had run, the wipes included. (The company, the people and every number on this page are illustrative. Wrong input lists are an everyday failure.)</p>
+  </div>
+  <p class="pull">The time to decide how you'll take an action back is before you take it.</p>
+  <div class="prose">
+    <p>Database people solved half of this long ago. In 1987 Hector Garcia-Molina and Kenneth Salem described the saga: a long piece of work split into steps, each with a compensating step that semantically undoes it, run in reverse when something goes wrong. Workflow engines have done this for years. What they never had to do was compensate for a plan written ten seconds ago by a model, with steps nobody had written an undo for.</p>
+    <p>The other half is admitting that some actions have no undo at all. A wiped laptop doesn't come back. A sent message stays sent. Jeff Bezos called these one-way doors in his 2015 shareholder letter. An agent that can walk through one-way doors at machine speed needs a rule that it can't walk through them alone.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Class every action first. Write the way back before the way out.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 470" role="img" aria-labelledby="uw-t"><title id="uw-t">Undo Plan circuit: the AI agent plans a cleanup of 500 actions for 100 leavers. Before each action runs, a class check in code sorts it by its widest side effect. Undoable actions, such as disabling a sign-in or hiding a name from the address book, run and are logged, because one call undoes them. Compensable actions, such as removing someone from groups or handing their files to a manager, have their undo written to a journal first, then run. Irreversible actions, such as wiping a laptop, wait for a person, who sees a dry run and says yes. All of them act on the systems: directory, files and devices. When a run turns out to be bad, a rollback in code reads the journal and undoes, compensates in reverse order, and cancels whatever is still waiting.</title><defs><marker id="uw-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="uw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="uw-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="uw-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="70" cy="190" r="60" class="n-ai"/><text x="70" y="180" text-anchor="middle" class="ta" font-size="20" font-weight="700">AI agent</text><text x="70" y="207" text-anchor="middle" class="t2" font-size="15">plans the</text><text x="70" y="226" text-anchor="middle" class="t2" font-size="15">cleanup</text><line x1="132" y1="190" x2="156" y2="190" class="e-ai" marker-end="url(#uw-a)"/><rect x="160" y="140" width="150" height="100" rx="12" class="n-sys"/><text x="235.0" y="178" text-anchor="middle" class="t" font-size="19" font-weight="650">Plan</text><text x="235.0" y="199" text-anchor="middle" class="t2" font-size="15">500 actions,</text><text x="235.0" y="220" text-anchor="middle" class="t2" font-size="15">100 leavers</text><line x1="312" y1="190" x2="340" y2="190" class="e" marker-end="url(#uw-i)"/><rect x="344" y="120" width="180" height="140" rx="12" class="n-guard"/><text x="434.0" y="178" text-anchor="middle" class="tt" font-size="19" font-weight="650">Class check</text><text x="434.0" y="199" text-anchor="middle" class="t2" font-size="15">code, before each</text><text x="434.0" y="220" text-anchor="middle" class="t2" font-size="15">action: widest effect</text><path d="M526,160 C 546,160 546,62 566,62" class="e" marker-end="url(#uw-i)"/><line x1="526" y1="190" x2="566" y2="190" class="e" marker-end="url(#uw-i)"/><path d="M526,220 C 546,220 546,318 566,318" class="e" marker-end="url(#uw-i)"/><rect x="570" y="32" width="200" height="60" rx="12" class="n-sys"/><text x="670.0" y="59" text-anchor="middle" class="t" font-size="18" font-weight="650">Undoable · 200</text><text x="670.0" y="79" text-anchor="middle" class="t2" font-size="14">disable, hide</text><rect x="570" y="160" width="200" height="60" rx="12" class="n-sys"/><text x="670.0" y="187" text-anchor="middle" class="t" font-size="18" font-weight="650">Compensable · 200</text><text x="670.0" y="207" text-anchor="middle" class="t2" font-size="14">groups, files</text><rect x="570" y="288" width="200" height="60" rx="12" style="fill:var(--red-soft);stroke:var(--red);stroke-width:2.5"/><text x="670.0" y="315" text-anchor="middle" class="tr" font-size="18" font-weight="650">Irreversible · 100</text><text x="670.0" y="335" text-anchor="middle" class="t2" font-size="14">wipe the laptop</text><line x1="772" y1="62" x2="790" y2="62" class="e" marker-end="url(#uw-i)"/><line x1="772" y1="190" x2="790" y2="190" class="e" marker-end="url(#uw-i)"/><line x1="772" y1="318" x2="790" y2="318" class="e-g" marker-end="url(#uw-g)"/><rect x="794" y="32" width="152" height="60" rx="12" class="n-sys"/><text x="870.0" y="59" text-anchor="middle" class="t" font-size="17" font-weight="650">Run and log</text><text x="870.0" y="79" text-anchor="middle" class="t2" font-size="14">one call undoes it</text><rect x="794" y="152" width="152" height="76" rx="12" class="n-guard"/><text x="870.0" y="187" text-anchor="middle" class="tt" font-size="17" font-weight="650">Journal the undo</text><text x="870.0" y="207" text-anchor="middle" class="t2" font-size="14">first, then run</text><rect x="794" y="280" width="152" height="76" rx="12" class="n-guard"/><text x="870.0" y="315" text-anchor="middle" class="tt" font-size="17" font-weight="650">Wait for a person</text><text x="870.0" y="335" text-anchor="middle" class="t2" font-size="14">dry run, then a yes</text><line x1="948" y1="62" x2="966" y2="62" class="e" marker-end="url(#uw-i)"/><line x1="948" y1="190" x2="966" y2="190" class="e" marker-end="url(#uw-i)"/><line x1="948" y1="318" x2="966" y2="318" class="e" marker-end="url(#uw-i)"/><rect x="970" y="32" width="120" height="324" rx="12" class="n-sys"/><text x="1030.0" y="182" text-anchor="middle" class="t" font-size="18" font-weight="650">Systems</text><text x="1030.0" y="202" text-anchor="middle" class="t2" font-size="14">directory,</text><text x="1030.0" y="222" text-anchor="middle" class="t2" font-size="14">files, devices</text><path d="M870,230 L870,256 L556,256 C 470,256 425,300 425,390" class="e-g e-dash" marker-end="url(#uw-g)"/><text x="470" y="300" text-anchor="end" class="tt" font-size="15" font-weight="600">written first</text><rect x="330" y="394" width="190" height="68" rx="12" class="n-guard"/><text x="425.0" y="416" text-anchor="middle" class="tt" font-size="18" font-weight="650">Journal</text><text x="425.0" y="436" text-anchor="middle" class="t2" font-size="14">each undo, written</text><text x="425.0" y="456" text-anchor="middle" class="t2" font-size="14">before its action</text><path d="M1030,358 L1030,428 L944,428" class="e-bad" marker-end="url(#uw-r)"/><text x="1020" y="398" text-anchor="end" class="tr" font-size="15" font-weight="600">bad run</text><rect x="560" y="396" width="380" height="64" rx="12" class="n-guard"/><text x="750.0" y="425" text-anchor="middle" class="tt" font-size="18" font-weight="650">Rollback (code)</text><text x="750.0" y="445" text-anchor="middle" class="t2" font-size="14">undo, compensate in reverse, cancel what waits</text><line x1="522" y1="428" x2="556" y2="428" class="e-g" marker-end="url(#uw-g)"/></svg><svg class="tall" viewBox="0 0 412 890" role="img" aria-labelledby="ut-t"><title id="ut-t">Undo Plan circuit, top to bottom: the AI agent plans 500 actions; a class check in code sorts each one by its widest side effect before it runs. Undoable actions run and are logged; compensable actions journal their undo first, then run; irreversible actions wait for a person's yes. When a run is bad, a rollback in code reads the journal, undoes and compensates in reverse order, and cancels whatever is still waiting.</title><defs><marker id="ut-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ut-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ut-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ut-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="206" cy="70" r="62" class="n-ai"/><text x="206" y="60" text-anchor="middle" class="ta" font-size="22" font-weight="700">AI agent</text><text x="206" y="89" text-anchor="middle" class="t2" font-size="17">plans the</text><text x="206" y="110" text-anchor="middle" class="t2" font-size="17">cleanup</text><line x1="206" y1="134" x2="206" y2="156" class="e-ai" marker-end="url(#ut-a)"/><rect x="56" y="160" width="300" height="70" rx="12" class="n-sys"/><text x="206.0" y="192" text-anchor="middle" class="t" font-size="21" font-weight="650">Plan: 500 actions</text><text x="206.0" y="214" text-anchor="middle" class="t2" font-size="16">100 leavers, five each</text><line x1="206" y1="232" x2="206" y2="256" class="e" marker-end="url(#ut-i)"/><rect x="56" y="260" width="300" height="86" rx="12" class="n-guard"/><text x="206.0" y="290" text-anchor="middle" class="tt" font-size="21" font-weight="650">Class check (code)</text><text x="206.0" y="312" text-anchor="middle" class="t2" font-size="16">before each action,</text><text x="206.0" y="334" text-anchor="middle" class="t2" font-size="16">by its widest side effect</text><path d="M56,303 L6,303 L6,602" class="e"/><line x1="6" y1="414" x2="14" y2="414" class="e" marker-end="url(#ut-i)"/><line x1="6" y1="508" x2="14" y2="508" class="e" marker-end="url(#ut-i)"/><line x1="6" y1="602" x2="14" y2="602" class="e" marker-end="url(#ut-i)"/><rect x="16" y="376" width="186" height="76" rx="12" class="n-sys"/><text x="109.0" y="411" text-anchor="middle" class="t" font-size="18" font-weight="650">Undoable</text><text x="109.0" y="432" text-anchor="middle" class="t2" font-size="15">disable, hide</text><line x1="204" y1="414" x2="222" y2="414" class="e" marker-end="url(#ut-i)"/><rect x="226" y="376" width="172" height="76" rx="12" class="n-sys"/><text x="312.0" y="411" text-anchor="middle" class="t" font-size="18" font-weight="650">Run and log</text><text x="312.0" y="432" text-anchor="middle" class="t2" font-size="15">one call undoes it</text><rect x="16" y="470" width="186" height="76" rx="12" class="n-sys"/><text x="109.0" y="505" text-anchor="middle" class="t" font-size="18" font-weight="650">Compensable</text><text x="109.0" y="526" text-anchor="middle" class="t2" font-size="15">groups, files</text><line x1="204" y1="508" x2="222" y2="508" class="e" marker-end="url(#ut-i)"/><rect x="226" y="470" width="172" height="76" rx="12" class="n-guard"/><text x="312.0" y="505" text-anchor="middle" class="tt" font-size="18" font-weight="650">Journal the undo</text><text x="312.0" y="526" text-anchor="middle" class="t2" font-size="15">first, then run</text><rect x="16" y="564" width="186" height="76" rx="12" style="fill:var(--red-soft);stroke:var(--red);stroke-width:2.5"/><text x="109.0" y="599" text-anchor="middle" class="tr" font-size="18" font-weight="650">Irreversible</text><text x="109.0" y="620" text-anchor="middle" class="t2" font-size="15">wipe the laptop</text><line x1="204" y1="602" x2="222" y2="602" class="e-g" marker-end="url(#ut-g)"/><rect x="226" y="564" width="172" height="76" rx="12" class="n-guard"/><text x="312.0" y="599" text-anchor="middle" class="tt" font-size="18" font-weight="650">Wait for</text><text x="312.0" y="620" text-anchor="middle" class="t2" font-size="15">a person's yes</text><path d="M398,414 L406,414 L406,715 L360,715" class="e" marker-end="url(#ut-i)"/><path d="M398,508 L406,508" class="e"/><path d="M398,602 L406,602" class="e"/><rect x="56" y="680" width="300" height="70" rx="12" class="n-sys"/><text x="206.0" y="712" text-anchor="middle" class="t" font-size="21" font-weight="650">Systems</text><text x="206.0" y="734" text-anchor="middle" class="t2" font-size="16">directory, files, devices</text><line x1="206" y1="752" x2="206" y2="786" class="e-bad" marker-end="url(#ut-r)"/><text x="218" y="774" text-anchor="start" class="tr" font-size="17" font-weight="600">bad run</text><rect x="30" y="790" width="352" height="86" rx="12" class="n-guard"/><text x="206.0" y="820" text-anchor="middle" class="tt" font-size="21" font-weight="650">Rollback (code)</text><text x="206.0" y="842" text-anchor="middle" class="t2" font-size="16">reads the journal: undo,</text><text x="206.0" y="864" text-anchor="middle" class="t2" font-size="16">compensate in reverse, cancel</text></svg>
+    <figcaption><b>Fig. 2</b>The agent plans the cleanup. Before each action runs, a class check written in code looks up the action's class, set by its widest side effect, and defaults to irreversible when it can't tell. Undoable actions, where one call restores the exact earlier state and nobody outside noticed, run and are logged. Compensable actions, where a second action makes it right but both are visible, write their compensation to a journal first, then run. Irreversible actions wait for a person, who sees a dry run and says yes. When a run is found to be bad, a rollback in code reads the journal: it undoes, compensates in reverse order, and cancels whatever is still waiting. The model decides none of this.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run the same bad cleanup with and without an undo plan</h2><p>One Saturday, from 11:00. The agent works through 100 leavers, five actions each: 200 undoable, 200 compensable, 100 irreversible. Seventeen rows are wrong, and at 14:00, three hours in, the run is found to be bad. Then the rollback starts. Run it with the motif off and on, then on again with the laptop wipe classed as compensable because there's a nightly backup. Seeded, so the same rows are wrong in every run. Every number is illustrative.</p></div>
+  <div class="sim" id="sim-up">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off or on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <div class="ctl"><span>The laptop wipe is classed</span><div class="seg" data-ctl="wipe" role="group" aria-label="How the laptop wipe is classed"><button type="button" data-v="I" aria-pressed="true">Irreversible</button><button type="button" class="off" data-v="C" aria-pressed="false">Compensable (backup)</button></div></div>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="Three grids of squares, one square per action: 200 undoable, 200 compensable and 100 irreversible. Squares turn gray as actions run; with the motif on, irreversible squares show a dashed teal outline while they wait for a person. At 14:00 the actions against the 17 people who are staying turn red, and during the rollback they turn green when undone, or solid red with a cross when they can't be undone. Beside the grids, the agent's latest actions, then the moment the run is found to be bad and a rollback bar that fills over the rollback time. The counters and the plan table below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="run">0</div><div class="l">Actions run</div></div>
+      <div class="counter bad"><div class="v" data-c="wrong">0</div><div class="l">Run against people who are staying</div></div>
+      <div class="counter bad"><div class="v" data-c="lost">0</div><div class="l">Can't be undone</div></div>
+      <div class="counter guard"><div class="v" data-c="wait">0</div><div class="l">Waiting for a person</div></div>
+      <div class="counter guard"><div class="v" data-c="jour">0</div><div class="l">Compensations journaled</div></div>
+      <div class="counter"><div class="v" data-c="rb">–</div><div class="l">Rollback time</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. The company, the people and every duration are made up. The counters know which rows are wrong from the start; the run didn't, until 14:00. Rollback time is one person's or the engine's time, one step after another: by hand, 5 minutes per undoable action, 30 per compensable action rebuilt from audit logs, 60 per laptop re-imaged; from the journal, half a minute per undoable action, 3 per compensation, 45 to restore a laptop from backup. Wiped laptops count as can't be undone even when a backup restores the machine, because the work since the backup is gone.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The plan, as classed</h3>
+      <p class="sub">The five actions per person, the class each one carries and what that means. The last column counts the actions run against people who are staying, once the run is found to be bad.</p>
+      <div class="scroll-x"><table class="t" id="up-plan"><thead><tr><th>Action</th><th>Class</th><th class="hide-sm">What happens</th><th class="n">Run</th><th class="n">Wrong</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>What the run says</h3>
+      <p class="sub">The same 17 rows are wrong every time. What changes is what's left to take back.</p>
+      <div id="up-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Run it off, then on, then on with the wipe classed as compensable.</p>
+    <div class="scroll-x"><table class="t runs" id="up-runs"><thead><tr><th>Motif</th><th class="hide-sm">Wipe classed</th><th class="n">Run</th><th class="n">Wrong</th><th class="n">Can't undo</th><th class="n hide-sm">Waiting</th><th class="n hide-sm">Journaled</th><th class="n">Rollback</th></tr></thead><tbody><tr class="empty"><td colspan="8">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: with the motif off, all 500 actions run by 13:30, and 85 of them hit the 17 people who are staying: 34 undoable, 34 compensable and 17 laptop wipes. The wipes can't be undone, and with no journal the rest is rebuilt by hand from audit logs: 36 h 50 min of rollback. Turn it on and the 100 wipes wait for Monday's review, so only 400 actions run, 68 of them wrong. All 200 compensations were journaled before their actions ran, the engine rolls the 68 back in 1 h 59 min, the 17 wrong wipes are canceled, and nothing that ran is one-way. Now class the wipe as compensable because there's a backup: the wipes run again, 17 laptops are restored in 14 h 44 min of rollback, and the work since the backup is still gone. The class has to follow the widest side effect, not the most hopeful one.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Give every tool a class.</b> Undoable: one call restores the exact earlier state, and nobody outside noticed. Compensable: a second action makes it right, but both are visible, like a correction notice. Irreversible: sent, published, paid out or destroyed where no second action can make it right. The class lives with the tool, in your own policy, not in the prompt.</li>
+    <li><b>Class by the widest side effect.</b> Handing files to a manager is a permission change, which is easy to reverse, and an email to the manager, which can't be unsent but can be corrected by a second message you both see. That makes it compensable, not undoable. If the same step emailed a customer or a regulator, where a correction can't make it right, it would be irreversible. When nobody can say, the default is irreversible.</li>
+    <li><b>Check the class in code before each action.</b> The agent can propose any step. The executor looks the class up and decides what happens next, so a confident plan can't talk its way past it.</li>
+    <li><b>Journal the compensation before the action.</b> Write down what you'll need to make it right, before you change anything: the list of groups the person was in, whose files went where, the text of the correction. After the action, that information may be gone.</li>
+    <li><b>Make irreversible actions wait for a person.</b> Batch them, show a dry run, and get a yes. Often the wait is the point: disable today, wipe after the review. A person who sees "wipe 17 laptops whose owners signed in this morning" will ask a question.</li>
+    <li><b>Order the plan so the way back stays open.</b> Undoable first, compensable next, irreversible last, after every check has passed. A bad list found at step one costs a few re-enables, not a few laptops.</li>
+    <li><b>Roll back from the journal, in reverse.</b> Undo what's undoable, run the compensations newest first, cancel what's still waiting, and report what's left. Compensations retry, so each one carries a once-only key, and each one checks that nobody changed the record since.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when an agent's run touches more than one system</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>One run takes many actions across systems that have no shared transaction: a directory, a file store, a device manager, an email server, a ledger.</li>
+      <li>The input to the run comes from somewhere else, like a report, a list or another agent, and could be wrong.</li>
+      <li>Some actions tell people outside, move money or destroy data.</li>
+      <li>Runs happen when few people are watching: nights, weekends, holidays.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>The work fits in one database transaction. Let the database roll it back.</li>
+      <li>Every action is read-only, or a draft a person will review before anything is sent.</li>
+      <li>The run is one action. Then it's a <a href="../two-key-action/">Two-Key Action</a> question, not a plan.</li>
+      <li>You can't write a compensation for most of the steps. Fix the tools first; a journal of "no undo" entries is only a list of regrets.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>Waiting has a price</h3><p>In the simulation, 83 laptops of people who really left stay unwiped until Monday. They're disabled and signed out, which is why that's acceptable; for some actions it won't be. Decide per action how long a wait can be.</p></div>
+    <div><h3>Classes are wrong more often than you'd think</h3><p>A backup made the wipe feel compensable, and it wasn't. A soft delete with a 30-day bin makes a deletion feel undoable, until the bin is emptied or a notice goes out. Review the class table with the people who'd have to do the cleanup.</p></div>
+    <div><h3>Compensations can fail too</h3><p>The manager may have moved the files already. The channel may have been archived. Compensations need retries, a once-only key, a check that the record hasn't changed since, and a person when they still fail.</p></div>
+    <div><h3>The journal is sensitive</h3><p>It holds who was in which group, which files went where and what was about to be wiped. Protect it like the systems it describes, and keep it only as long as a rollback could still be needed.</p></div>
+    <div><h3>A good undo plan doesn't fix a bad list</h3><p>The 68 wrong actions still ran. The plan made them cheap to take back; checking the export against who signed in this week would have stopped them. Do both.</p></div>
+    <div><h3>Someone signs the class table</h3><p>The IT service owner signs which actions are irreversible and how long they wait. A forward deployed engineer, an engineer embedded with the operations team (the title is still settling), turns the table into tool contracts, so no tool reaches the agent without a class and a written compensation.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Related: <a href="../version-checked-write/">Version-Checked Write (M21)</a></h3><p>The other motif in this family. A compensation that writes over a record without checking it is the lost update again, this time on the way back. Each compensation should carry the version it expects.</p></div>
+    <div><h3>Related: <a href="../plan-checkpoint/">Plan Checkpoint (M13)</a></h3><p>The checkpoint checks the plan before it runs; the undo plan says how every step in it comes back. Together they put the one-way steps at the end, after every check.</p></div>
+    <div><h3>Related: <a href="../once-only-key/">Once-Only Key (M2)</a></h3><p>Rollbacks retry. A compensation that runs twice re-adds a person twice or sends two correction notices. Each one carries its own key.</p></div>
+    <div><h3>Related: <a href="../replayable-receipt/">Replayable Receipt (M9)</a></h3><p>The receipt explains what happened and why. The journal says how to take it back. Write them from the same run, so the rollback report can point at each receipt.</p></div>
+    <div><h3>Variant: hold first, commit later</h3><p>Where the system allows it, turn an irreversible action into a reversible hold: disable instead of delete, reserve instead of buy, schedule instead of send. The commit happens after the review.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></h3><p>Reversibility is one of the hard limits of an agent's envelope. I'd let an agent earn the right to run compensable actions on its own long before it earns irreversible ones, and count every class that turned out wrong against its track record.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Workflow engines already run sagas. Give them the classes.</h2></div>
+  <div class="tools">
+    <div><h3>Durable workflows</h3><p>Temporal, AWS Step Functions, Azure Durable Functions and Camunda can record each step and run compensations when a later step fails. Let the agent propose the plan and the engine run it.</p></div>
+    <div><h3>Waiting for a person</h3><p>LangGraph interrupts, Step Functions task tokens and approval steps in Power Automate or ServiceNow pause a run until someone says yes, and resume it afterward.</p></div>
+    <div><h3>Classes on the tools</h3><p>MCP tools can carry annotations, such as a hint that a tool is destructive. The specification says to treat them as untrusted unless they come from trusted servers, so use them as a first guess and keep the class that drives approvals in your own gateway's policy.</p></div>
+    <div><h3>The journal</h3><p>An append-only table in the database you already run, or the workflow engine's own history. What matters is that each entry is written before its action and names its compensation.</p></div>
+    <div><h3>Holds the systems already offer</h3><p>Disabled accounts, soft deletes with a retention window, scheduled sends, payment holds. Find the hold before you reach for the irreversible call.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The plan can come from any of them; the classes and the journal live outside the model.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources</div><h2 id="src-h">Sources</h2><p>This motif comes from the Legend, the key to the Architecture Atlas, where it sits on the shelf Keep the record true beside distributed transactions and sagas.</p></div>
+  <ol class="sources">
+    <li>H. Garcia-Molina and K. Salem, <a href="https://www.cs.princeton.edu/research/techreps/598" target="_blank" rel="noopener">Sagas</a>, Princeton technical report TR-070-87, January 1987; published at ACM SIGMOD 1987.</li>
+    <li>Microsoft Learn, <a href="https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction" target="_blank" rel="noopener">Compensating Transaction pattern</a>, Azure Architecture Center. Includes identifying compensable versus irreversible steps and running irreversible steps only after critical validations.</li>
+    <li>J. P. Bezos, <a href="https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm" target="_blank" rel="noopener">2015 letter to Amazon shareholders</a>, filed with the SEC in April 2016. One-way and two-way doors.</li>
+    <li>Model Context Protocol, <a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools" target="_blank" rel="noopener">Tools</a> (specification 2025-06-18): tool annotations are untrusted unless they come from trusted servers.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>Which of your agent's actions has no way back?</h3><p>Send me one agent's tool list. I'll help you class every action by its widest side effect and write the compensations before the next run.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-undo-plan.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>
