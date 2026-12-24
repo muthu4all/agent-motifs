@@ -10,7 +10,7 @@ Like network motifs in biology, these are small circuits that recur because they
 
 - **Site:** https://muthu4all.github.io/agent-motifs/
 
-## The twenty-four motifs
+## The twenty-five motifs
 
 | # | Motif | What it does |
 |---|---|---|
@@ -38,6 +38,7 @@ Like network motifs in biology, these are small circuits that recur because they
 | M22 | [Undo Plan](https://muthu4all.github.io/agent-motifs/undo-plan/) | Before a run starts, every action is classed undoable, compensable or irreversible by its widest side effect. Undoable ones run, compensable ones journal their undo first, irreversible ones wait for a person. |
 | M23 | [Step Journal](https://muthu4all.github.io/agent-motifs/step-journal/) | The agent's code writes down each outside action before it happens and the result after. A step with an intent and no result is unknown, not failed: after a crash or a silence, code asks the other system before acting again, and what can't be checked goes to a person. |
 | M24 | [Fenced Lease](https://muthu4all.github.io/agent-motifs/fenced-lease/) | A worker claims a task for a limited time and gets a number that goes up with every claim. Each action carries the number, and the system that acts refuses a lower one than it has seen. A worker that paused too long can't undo its successor's work. |
+| M25 | [Tenant Wall](https://muthu4all.github.io/agent-motifs/tenant-wall/) | Each customer gets its own search index, memory, saved answers and key, opened by who signed in. A lookup that forgets to say whose data it wants stops with an error, instead of finding everyone's. |
 
 M15–M20 form a fifth family, **Keep it flowing**: what happens when the old system-design words (backpressure, thundering herd, tail latency, head-of-line blocking, hot partition, fan-out) meet a client that never gets tired of retrying.
 

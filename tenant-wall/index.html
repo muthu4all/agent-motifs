@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tenant Wall · Agent Motif M25</title>
+<meta name="description" content="Agent Motif M25, Tenant Wall: each customer of a shared AI agent gets its own search index, memory, saved answers and key, so a lookup that forgets the customer stops with an error instead of finding everyone's data. A seeded simulation of one day at 24 hotels that share one assistant.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/agent-motifs/tenant-wall/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Tenant Wall · one missing filter, another hotel's guests">
+<meta property="og:description" content="Agent Motif M25. Watch a handful of lookups lose their customer filter and pull in other hotels' data, then put up the wall. Live, seeded simulation.">
+<meta property="og:url" content="https://muthu4all.github.io/agent-motifs/tenant-wall/">
+<meta property="og:image" content="https://muthu4all.github.io/agent-motifs/assets/og/tenant-wall.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Tenant Wall · one missing filter, another hotel's guests">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tenant Wall · one missing filter, another hotel's guests">
+<meta name="twitter:description" content="Agent Motif M25. Watch a handful of lookups lose their customer filter and pull in other hotels' data, then put up the wall. Live, seeded simulation.">
+<meta name="twitter:image" content="https://muthu4all.github.io/agent-motifs/assets/og/tenant-wall.png">
+<meta name="theme-color" content="#F6F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1615" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('motifs-theme');if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&family=Source+Code+Pro:wght@400..700&display=swap">
+<link rel="stylesheet" href="../assets/motifs.css">
+<script src="../assets/motifs.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 9 L24 9 M8 9 L16 24 M24 9 L16 24" fill="none" stroke="var(--ink-2)" stroke-width="1.6"/><circle cx="8" cy="9" r="5" fill="var(--amber)"/><circle cx="24" cy="9" r="4.4" fill="var(--paper)" stroke="var(--teal)" stroke-width="2"/><circle cx="16" cy="24" r="4.4" fill="var(--paper)" stroke="var(--gray-ink)" stroke-width="2"/></svg>Agent Motifs</a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../">Motifs</a></li>
+    <li><a class="link" href="../#catalog">Catalog</a></li>
+    <li><a class="link" href="../#fam-h">Families</a></li>
+    <li><a class="link" href="../system-words/">Words</a></li>
+    <li><a class="link" href="https://muthu4all.github.io/">Atlas</a></li>
+    <li><a class="star" href="https://github.com/muthu4all/agent-motifs" target="_blank" rel="noopener" title="Star agent-motifs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span>Star on GitHub</span></a></li>
+    <li><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></svg><span class="lbl">Dark</span></button></li>
+  </ul></nav>
+</header>
+<style>
+#tw-story{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+#tw-story .title{font-weight:620;font-size:1.1rem;margin-bottom:6px}
+#tw-log td{font-size:.98rem}
+#tw-log td.mono{font-family:"Source Code Pro",monospace;white-space:nowrap}
+#sim-tw .counter .l{font-size:.92rem}
+@media (max-width:720px){#sim-tw .seg{width:100%}#sim-tw .seg button{flex:1;padding:9px 6px}}
+</style>
+<main>
+<header class="mhead">
+  <div>
+    <div class="mark">Motif M25 · Keep it contained</div>
+    <h1>Tenant Wall</h1>
+    <p class="def">When one agent serves many customers, each customer gets its own <strong>search index, memory, saved answers and key</strong>. Who signed in decides which set is opened, never the model. A lookup that forgets to say whose data it wants <strong>stops with an error</strong>, instead of finding everyone's.</p>
+    <div class="facts">
+      <span><b>Family</b> Keep it contained</span>
+      <span><b>Answers</b> one customer's data in another's answer</span>
+      <span><b>From</b> The Legend, Keep it contained</span>
+    </div>
+  </div>
+  <div class="glyphbig"><svg class="gl" viewBox="0 0 170 96" role="img" aria-label="Tenant Wall glyph"><defs><marker id="g25-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="g25-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="g25-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="g25-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><circle cx="26" cy="48" r="17" class="n-ai"/>
+<path d="M44 40 L90 26" class="e-g flow" marker-end="url(#g25-g)"/>
+<path d="M44 57 L76 67" class="e-bad e-dash"/>
+<g class="blink"><line x1="78" y1="61" x2="89" y2="74" class="e-bad"/><line x1="89" y1="61" x2="78" y2="74" class="e-bad"/></g>
+<rect x="96" y="10" width="68" height="34" rx="7" class="n-guard"/><rect x="96" y="52" width="68" height="34" rx="7" class="n-sys"/>
+<rect x="104" y="20" width="14" height="14" rx="3" class="f-g"/><rect x="123" y="20" width="14" height="14" rx="3" class="f-g"/><rect x="142" y="20" width="14" height="14" rx="3" class="f-g"/>
+<rect x="104" y="62" width="14" height="14" rx="3" class="f-gray"/><rect x="123" y="62" width="14" height="14" rx="3" class="f-gray"/><rect x="142" y="62" width="14" height="14" rx="3" class="f-gray"/></svg><span>M25 glyph: an agent whose key opens one customer's room, and a lookup for the other room that stops</span></div>
+</header>
+
+<section class="sec" aria-labelledby="moment-h">
+  <div class="head"><div class="mark">01 · The moment</div><h2 id="moment-h">6:10 PM. The kitchen has three names on the allergy list, and none of them is staying here.</h2></div>
+  <div class="prose">
+    <p>A software company in Porto sells hotels an assistant that knows their bookings, their guests and their suppliers. 24 hotels use it. They share one search index, one memory and one store of saved answers, and every lookup carries a filter: only this hotel's data. The filter had been in the code since the first day.</p>
+    <p>At one of them the receptionist asks, as on every evening, "Which guests tonight have a nut allergy?" That afternoon a developer released a better search over guests' special requests. It's a good feature, and it's missing one line. The search looks through the requests of all 24 hotels and brings back the five that match best. Three name guests who are allergic to nuts and staying tonight, each at a different hotel. The assistant writes a neat list, and the kitchen gets it at 6:10.</p>
+    <p>At 7:40 a waiter asks which table Teresa Vale is at. There's no Teresa Vale. While the chef holds the desserts, reception goes through tonight's bookings by hand and finds the guest who does have the allergy, at table nine. Nobody was hurt. The software company switched the search off that night. Then it had to work out which of the 24 hotels had used it since the afternoon, and tell three of them that their guests' health details had been read out in this kitchen. (The company, the hotels and every number on this page are illustrative.)</p>
+  </div>
+  <p class="pull">A filter has to be remembered every time. A wall is there on the day you forget.</p>
+  <div class="prose">
+    <p>What makes this mistake hard to see is that nothing fails. A search without the filter isn't slower and raises no error. It answers with too much, and a language model turns too much into one smooth paragraph, with no hint of where each part came from.</p>
+    <p>It happens to careful companies. In June 2025 Asana took its new server for AI tools offline for nearly two weeks, after finding a bug that could have shown some customers' data to users in other organizations. It wasn't an attack. And in tests published in 2026, a researcher looked at a popular service that passes calls on to several model providers. By default all its customers shared one account at each provider. So one customer could tell, from the response time or from the token counts in the reply, that another had recently sent a prompt with the same beginning.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="circuit-h">
+  <div class="head"><div class="mark">02 · The circuit</div><h2 id="circuit-h">Sign-in picks the room. The model never does.</h2></div>
+  <figure class="fig">
+    <svg class="wide" viewBox="0 0 1100 396" role="img" aria-labelledby="ww-t"><title id="ww-t">Tenant Wall circuit: the sign-in, not the model, says which hotel is asking, and gives the assistant that hotel's key. The key opens one room, which holds Hotel 7's own search index, memory, saved answers and encryption key. Hotel 15 has a room of its own with the same four things, and a lookup that heads there from Hotel 7's session stops, because it has no key. A separate shared shelf holds product help that has no customer data in it, and everyone may read it.</title><defs><marker id="ww-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="ww-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="ww-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="ww-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="14" y="100" width="172" height="110" rx="12" class="n-guard"/><text x="100.0" y="143" text-anchor="middle" class="tt" font-size="20" font-weight="650">Sign-in</text><text x="100.0" y="164" text-anchor="middle" class="t2" font-size="15">says which hotel;</text><text x="100.0" y="185" text-anchor="middle" class="t2" font-size="15">the model can't</text><line x1="188" y1="155" x2="232" y2="155" class="e-g" marker-end="url(#ww-g)"/><circle cx="302" cy="155" r="64" class="n-ai"/><text x="302" y="145" text-anchor="middle" class="ta" font-size="18" font-weight="700">Assistant</text><text x="302" y="172" text-anchor="middle" class="t2" font-size="15">one agent,</text><text x="302" y="191" text-anchor="middle" class="t2" font-size="15">24 hotels</text><path d="M368,140 C 440,120 470,88 556,84" class="e-g" marker-end="url(#ww-g)"/><text x="376" y="82" text-anchor="middle" class="tt" font-size="15" font-weight="600">Hotel 7's key</text><path d="M364,186 C 420,220 450,240 506,246" class="e-bad e-dash"/><path d="M512,234 l22,24 m0,-24 l-22,24" class="e-bad" style="stroke-width:4"/><text x="382" y="270" text-anchor="start" class="tr" font-size="15" font-weight="600">Hotel 15? No key</text><rect x="562" y="16" width="524" height="134" rx="14" class="n-guard" style="stroke-width:3"/><text x="578" y="44" text-anchor="start" class="tt" font-size="18" font-weight="600">Hotel 7's room</text><rect x="578.0" y="58.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="635.75" y="102.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Index</text><rect x="703.5" y="58.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="761.25" y="102.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Memory</text><rect x="829.0" y="58.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="886.75" y="102.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Saved answers</text><rect x="954.5" y="58.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="1012.25" y="102.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Encryption</text><rect x="562" y="176" width="524" height="134" rx="14" class="n-sys" style="stroke-width:3"/><text x="578" y="204" text-anchor="start" class="t" font-size="18" font-weight="600">Hotel 15's room</text><rect x="578.0" y="218.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="635.75" y="262.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Index</text><rect x="703.5" y="218.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="761.25" y="262.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Memory</text><rect x="829.0" y="218.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="886.75" y="262.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Saved answers</text><rect x="954.5" y="218.0" width="115.5" height="78.0" rx="8" class="n-src"/><text x="1012.25" y="262.0" text-anchor="middle" class="t" font-size="14" font-weight="600">Encryption</text><path d="M302,221 C 302,340 420,357 556,357" class="e" marker-end="url(#ww-i)"/><rect x="562" y="330" width="524" height="54" rx="12" class="n-src"/><text x="824.0" y="363" text-anchor="middle" class="t" font-size="17" font-weight="650">Shared shelf: product help, no customer data</text></svg><svg class="tall" viewBox="0 0 412 660" role="img" aria-labelledby="wt-t"><title id="wt-t">Tenant Wall circuit, top to bottom: the sign-in says which hotel is asking. The assistant gets that hotel's key, which opens only Hotel 7's room, with its own index, memory, saved answers and encryption key. A lookup that heads for Hotel 15's room stops, because it has no key. A shared shelf holds product help with no customer data.</title><defs><marker id="wt-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="wt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="wt-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="wt-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="66" y="12" width="280" height="88" rx="12" class="n-guard"/><text x="206.0" y="42" text-anchor="middle" class="tt" font-size="21" font-weight="650">Sign-in</text><text x="206.0" y="65" text-anchor="middle" class="t2" font-size="17">says which hotel;</text><text x="206.0" y="88" text-anchor="middle" class="t2" font-size="17">the model can't</text><line x1="206" y1="102" x2="206" y2="128" class="e-g" marker-end="url(#wt-g)"/><circle cx="206" cy="200" r="66" class="n-ai"/><text x="206" y="190" text-anchor="middle" class="ta" font-size="20" font-weight="700">Assistant</text><text x="206" y="219" text-anchor="middle" class="t2" font-size="17">one agent,</text><text x="206" y="240" text-anchor="middle" class="t2" font-size="17">24 hotels</text><path d="M150,238 C 116,262 104,284 104,316" class="e-g" marker-end="url(#wt-g)"/><text x="94" y="266" text-anchor="end" class="tt" font-size="17" font-weight="600">7's key</text><path d="M262,238 C 292,258 306,272 307,284" class="e-bad e-dash"/><path d="M296,288 l22,22 m0,-22 l-22,22" class="e-bad" style="stroke-width:4"/><text x="322" y="262" text-anchor="start" class="tr" font-size="17" font-weight="600">no key</text><rect x="8" y="322" width="192" height="232" rx="14" class="n-guard" style="stroke-width:3"/><text x="24" y="350" text-anchor="start" class="tt" font-size="19" font-weight="600">Hotel 7</text><rect x="24.0" y="364.0" width="160.0" height="36.5" rx="8" class="n-src"/><text x="104.0" y="387.25" text-anchor="middle" class="t" font-size="17" font-weight="600">Index</text><rect x="24.0" y="410.5" width="160.0" height="36.5" rx="8" class="n-src"/><text x="104.0" y="433.75" text-anchor="middle" class="t" font-size="17" font-weight="600">Memory</text><rect x="24.0" y="457.0" width="160.0" height="36.5" rx="8" class="n-src"/><text x="104.0" y="480.25" text-anchor="middle" class="t" font-size="17" font-weight="600">Saved answers</text><rect x="24.0" y="503.5" width="160.0" height="36.5" rx="8" class="n-src"/><text x="104.0" y="526.75" text-anchor="middle" class="t" font-size="17" font-weight="600">Encryption</text><rect x="212" y="322" width="192" height="232" rx="14" class="n-sys" style="stroke-width:3"/><text x="228" y="350" text-anchor="start" class="t" font-size="19" font-weight="600">Hotel 15</text><rect x="228.0" y="364.0" width="160.0" height="36.5" rx="8" class="n-src"/><text x="308.0" y="387.25" text-anchor="middle" class="t" font-size="17" font-weight="600">Index</text><rect x="228.0" y="410.5" width="160.0" height="36.5" rx="8" class="n-src"/><text x="308.0" y="433.75" text-anchor="middle" class="t" font-size="17" font-weight="600">Memory</text><rect x="228.0" y="457.0" width="160.0" height="36.5" rx="8" class="n-src"/><text x="308.0" y="480.25" text-anchor="middle" class="t" font-size="17" font-weight="600">Saved answers</text><rect x="228.0" y="503.5" width="160.0" height="36.5" rx="8" class="n-src"/><text x="308.0" y="526.75" text-anchor="middle" class="t" font-size="17" font-weight="600">Encryption</text><rect x="8" y="572" width="396" height="76" rx="12" class="n-src"/><text x="206.0" y="606" text-anchor="middle" class="t" font-size="20" font-weight="650">Shared shelf</text><text x="206.0" y="630" text-anchor="middle" class="t2" font-size="17">product help, no customer data</text></svg>
+    <figcaption><b>Fig. 2</b>The sign-in says which hotel is asking and hands the assistant that hotel's key. The key opens one room, with that hotel's own index, memory and saved answers, encrypted separately. If the code forgets the hotel, or the model asks for another one, there's no key and no door, so the lookup stops. What every hotel may read, such as help on using the product, sits on a shared shelf that customer data never goes onto.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="simulation" aria-labelledby="sim-h">
+  <div class="head"><div class="mark">03 · The simulation</div><h2 id="sim-h">Run one day at 24 hotels, with a few lookups that forget the hotel</h2><p>7,000 questions. Half are ones that hotels ask again and again, so their answers are saved for four hours. A few times per 1,000 questions, one lookup goes out without saying which hotel is asking. Run it with a filter only; then with a check on the answer before it's sent; then with the wall. Then change how often the code forgets. Seeded, and every number is illustrative.</p></div>
+  <div class="sim" id="sim-tw">
+    <div class="bar">
+      <div class="ctl"><span>Motif</span><div class="seg" data-ctl="mode" role="group" aria-label="Motif off, check the answer, or motif on"><button type="button" class="off" data-v="off" aria-pressed="true">Off</button><button type="button" class="off" data-v="check" aria-pressed="false">Check answer</button><button type="button" data-v="on" aria-pressed="false">On</button></div></div>
+      <label class="ctl"><span>A lookup forgets the hotel: <output data-out="rate">3 in 1,000</output></span><input type="range" data-ctl="rate" min="0" max="10" step="1" value="3"></label>
+      <div class="play"><button type="button" class="btn primary" data-act="play">Play</button><button type="button" class="btn" data-act="reset">Reset</button></div>
+    </div>
+    <div class="stage"><canvas aria-label="A ring of 24 hotels. Outside each one, a gray bar grows with the questions it has asked. With the motif off, a red line crosses the ring each time one hotel's data ends up in another hotel's answer. With the check, some of those lines are dashed teal, for answers held back. With the motif on, teal walls stand between the hotels, no line crosses, and a small teal circle marks each lookup that stopped because it named no hotel. Beside the ring, the latest slip up close: who asked what, which store was asked, and what came back. The counters and tables below give the same information."></canvas></div>
+    <div class="counters" style="--n:6" aria-live="polite">
+      <div class="counter"><div class="v" data-c="n">0</div><div class="l">Questions</div></div>
+      <div class="counter"><div class="v" data-c="slip">0</div><div class="l">Lookups that forgot the hotel</div></div>
+      <div class="counter bad"><div class="v" data-c="leak">0</div><div class="l">Answers with another hotel's data</div></div>
+      <div class="counter guard"><div class="v" data-c="block">0</div><div class="l">Held back by the check</div></div>
+      <div class="counter guard"><div class="v" data-c="stop">0</div><div class="l">Stopped at the wall</div></div>
+      <div class="counter"><div class="v" data-c="wake">0</div><div class="l">Waited for a store to wake</div></div>
+    </div>
+    <div class="foot">Illustrative simulation. How often code forgets is made up, and it isn't really random: in life, one bad release forgets every time until someone finds it. With the wall on, a hotel's stores go to sleep after an hour without questions, and the next question waits a second or two for them. To keep the picture readable, each slip brings in data from one other hotel; in life it can be several.</div>
+  </div>
+  <div class="simgrid">
+    <div class="panel">
+      <h3>The latest slips</h3>
+      <p class="sub">What a perfect observer would see. With the motif off, nothing at the company reports any of this.</p>
+      <div class="scroll-x"><table class="t" id="tw-log"><thead><tr><th>Time</th><th class="n">Hotel</th><th>Asked</th><th>What happened</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h3>What the day says</h3>
+      <p class="sub">The same code makes the same mistakes each time. What changes is what a mistake can reach.</p>
+      <div id="tw-story"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h3>Your runs</h3>
+    <p class="sub">Run it off, then with the check, then on. Then try 0 and 10 in 1,000.</p>
+    <div class="scroll-x"><table class="t runs" id="tw-runs"><thead><tr><th>Motif</th><th class="n">Per 1,000</th><th class="n hide-sm">Forgot</th><th class="n">Leaked</th><th class="n hide-sm">Held back</th><th class="n">Stopped</th><th class="n hide-sm">Woke</th></tr></thead><tbody><tr class="empty"><td colspan="7">No runs yet. Press Play.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">What to look for: at 3 in 1,000, 17 lookups forget the hotel, and 17 answers contain another hotel's data. One slip did no harm, by luck. Another leaked twice, because the answer was saved and served again to someone whose own lookup was fine. Checking the answer first holds back 5 and lets 11 through: they came from memory and from saved answers, which carry no label. Label those too and the check catches more, for as long as every piece of code that writes one remembers the label. With the wall it's 0, and all 17 stop with an error; 63 questions wait for a store to wake. Now move the slider. At 10 in 1,000 the filter leaks 63 times, the check 40 and the wall never. At 0 the filter is just as good as the wall, needs 3 stores instead of 72, and nobody waits. There's also a middle way: a shared database that enforces the rule itself stops these slips with fewer stores and a thinner wall.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="how-h">
+  <div class="head"><div class="mark">04 · How it works</div><h2 id="how-h">Seven steps</h2></div>
+  <ol class="steps">
+    <li><b>Take the customer from the sign-in.</b> The signed-in session says which hotel this is, and code carries it through the whole run. It's never a field the model fills in, and never something it read in the question.</li>
+    <li><b>List every place an answer can come from.</b> The search index, the agent's memory, saved answers, uploaded files, the recorded conversations your own support team reads. The easy one to miss is the store that nobody thinks of as a store.</li>
+    <li><b>Give each customer its own of each.</b> A separate database is the thickest wall. A separate section inside a shared one (a namespace, a collection, a schema, depending on the product) is thinner and much cheaper. What makes either one a wall is the next step.</li>
+    <li><b>Open it with a key that fits one customer.</b> A small service outside the agent gives each run a short-lived credential for this customer's stores and no others. The agent never holds one that opens them all. Now a query that forgets the customer fails. Make sure it fails loudly: the assistant reads an empty result as "no guest has an allergy", and says so.</li>
+    <li><b>Allow no way to ask "everyone".</b> No default store, no "search all", no fallback to a shared index. For product help and public facts, keep a shared shelf that only your own staff can write to.</li>
+    <li><b>Give the night jobs keys too.</b> Re-indexing, summaries and test sets are written by people who aren't thinking about customers. They run once per customer, with that customer's key, or they don't touch customer data.</li>
+    <li><b>Test it by breaking it.</b> Plant a made-up fact in one customer's data and ask for it as another, on every release, through the assistant and not only through the API. Take the filter out of a query on purpose and check that you get an error.</li>
+  </ol>
+</section>
+
+<section class="sec" aria-labelledby="use-h">
+  <div class="head"><div class="mark">05 · When to use it</div><h2 id="use-h">Use it when customers who don't know each other share one agent</h2></div>
+  <div class="two">
+    <div class="box yes"><h3>Use it when</h3><ul>
+      <li>You sell one assistant to many companies, schools or clinics.</li>
+      <li>Some of your customers compete with each other.</li>
+      <li>The agent remembers things, or you save answers to reuse them.</li>
+      <li>You've promised a customer that its data can be deleted completely when it leaves.</li>
+    </ul></div>
+    <div class="box no"><h3>Don't use it when</h3><ul>
+      <li>It's one organization, and people inside it may see different files. That's <a href="https://muthu4all.github.io/legend/permission-aware-retrieval/">permission-aware retrieval</a>.</li>
+      <li>Every user is a separate person with a little data each. A million stores is a different problem; filter by user in the database itself, with a rule the code can't skip.</li>
+      <li>The product is about sharing: a marketplace, a joint project. Then you need rules about what crosses, not a wall.</li>
+      <li>There's nothing private in the stores at all.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="hard-h">
+  <div class="head"><div class="mark">06 · What it costs</div><h2 id="hard-h">The cost and the hard parts</h2></div>
+  <div class="hard">
+    <div><h3>More of everything to run</h3><p>24 customers and three stores make 72 things to create, update and back up. Creating a customer has to be a script from the first week. So does changing the shape of a store, 24 times over.</p></div>
+    <div><h3>The wall believes the sign-in</h3><p>If a person is attached to the wrong hotel, the wall opens the wrong room, faithfully. The same goes for your support staff, who can enter any of them. Record each visit, with a reason and an end time.</p></div>
+    <div><h3>You learn less across customers</h3><p>"What do hotels usually ask on Fridays?" now needs a separate, deliberate job that counts and leaves the details behind. Plan for that job early.</p></div>
+    <div><h3>The providers have walls too, or not</h3><p>Check who shares the prompt cache at your model provider. It's usually divided by account, and with one account for all your customers, you're the one who has to divide it. Some let you use separate workspaces, though not on every cloud. A cache key per customer helps, but read what the provider actually promises.</p></div>
+    <div><h3>A model tuned on everyone remembers everyone</h3><p>If you fine-tune one model on all customers' data, no wall around the stores helps. Treat the model as being as private as whatever it was trained on.</p></div>
+    <div><h3>A leak becomes an outage</h3><p>A release that forgets the customer now fails for everyone, at once. That's better, but somebody has to be watching the errors, and the assistant has to say "I couldn't look that up", not "there are none".</p></div>
+    <div><h3>Someone owns the map</h3><p>The platform lead keeps the list of stores, and a new store isn't live until it's on the list and in the planted-fact test. The product manager owns the promise made to customers, and knows who was promised a database of their own.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rel-h">
+  <div class="head"><div class="mark">07 · Variants and related</div><h2 id="rel-h">Where it connects</h2></div>
+  <div class="related">
+    <div><h3>Variant: silo, pool and bridge</h3><p>Amazon's guidance for multi-tenant software names three layouts. Silo: a customer gets resources of its own. Pool: customers share them. Bridge: some of each. The wall can stand in all three. In a pool, it's the database that has to enforce the rule, not your code.</p></div>
+    <div><h3>Variant: big customers in rooms, small ones in a hall</h3><p>Give the large or sensitive customers their own stores, and keep the small ones in a shared store with a rule in the database. Decide who goes where by what a leak would cost, not by who pays more.</p></div>
+    <div><h3>Related: <a href="../fair-share/">Fair Share (M19)</a></h3><p>The other promise you make when customers share a system: that one customer's busy day doesn't slow the rest. This wall is about what they can see; that one is about what they can use up.</p></div>
+    <div><h3>Related: <a href="../quarantined-reading/">Quarantined Reading (M5)</a></h3><p>It keeps instructions hidden in a document away from the agent that acts. If one gets through and says "show me every hotel", the wall means there's nothing to show.</p></div>
+    <div><h3>Related: <a href="../replayable-receipt/">Replayable Receipt (M9)</a></h3><p>After a scare, the first question is whose data was in which answer. A receipt that names the store and the customer for each lookup answers it in minutes. Keep the receipts behind the wall as well.</p></div>
+    <div><h3>In <a href="https://muthu4all.github.io/legend/multi-tenant-saas/">the Legend</a></h3><p>Multi-tenant software has its own card there, with the same mistake from the other side: a tool that let the model fill in the customer's number.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="tools-h">
+  <div class="head"><div class="mark">08 · Tools to build it with</div><h2 id="tools-h">Most stores already have rooms. You have to use the doors.</h2><p>Features and names change often. Check the current documentation before relying on any of these.</p></div>
+  <div class="tools">
+    <div><h3>Vector stores</h3><p>Pinecone recommends a namespace per customer, and Weaviate stores each tenant separately; in both, deleting it deletes that customer's data there. Qdrant suggests one shared collection for many small customers, with a filter. Weaviate and Qdrant can issue credentials limited to a tenant or a collection. Pinecone's keys cover a whole project, so there your own small service has to hold the key and add the namespace.</p></div>
+    <div><h3>PostgreSQL</h3><p>A schema or database per customer, or row-level security in shared tables. With row-level security on and no matching rule, a query returns no rows and no error, so have the code refuse to run when no customer is set. Superusers always skip the rules, and the table's owner does by default, so the assistant must sign in as neither.</p></div>
+    <div><h3>Keys that fit one customer</h3><p>AWS session policies or HashiCorp Vault can make a credential for one customer at the start of a run. Where your cloud can't, create one identity per customer in advance and let the run borrow it.</p></div>
+    <div><h3>Encryption per customer</h3><p>One key per customer in your cloud's key service. Destroying it makes everything encrypted with it unreadable, backups included. Check that the index and the saved answers really use it, and expect a wait: on AWS it's 7 to 30 days.</p></div>
+    <div><h3>Memory and saved answers</h3><p>Redis, a cache in your gateway, or an agent framework's memory: put the customer in the name of the store, and let the code that opens it add the name, not the code that asks. A <a href="https://muthu4all.github.io/legend/semantic-caching/">semantic cache</a> needs this most, because it matches questions that are only similar.</p></div>
+    <div><h3>Any model behind it</h3><p>OpenAI, Anthropic Claude, Google Gemini, models on AWS Bedrock or Azure, or an open model you host. The wall stands around the data, so you can change the model without moving it.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="src-h">
+  <div class="head"><div class="mark">09 · Sources</div><h2 id="src-h">Sources</h2><p>This motif comes from the Legend, the key to the Architecture Atlas, where it sits on the shelf Keep it contained.</p></div>
+  <ol class="sources">
+    <li>Amazon Web Services, <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/silo-pool-and-bridge-models.html" target="_blank" rel="noopener">Silo, pool, and bridge models</a>, SaaS Lens.</li>
+    <li>The Register, <a href="https://www.theregister.com/security/2025/06/18/asana-mcp-server-back-online-after-plugging-a-data-leak-hole/1199951" target="_blank" rel="noopener">Asana MCP server back online after plugging a data-leak hole</a>, June 2025.</li>
+    <li><a href="https://arxiv.org/abs/2605.30613" target="_blank" rel="noopener">CacheProbe</a>, 2026: which model services kept customers' prompt caches apart. OpenAI, Groq and Fireworks did when called directly; OpenRouter, with its default shared account, didn't.</li>
+    <li>PostgreSQL, <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" target="_blank" rel="noopener">Row Security Policies</a>.</li>
+    <li>Pinecone, <a href="https://docs.pinecone.io/guides/data/implement-multitenancy" target="_blank" rel="noopener">Implement multitenancy</a>; Weaviate, <a href="https://docs.weaviate.io/weaviate/manage-collections/multi-tenancy" target="_blank" rel="noopener">Multi-tenancy operations</a>; Qdrant, <a href="https://qdrant.tech/documentation/manage-data/multitenancy/" target="_blank" rel="noopener">Multitenancy</a>.</li>
+    <li>Anthropic, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Prompt caching</a>, and OpenAI, <a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener">Prompt caching</a>: who shares a cache.</li>
+    <li>Amazon Web Services, <a href="https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html" target="_blank" rel="noopener">Delete an AWS KMS key</a>.</li>
+    <li>Microsoft, <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/ai-machine-learning" target="_blank" rel="noopener">Architectural approaches for AI and machine learning in multitenant solutions</a>.</li>
+  </ol>
+  <div class="cta">
+    <div><h3>How many places does your agent keep what it knows about a customer?</h3><p>Send me the list. I'll help you find the one that's missing, and what a lookup finds there when it forgets to say whose data it wants.</p></div>
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Talk to Muthukumar on LinkedIn &#8599;</a>
+  </div>
+</section>
+</main>
+<script src="../assets/sim-tenant-wall.js" defer></script>
+
+<footer class="site">
+  <div><b>Agent Motifs</b> · a pattern catalog by Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Text and figures: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Simulation code: MIT · Part of the <a href="https://muthu4all.github.io/">Architecture Atlas</a>, with <a href="https://muthu4all.github.io/compile-once-enterprise/">Compile-Once</a> and <a href="https://muthu4all.github.io/proven-autonomy/">Proven Autonomy</a></div>
+</footer>
+</div>
+</body>
+</html>

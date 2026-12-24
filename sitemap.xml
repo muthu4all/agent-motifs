@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://muthu4all.github.io/agent-motifs/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/count-in-code/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/once-only-key/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/budget-fuse/</loc><lastmod>2026-12-07</lastmod></url>
@@ -19,11 +19,12 @@
   <url><loc>https://muthu4all.github.io/agent-motifs/staggered-return/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/hedged-step/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/express-lane/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://muthu4all.github.io/agent-motifs/fair-share/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/fair-share/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/bounded-fan-out/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/version-checked-write/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/undo-plan/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/step-journal/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/fenced-lease/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://muthu4all.github.io/agent-motifs/tenant-wall/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://muthu4all.github.io/agent-motifs/system-words/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
